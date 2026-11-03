@@ -770,6 +770,9 @@ h3 {
   color: #7e9674;
   margin-top: 3px;
 }
+.within-badge.outside-budget {
+  color: #a45236;
+}
 .nearest-store {
   font-size: 9px;
   color: #59764c;

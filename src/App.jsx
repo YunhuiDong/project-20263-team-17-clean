@@ -1071,11 +1071,19 @@ function NearestCard({ group, label, metric, data, threshold, onChoose }) {
       <div className="nearest-time">
         {n(time)}
         <small> min walk</small>
-        {time !== null && time <= threshold && (
-          <span className="within-badge">
-            <Check size={11} /> Within budget
-          </span>
-        )}
+        <span
+          className={`within-badge${Number.isFinite(time) && time <= threshold ? "" : " outside-budget"}`}
+        >
+          {Number.isFinite(time) ? (
+            time <= threshold ? (
+              <><Check size={11} /> Within budget</>
+            ) : (
+              <><X size={11} /> Over budget</>
+            )
+          ) : (
+            <><X size={11} /> No connected route</>
+          )}
+        </span>
       </div>
       <button
         className="nearest-store"
