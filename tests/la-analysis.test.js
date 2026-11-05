@@ -77,11 +77,12 @@ test('tract fill and legend share the same discrete encoding for all three map v
   }
   assert.equal(encodingBin(1.4,'detour'),1);assert.equal(encodingBin(3,'detour'),5);
   assert.equal(encodingBin(null,'detour'),null);
+  assert.equal(mapLegend('choices')[encodingBin(0.8,'choices')].label,'0–<1');
 });
 test('scenario route selection rejects stale destinations and never substitutes another origin path',async()=>{
   const {selectRouteDetails}=await import('../src/lib/laAnalysis.js');
   const rows=[{origin:{id:'o1'},supermarket:{best:{store:stores[1],storeIndex:1}}},{origin:{id:'o2'},supermarket:{best:{store:stores[0],storeIndex:0}}}];
-  const routes=[{originId:'o1',storeIndex:0,storeId:'s1',group:'supermarket'},{originId:'o2',storeIndex:0,storeId:'s1',group:'supermarket'}];
+  const routes=[{originId:'o1',storeIndex:0,storeId:'s1',group:'supermarket',minutes:10},{originId:'o2',storeIndex:0,storeId:'s1',group:'supermarket',minutes:12}];
   assert.deepEqual(selectRouteDetails(routes,stores,rows,{group:'supermarket',selectedOriginId:'o1'}),[]);
   assert.deepEqual(selectRouteDetails(routes,stores,rows,{group:'supermarket',selectedOriginId:'o1',excludedStoreId:'s1'}),[]);
   assert.equal(selectRouteDetails(routes,stores,rows,{group:'supermarket',selectedStoreId:'s1'}).length,2);
@@ -91,4 +92,14 @@ test('sparse direct distance metadata preserves the backend projection for scena
   const base=getOriginAccess(o,stores,'supermarket');
   const changed=getOriginAccess(o,stores,'supermarket',{excludedStoreId:'s1'});
   assert.equal(base.directMinutes,500/80);assert.equal(changed.directMinutes,700/80);
+});
+
+test('destination representative paths respect the current budget and crossing wait',async()=>{
+  const {selectRouteDetails}=await import('../src/lib/laAnalysis.js');
+  const routes=[{originId:'near',storeIndex:0,minutes:5,signalCount:2},{originId:'far',storeIndex:0,minutes:16,signalCount:0}];
+  const selected={group:'supermarket',selectedStoreId:'s1',threshold:5,waitSeconds:0};
+  assert.deepEqual(selectRouteDetails(routes,stores,[],selected).map(r=>r.originId),['near']);
+  assert.deepEqual(selectRouteDetails(routes,stores,[],{...selected,waitSeconds:30}),[]);
+  assert.deepEqual(selectRouteDetails(routes,stores,[],{...selected,threshold:6,waitSeconds:30}).map(r=>r.originId),['near']);
+  assert.equal(selectRouteDetails(routes,stores,[],{...selected,excludedStoreId:'s1',threshold:30}).length,0);
 });

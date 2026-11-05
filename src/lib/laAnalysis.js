@@ -136,11 +136,14 @@ export function routeMinutes(route, waitSeconds = 0) {
   return isNumber(base) ? base + (route.signalCount || 0) * waitSeconds / 60 : null;
 }
 /** Only draw selected-origin geometry when its destination still matches the current model. */
-export function selectRouteDetails(routes, stores, rows, { group, selectedStoreId = null, selectedOriginId = null, excludedStoreId = null } = {}) {
+export function selectRouteDetails(routes, stores, rows, { group, selectedStoreId = null, selectedOriginId = null, excludedStoreId = null, threshold = 30, waitSeconds = 0 } = {}) {
   const selected = (routes || []).filter(route => {
     const store = stores[route.storeIndex] || stores.find(s => s.id === route.storeId);
     if (!store || store.id === excludedStoreId) return false;
-    if (selectedStoreId) return store.id === selectedStoreId;
+    if (selectedStoreId) {
+      const minutes = routeMinutes(route, waitSeconds);
+      return store.id === selectedStoreId && isNumber(minutes) && minutes <= threshold;
+    }
     const routeGroup = route.group || store.group;
     if (routeGroup !== group || (selectedOriginId && route.originId !== selectedOriginId)) return false;
     const best = rows.find(row => row.origin.id === route.originId)?.[routeGroup]?.best;

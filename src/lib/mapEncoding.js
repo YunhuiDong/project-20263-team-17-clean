@@ -2,7 +2,7 @@ import { isNumber } from './laAnalysis.js';
 export const TIME_COLORS = [[33,109,91],[100,158,132],[169,197,158],[223,212,164],[208,156,112],[176,104,79]];
 export const DETOUR_COLORS = [[214,224,191],[206,200,169],[198,175,146],[189,151,124],[181,126,101],[173,102,79]];
 const TIME_LABELS = ['0–5','5–10','10–15','15–20','20–25','25+'];
-const CHOICE_LABELS = ['0','1','2','3','4','5+'];
+const CHOICE_LABELS = ['0–<1','1–<2','2–<3','3–<4','4–<5','5+'];
 const DETOUR_LABELS = ['1–1.4×','1.4–1.8×','1.8–2.2×','2.2–2.6×','2.6–3×','3×+'];
 export function mapLegend(mode) {
   const colors = mode === 'detour' ? DETOUR_COLORS : mode === 'choices' ? [...TIME_COLORS].reverse() : TIME_COLORS;
