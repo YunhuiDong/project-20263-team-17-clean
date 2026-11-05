@@ -1,61 +1,88 @@
-# Accessibility data and reproducibility
+# Citywide accessibility data and reproducibility
 
-This directory documents the computational inputs for the Santa Monica food-retail walking accessibility demo. It is a technical record, not manuscript or submission prose.
+This is a technical record of the Los Angeles build, not course manuscript prose. The current app reads `public/data/la/atlas.json` and its lazy detail files. `public/data/analysis.json`, `network.json`, and `data/raw/` files outside the `la/` directory belong to the earlier Santa Monica experiment.
 
-## Sources
+## Source records
 
-1. **USDA SNAP Retailer Locator**, current-authorized retailer feature service, owner `FNS_SNAP_RPMD`.
-   - Overview: https://www.fns.usda.gov/snap/retailer-locator
-   - Official item metadata: https://www.arcgis.com/sharing/rest/content/items/8b260f9a10b0459aa441ad8588c2251c?f=json
-   - Current data layer: https://services1.arcgis.com/RLQu0rK7h4kbsBq5/arcgis/rest/services/snap_retailer_location_data/FeatureServer/0
-   - This snapshot's last data edit: **2026-10-21 20:10:14 UTC**.
-   - Contains only SNAP-authorized shops, not every shop in the city. No named license is specified in the official ArcGIS item; it is an official publicly downloadable source. Do not label it CC0.
-   - The `Supermarket` and `Super Store` categories are combined into the supermarket group; `Convenience Store` is the second group. `Grocery Store`, restaurants, pharmacies and other categories are excluded. Super Store can include general-merchandise stores; the grouping is an explicit analytical choice.
-2. **City of Santa Monica, City Boundary**.
-   - https://gis.santamonica.gov/server/rest/services/City_Boundary/FeatureServer/0
-   - Geometry, rather than mailing-city text, defines city membership. The source metadata does not supply a named license.
-3. **OpenStreetMap highway ways and nodes**, downloaded from public Overpass API.
-   - https://www.openstreetmap.org/copyright
-   - OSM source timestamp is stored as `meta.osmTimestamp`; the endpoint is recorded in `meta.sources`.
-   - © OpenStreetMap contributors. Available under the **Open Database License (ODbL) 1.0**. Network-derived database exports are offered under ODbL: https://opendatacommons.org/licenses/odbl/1-0/
+| Dataset | Official source | Vintage and treatment |
+| --- | --- | --- |
+| City boundary | [Los Angeles BOE feature service](https://services1.arcgis.com/tzwalEyxl2rpamKs/ArcGIS/rest/services/Los_Angeles_City_Boundary/FeatureServer/0) | Two municipal geometry parts, including the Harbor area; general representation, revised attribute from 2017. Their union defines study membership. |
+| Census tracts | [Census TIGERweb 2020, layer 6](https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer/6) | Canonical Los Angeles County 2020 tracts, clipped to the city. Projected EPSG:32611 calculations; 4 m display simplification only. |
+| Population and origins | [Census TIGERweb 2020 blocks, layer 10](https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer/10) | `GEOID`, `POP100`, `HU100`, `INTPTLON`, and `INTPTLAT` of populated blocks. All selected block population is conserved during clustering. |
+| Retail destinations | [USDA current-authorized SNAP retailer service](https://services1.arcgis.com/RLQu0rK7h4kbsBq5/arcgis/rest/services/snap_retailer_location_data/FeatureServer/0) | Snapshot metadata updated 2026-11-05 21:00:57.776 UTC. Include `Supermarket`, `Super Store`, and `Convenience Store`; other categories and non-SNAP merchants are excluded. |
+| Walking ways, restrictions, signals, footprints, entrances, walls | [Geofabrik Southern California OSM extract](https://download.geofabrik.de/north-america/us/california/socal.html) | PBF header timestamp 2026-11-03 21:24:23 UTC. Stream the study bbox and buffer from the full regional extract. Available mapped features are incomplete geographic evidence, not surveyed building access. |
 
-Cached source snapshots are in `data/raw/`. `walking_network.osm.json.gz` preserves the original OSM way/node topology; no fabricated links are introduced. `snap_retailers.geojson` includes all retailer categories returned in the buffered query; filtering happens in the reproducible build script. Do not replace the current-authorized service with an unfiltered historical-retailer CSV.
+An initial City Planning tract layer was investigated but **not used** in the final base: it omitted 17 canonical 2020 tract identifiers whose selected population was about 52,000. The final tract and block files come from the same Census 2020 service, avoiding that join inconsistency. The exploratory cached layer may remain in the ignored raw directory for audit.
 
-## Method
+US Census data are federal public data. Preserve the City source notices. USDA's public service does not specify a named license; do not label it CC0. OSM-derived database material is subject to [ODbL 1.0](https://www.openstreetmap.org/copyright), with attribution to OpenStreetMap contributors. Software licenses are independent of data rights.
 
-- Project geometry to **EPSG:32611 (UTM zone 11N)** and intersect a deterministic **300 m grid** with the city boundary.
-- Use the clipped cell centroid (a representative interior point when necessary) as an origin. Retain origins within **150 m of a mapped pedestrian-network node**. This samples network-adjacent grid locations; it is not a population sample or a complete classification of residential land.
-- Include SNAP destination points within a **1.2 km city buffer**, and download walking ways for a bounding box around the city plus **1.7 km**. The frontend can optionally restrict destinations to city-interior shops.
-- Exclude motorway/trunk and their links, construction, proposed roads, raceways, bus guideways, area polygons, pedestrian-prohibited ways and private/no-access ways unless an explicit permitted pedestrian tag overrides general access. Allow mapped steps. Ignore motor-vehicle one-way rules but respect `oneway:foot`.
-- Build a directed graph from successive OSM vertices. Keep its largest weakly connected pedestrian component to avoid snapping to isolated map fragments; this does not add connections between fragments. Each edge weight is its geodesic length, with a 0.01 m floor for coincident vertices.
-- Snap each origin and destination to its nearest retained graph node. Add the straight origin→node and node→shop connector lengths to the network length. **These connectors are access estimates, not surveyed entrances or verified crossings.** The interface should distinguish them from mapped-road geometry.
-- For each destination, run Dijkstra on the reversed graph. This produces origin→destination distances and a next-node path tree. Use a constant **4.8 km/h** walking-speed scenario to convert length into estimated minutes. This is a declared modeling assumption, not a measured speed or universal accessibility claim.
-- Preserve every OSM vertex on every reachable origin→shop route. Compact the exported node index to the union of used routes to reduce download size; no route geometry is simplified into origin–destination chords.
-- A hypothetical store closure removes one destination and recomputes minima and counts from the same time matrix. It is not an observed closure or a simulation of traffic behavior.
+## Scope and population clustering
 
-Opening hours, inventory, prices, sidewalk quality, slope, signal delay, safety, mobility limitations and entrance verification are outside this model. Results cannot establish nutrition quality, affordability, a food-desert classification or resident-level impacts.
+`build_la_data.py` selects populated Census blocks whose **internal point is inside the municipal boundary**. A block crossing the boundary contributes its entire population when that point is inside; no unsupported areal population split is made. The resulting weights are 2020 location proxies, not current residents or observed trips.
 
-## Files consumed by the app
+For each tract, deterministic population-weighted spatial clustering forms up to five groups. A representative is an actual populated-block internal point nearest the cluster's weighted centre. **Every selected block's population contributes to one cluster weight**, including blocks not selected as representatives. The model therefore does not pretend that five selected blocks alone represent the population total. Clustering approximates within-tract geography: the weighted mean block-to-representative radius is 103.8 m, and the largest cluster's weighted mean radius is 751.3 m. More detailed origin sampling remains a useful sensitivity check.
 
-- `public/data/analysis.json`: sources/assumptions, store records, city geometry, grid polygons and origin→store minutes. `times` columns follow the order of `stores`. `null` means no route in the model.
-- `public/data/network.json`: compact `[longitude, latitude]` node coordinates, one `parents` next-node array per store, and terminal `storeNodes`. Both store arrays follow the same order as `analysis.stores`.
-- `public/data/validation.json`: build-time checks against the source graph.
+The frozen source build contains:
 
-For every store, `parents[storeIndex][cell.node]` points along the mapped pedestrian route toward `storeNodes[storeIndex]`. The target points to itself. Unused nodes for a particular tree can contain null. Cell and shop connectors should be rendered as estimated access segments if displayed.
+- **1,215** city-intersecting tract geometries; **1,115** have selected population, while **100** have none and remain no-data areas.
+- **23,842** selected populated blocks and **5,483** representative origins.
+- **3,898,740** conserved Census 2020 population weights. This is a modeled weight total, not an independently measured 2026 city population.
+- **53** unpopulated tract/city intersection slivers smaller than 1,000 m² excluded as boundary precision artifacts. No populated tract is excluded by that rule.
+- **2,395** SNAP destinations: **643** supermarket/large-store and **1,752** convenience; **1,624** lie inside the city. A **3 km destination buffer** reduces boundary effects.
 
-Coverage percentages count retained cells equally. They **do not represent population share or area share**, especially where boundary cells are clipped. Choice counts are numbers of included SNAP destinations reachable within the selected threshold.
+The source validator verifies unique records, all original proxies inside the city and their assigned Census tract, and preservation of population weights. A public route access failure must not remove its origin's weight from the accounting.
 
-## Rebuild and validate
+## Routing and endpoint audit
 
-Requires Python 3.10 or newer. From the repository root:
+`scripts/la_routing.py` constructs a directed graph from mapped OSM highway ways. It excludes motorway/trunk and other traffic-only/unbuilt classes, applies pedestrian access restrictions, respects pedestrian one-way tags, and handles restricted node access and barriers. A gate is not automatically impassable: its mapped pedestrian/access/locked attributes matter. Separate components remain separate; no artificial shortcuts connect them.
+
+New endpoint access segments are checked against **available closed building ways, linear barriers, and an approximately 1 m conservative buffer around explicitly blocked road nodes**. Mapped entrances passing the model's access filters are preferred. Their association with a SNAP shop is spatial, not a field-verified public shop door. Where a destination is inside a footprint without an adequate mapped door, a building-edge approach may be inferred and explicitly labelled as an unverified entrance hypothesis. A conflicting population proxy can be relocated to a nearby mapped walking node, with the original coordinates and shift retained for audit. If no acceptable access is found, the origin or destination remains unresolved. Existing mapped tunnels and covered walkways retain their topology; the footprint test does not blindly delete every mapped path that overlaps a building.
+
+The footprint audit does **not** reconstruct OSM building multipolygon relations and cannot establish complete footprint or entrance coverage. A geometry-cleared segment is not proof of a public right of way, a surveyed entrance, or current field passability. The highway graph does not reconstruct a complete side-specific sidewalk and crossing network; untagged access can remain uncertain.
+
+## Time, sparse alternatives, and aggregation
+
+Baseline time is the selected legal shortest-distance network route, with modeled endpoint approaches, divided by **80 m/min (4.8 km/h)**. Exact nearest-group results refer to the retained graph and included destination set, not every food retailer in the real city. Store-specific alternatives and catchments are exported sparsely for a maximum **30-minute baseline budget**. `>30 min` and unreachable/unresolved are distinct states. Changing the budget must not turn an unknown route into zero time.
+
+A mapped-signal count allows **0, 15, or 30 seconds per signal** as a sensitivity scenario. These values are not observed local delays. They are added to the existing shortest-distance route and do not re-optimize a fastest route or simulate signal coordination. Route preference costs must not be reported as measured seconds. Slope, live traffic, actual signal phases, opening hours, stair-specific speed, food prices, capacity, and inventory are not modeled.
+
+For each origin, compute the minimum included-store time and number of stores within the chosen budget. Aggregate these **origin-level measures** to the tract using the retained population proxy weights. Do not choose one store for the whole tract first and then average, because that is a different statistic. The main minute choropleth withholds a tract mean if any represented origin lacks a finite available time. `knownMinutes` is only a conditional diagnostic. When origins are unresolved, report known weight and unknown weight; access coverage based on all represented weight is a lower bound. Do not silently re-normalize unknown residents into complete observed coverage.
+
+The primary comparison uses direct and network estimates for matched origin/destination pairs. Direct proximity is a geometric baseline, not a claim that pedestrians can walk through buildings. The tract-level direct/network comparison and the comparison of the two retailer groups answer different questions.
+
+## Export layout
+
+- `public/data/la/base.json`: official geometries, stable retailer ordering, clustered original proxies, weights, source assumptions.
+- `public/data/la/atlas.json`: complete analysis payload, including audited access status and sparse OD/nearest results.
+- `public/data/la/tracts/{geoid}.json`: selected-origin nearest route details and local available building/entrance context.
+- `public/data/la/routes/{storeId}.json`: representative destination catchment routes and local context. The representative limit reduces overplotting; it does not define the full catchment.
+- `public/data/la/source-validation.json`: source geometry and population conservation checks.
+- `public/data/la/validation.json`: routing/access/geometry checks and actual computation counts.
+- `data/raw/la/`: ignored, cached original queries and the large regional PBF.
+
+The source builder preserves the original static store index. Sparse OD entries are `[storeIndex, baselineMinutes, distanceM, signalCount, directDistanceM]`; the final value uses the same projected-coordinate metric as the network. Read the routing code and final JSON for exact nearest and status fields rather than assuming a missing sparse pair proves topological disconnection.
+
+## Rebuild
 
 ```sh
 python3 -m venv .venv-data
-.venv-data/bin/python -m pip install -r scripts/requirements-data.txt
-.venv-data/bin/python scripts/build_data.py
-python3 scripts/validate_data.py
+.venv-data/bin/pip install -r scripts/requirements-data.txt
+.venv-data/bin/python scripts/build_la_data.py
+.venv-data/bin/python scripts/la_routing.py
 ```
 
-The build reuses checked-in source caches. To fetch fresh source snapshots, run `scripts/build_data.py --refresh` using the virtual-environment Python; public services can be slow or rate limited. Save the generated metadata and source timestamps together with refreshed outputs.
+Run builders sequentially; the router consumes the completed frozen base. Refresh public snapshots only deliberately, then rerun routing, checks, UI build, figures, and reported results together. The exact large-source download and parsing can take substantially longer than the website build. Check available memory/storage and follow builder progress output. Keep raw extracts outside Git.
 
-Build-time verification compares sampled reconstructed routes to actual graph edges and Dijkstra distances, checks inclusion of access connectors, and checks closure monotonicity. The dependency-free validator follows **every reachable serialized route**, tests all single-store closures under both boundary policies, and verifies nearest times cannot improve and threshold-based choice counts cannot increase after removing a shop.
+Computational validation establishes consistency with input geometry and graph rules. It does not supply field observations, calibration accuracy, a food-insecurity classification, or evidence that a hypothetical store closure actually occurred.
+
+## Verified routing and reference comparison
+
+The final frozen routing graph contains **1,823,897 nodes** and **4,208,136 directed edges** within the buffered extract. Approach tests use **2,028,842** available closed building ways, **13,848** linear wall ways, and **2,337** conservative blocked-road-node buffers. These geometry counts cover the buffered bounding extract, including neighboring places; they are not a count of buildings inside Los Angeles city alone.
+
+- **5,480/5,483** origins and **2,383/2,395** destinations receive a modeled access approach. The three unresolved origins retain **531** population weights as unknown.
+- **4,813** original nearest-node candidates intersect tested obstacles. The final representation includes **2,655** relocated population proxies, **1,106** inferred building-edge store approaches, and **26** spatial associations with mapped entrances. None is certified by field observation.
+- **10,785** nearest paths, **387,172** path edges, and **10,300** nearest/sparse agreements pass consistency checks. The maximum distance-accounting difference is **0.001 m**.
+- The sparse export contains **143,084** baseline OD pairs up to 30 minutes. Retained endpoint approaches have **zero** tested building/wall/blocked-point intersection failures. That does not establish complete real-world access.
+- The bounded independent-engine comparison returned **12/12** Valhalla pedestrian routes. With matched modeled endpoints, 4.8 km/h and zero atlas signal wait, the mean absolute time difference is **1.07 minutes**. Both engines use OSM; the result is not field accuracy or a validation of proxy relocation and door selection.
+
+At the baseline 15-minute budget and zero added signal wait, modeled coverage is **66.6%** for the supermarket group and **85.0%** for convenience stores. At 30 hypothetical seconds per mapped signal, it is **60.5%** and **83.0%**, respectively. These are shares of retained 2020 population proxy weights, including unresolved weight in the denominator; they are not measured shares of current residents who can make the trip. The result is conditional on the SNAP destination set, inferred/relocated endpoints, and all other stated assumptions.
