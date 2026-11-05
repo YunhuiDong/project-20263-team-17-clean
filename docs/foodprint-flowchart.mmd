@@ -1,0 +1,35 @@
+---
+title: Foodprint - Los Angeles Study Workflow
+---
+flowchart TD
+  Q["Two visualization challenges<br/>Proximity versus network access<br/>Legible tract maps and converging routes"]
+  subgraph INPUT["1. Public source snapshots"]
+    A["City of Los Angeles boundary<br/>Official Census 2020 tract polygons"]
+    B["Census 2020 populated block internal points<br/>Population weights, grouped within each tract"]
+    C["USDA current SNAP retailers<br/>Supermarket / Super Store and Convenience Store<br/>City plus 3 km destination buffer"]
+    D["OpenStreetMap regional extract<br/>Walking ways, buildings, entrances<br/>Barriers, access tags and mapped signals"]
+  end
+  Q --> A
+  Q --> C
+  A --> E["Population-weighted origin clusters<br/>Up to five representatives per populated tract<br/>Conserve assigned population weights"]
+  B --> E
+  D --> F["Build directed pedestrian network<br/>Respect way and node permissions<br/>Check new approaches against buildings and walls"]
+  E --> G["Resolve network access<br/>Mapped entrances where available<br/>Label inferred approaches and relocated proxies"]
+  C --> G
+  F --> G
+  G --> H["Offline routing<br/>Exact baseline nearest destinations<br/>Sparse alternative trips within 30 minutes"]
+  H --> I["Walking-time estimates<br/>Route distance at 4.8 km/h<br/>Optional 0 / 15 / 30 seconds per mapped signal<br/>Waiting is an explicit scenario"]
+  I --> J["Aggregate results to census tracts<br/>Population-weighted modeled time and access share<br/>Retain missing-route weight and budget limits"]
+  H --> V["Validate graph paths and endpoint geometry<br/>Check distance accounting and population weights<br/>Compare a small sample with a reference router"]
+  V --> J
+  J --> K["Initial citywide atlas<br/>Tract choropleth, stores and linked comparison<br/>React + Bootstrap + deck.gl + MapLibre"]
+  K --> L["On-demand local detail<br/>Tract or destination selection<br/>Paths, catchments, buildings and access status"]
+  L --> M["Explore thresholds, alternatives and closure scenarios<br/>Export tract results and inspect reproducible examples"]
+  M --> N["Evidence for student-authored artifacts<br/>Results tables, route examples and limitations<br/>Field observations and student narration still required"]
+  classDef input fill:#f3f6ed,stroke:#9cac92,color:#253f33;
+  classDef compute fill:#e7f1eb,stroke:#418c78,color:#193e34;
+  classDef review fill:#fcf0e6,stroke:#c98967,color:#614331;
+  class A,B,C,D input;
+  class Q,E,F,G,H,I,J,K,L,M compute;
+  class V,N review;
+  style INPUT fill:#fcfdf9,stroke:#d3dece

@@ -1,0 +1,745 @@
+{
+  "generatedAt": "2026-11-05T22:09:38.144Z",
+  "scope": "City of Los Angeles municipal boundary, including the San Fernando Valley and Harbor area",
+  "meta": {
+    "schemaVersion": 2,
+    "city": "City of Los Angeles, California",
+    "scope": "City of Los Angeles municipal boundary, including the San Fernando Valley and Harbor area",
+    "generatedAt": "2026-11-05T21:51:34.531129+00:00",
+    "mode": "Walking",
+    "speedKph": 4.8,
+    "maxBudget": 30,
+    "defaultThreshold": 15,
+    "destinationBufferM": 3000,
+    "tractVintage": 2020,
+    "populationVintage": 2020,
+    "originCount": 5483,
+    "tractCount": 1215,
+    "storeCount": 2395,
+    "originsPerTractMaximum": 5,
+    "representedPopulation2020": 3898740,
+    "retailerUpdatedAt": "2026-11-05T21:00:57.776000+00:00",
+    "weightBasis": "2020 Census population of populated blocks whose Census internal point falls inside the city; all selected block population is assigned to up to five spatial representative clusters per tract",
+    "originDefinition": "Population-weighted spatial clusters of populated 2020 Census block internal points. Each representative is an actual block internal point; it is a geographic proxy, not a surveyed home entrance.",
+    "populationCaveat": "The weights represent 2020 Census block populations assigned by internal-point city membership, not current residents or individual trip observations. Blocks crossing the city boundary are not split by population. Routing may relocate proxy points to legal access and must disclose that shift.",
+    "sources": [
+      {
+        "name": "City of Los Angeles BOE city boundary",
+        "url": "https://services1.arcgis.com/tzwalEyxl2rpamKs/ArcGIS/rest/services/Los_Angeles_City_Boundary/FeatureServer/0",
+        "owner": "City of Los Angeles Department of Public Works, Bureau of Engineering",
+        "notice": "",
+        "geometryRevision": "2017-10-25 layer attribute"
+      },
+      {
+        "name": "US Census Bureau TIGERweb 2020 census tracts, clipped to city",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer/6",
+        "owner": "US Census Bureau",
+        "notice": "Source: U.S. Census Bureau",
+        "vintage": 2020
+      },
+      {
+        "name": "US Census Bureau TIGERweb 2020 populated blocks",
+        "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer/10",
+        "owner": "US Census Bureau",
+        "vintage": 2020,
+        "fields": "POP100, HU100, INTPTLON, INTPTLAT, GEOID"
+      },
+      {
+        "name": "USDA current-authorized SNAP retailer locations",
+        "url": "https://services1.arcgis.com/RLQu0rK7h4kbsBq5/arcgis/rest/services/snap_retailer_location_data/FeatureServer/0",
+        "owner": "USDA Food and Nutrition Service",
+        "updatedAt": "2026-11-05T21:00:57.776000+00:00",
+        "license": "Official public download; source metadata does not name a license."
+      }
+    ],
+    "assumptions": [
+      "Only Supermarket and Super Store destinations form the supermarket group; Convenience Store is the comparison. Non-SNAP retailers and other categories are excluded.",
+      "Tract display polygons are clipped to the municipal boundary and simplified by four metres for display only. Internal calculations use unsimplified source geometry.",
+      "Tracts with no selected populated block are preserved as no selected population; no artificial residential origin is inserted.",
+      "The city boundary source is a general representation of BOE municipal lines. Population assignment by block internal points is an approximation at city-border blocks.",
+      "Unpopulated tract/city intersection slivers under 1000 square metres are excluded as boundary precision artifacts; no populated tract is excluded by this display rule.",
+      "All selected 2020 block population weights survive clustering. More detailed sampling and independent field validation remain desirable."
+    ],
+    "maximumBudgetMinutes": 30,
+    "timeModel": "Legal shortest-distance route length, including geometry-cleared endpoint approaches, divided by 80 metres/minute.",
+    "signalScenario": "Optional 0/15/30 seconds per mapped signal node along the chosen shortest-distance route; hypothetical, not observed, and not time-optimal rerouting.",
+    "network": {
+      "naiveConnectorConflicts": 4813,
+      "inferred-building-edge": 1106,
+      "resolvedStore": 2383,
+      "unresolvedStore": 12,
+      "geometry-cleared-approach": 4076,
+      "mapped-entrance": 26,
+      "relocated-network-proxy": 2655,
+      "resolvedOrigin": 5480,
+      "unresolvedOrigin": 3,
+      "passed": true,
+      "endpointGeometryFailures": 0,
+      "nearestSparseAgreementChecks": 10300,
+      "nearestPathsChecked": 10785,
+      "pathEdgesChecked": 387172,
+      "maximumDistanceAccountingErrorM": 0.001,
+      "sparseOdPairs": 143084,
+      "buildingPolygons": 2028842,
+      "wallWays": 13848,
+      "mappedEntranceNodes": 3114,
+      "blockedTaggedNodes": 6241,
+      "blockedPointApproachBuffers": 2337,
+      "blockedPointBufferDegrees": 0.00001,
+      "networkNodes": 1823897,
+      "networkDirectedEdges": 4208136,
+      "fieldValidation": false,
+      "elapsedSeconds": 139
+    },
+    "networkSource": {
+      "name": "OpenStreetMap Southern California extract",
+      "url": "https://download.geofabrik.de/north-america/us/california/socal-latest.osm.pbf",
+      "attribution": "© OpenStreetMap contributors; Geofabrik GmbH extract",
+      "license": "ODbL 1.0",
+      "bytes": 672615407,
+      "sha256": "89980ac81700830d8d52b6c74273b52ecf2ec48ddbd4f1d9a34c0f56aadc7167",
+      "downloadedAt": "2026-11-05T21:47:31.164732+00:00",
+      "osmTimestamp": "2026-11-03T21:24:23Z",
+      "scope": "All mapped highways, closed building ways, node access/barrier/entrance tags and linear walls in City of Los Angeles plus 3 km bounding buffer. Multipolygon building relations are not reconstructed."
+    },
+    "routingAssumptions": [
+      "Only available OSM closed building ways are checked. Completeness is not established and building multipolygon relations are not reconstructed.",
+      "Existing mapped roads/walkways preserve their topology; building tests apply to introduced endpoint approaches, not to legitimate mapped tunnels or covered paths. New links also avoid a conservative 0.00001-degree (about 1m) buffer around explicitly blocked road nodes.",
+      "Mapped entrances are preferred, but association with a SNAP retailer is inferred spatially and not field verified. Inferred building-edge approaches are explicitly unverified entrance hypotheses.",
+      "Census internal points are population-location proxies. A conflicting origin may be relocated to a nearby mapped walking node; shifts are reported.",
+      "Nearest baseline times are exact on the retained study graph and included destinations. Sparse alternatives/catchments are computed only up to30minutes.",
+      "Geometry and graph checks are computational validation, not observed walking-time or field validation."
+    ],
+    "sparseTimeColumns": [
+      "storeIndex",
+      "minutes",
+      "distanceM",
+      "signalCount",
+      "directDistanceM"
+    ]
+  },
+  "sources": [
+    {
+      "name": "City of Los Angeles BOE city boundary",
+      "url": "https://services1.arcgis.com/tzwalEyxl2rpamKs/ArcGIS/rest/services/Los_Angeles_City_Boundary/FeatureServer/0",
+      "owner": "City of Los Angeles Department of Public Works, Bureau of Engineering",
+      "notice": "",
+      "geometryRevision": "2017-10-25 layer attribute"
+    },
+    {
+      "name": "US Census Bureau TIGERweb 2020 census tracts, clipped to city",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer/6",
+      "owner": "US Census Bureau",
+      "notice": "Source: U.S. Census Bureau",
+      "vintage": 2020
+    },
+    {
+      "name": "US Census Bureau TIGERweb 2020 populated blocks",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer/10",
+      "owner": "US Census Bureau",
+      "vintage": 2020,
+      "fields": "POP100, HU100, INTPTLON, INTPTLAT, GEOID"
+    },
+    {
+      "name": "USDA current-authorized SNAP retailer locations",
+      "url": "https://services1.arcgis.com/RLQu0rK7h4kbsBq5/arcgis/rest/services/snap_retailer_location_data/FeatureServer/0",
+      "owner": "USDA Food and Nutrition Service",
+      "updatedAt": "2026-11-05T21:00:57.776000+00:00",
+      "license": "Official public download; source metadata does not name a license."
+    }
+  ],
+  "tractCount": 1215,
+  "populatedTractCount": 1115,
+  "originCount": 5483,
+  "storeCount": 2395,
+  "representedPopulation": 3898740,
+  "summary": {
+    "supermarket": {
+      "totalWeight": 3898740,
+      "unknownWeight": 531,
+      "assessedWeight": 3898209,
+      "coverage": 0.6664704494272509,
+      "alternatives": 0.40270933686267874
+    },
+    "convenience": {
+      "totalWeight": 3898740,
+      "unknownWeight": 531,
+      "assessedWeight": 3898209,
+      "coverage": 0.8502531587128149,
+      "alternatives": 0.7306114283076071
+    }
+  },
+  "sensitivity": [
+    {
+      "threshold": 10,
+      "waitSeconds": 0,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.39367718801458934,
+        "alternatives": 0.14749380569106943
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.6782814447744656,
+        "alternatives": 0.4664360793487127
+      }
+    },
+    {
+      "threshold": 10,
+      "waitSeconds": 15,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.35788126420330674,
+        "alternatives": 0.11930675038602215
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.6578925499007372,
+        "alternatives": 0.4368647306565711
+      }
+    },
+    {
+      "threshold": 10,
+      "waitSeconds": 30,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.33064938928987314,
+        "alternatives": 0.10166233193288088
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.6396199797883418,
+        "alternatives": 0.41170942407034067
+      }
+    },
+    {
+      "threshold": 15,
+      "waitSeconds": 0,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.6664704494272509,
+        "alternatives": 0.40270933686267874
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.8502531587128149,
+        "alternatives": 0.7306114283076071
+      }
+    },
+    {
+      "threshold": 15,
+      "waitSeconds": 15,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.6345203835085181,
+        "alternatives": 0.3554830534993357
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.8425647773383196,
+        "alternatives": 0.7059696209544623
+      }
+    },
+    {
+      "threshold": 15,
+      "waitSeconds": 30,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.6046876683236122,
+        "alternatives": 0.31727045147919586
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.830341084555523,
+        "alternatives": 0.6840563874482525
+      }
+    },
+    {
+      "threshold": 20,
+      "waitSeconds": 0,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.833956355130119,
+        "alternatives": 0.6422757095882259
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.9137236645685529,
+        "alternatives": 0.8545632691587538
+      }
+    },
+    {
+      "threshold": 20,
+      "waitSeconds": 15,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.8068647819551957,
+        "alternatives": 0.6008813103720689
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.9093335282681071,
+        "alternatives": 0.842154644833972
+      }
+    },
+    {
+      "threshold": 20,
+      "waitSeconds": 30,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.7852870414544186,
+        "alternatives": 0.5570053401868296
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.9043624350431165,
+        "alternatives": 0.828689012347579
+      }
+    },
+    {
+      "threshold": 30,
+      "waitSeconds": 0,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.9363381502741911,
+        "alternatives": 0.8950173645844555
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.9552098883228941,
+        "alternatives": 0.9324489450437834
+      }
+    },
+    {
+      "threshold": 30,
+      "waitSeconds": 15,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.9316645890723669,
+        "alternatives": 0.8759504352688304
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.9536609263505645,
+        "alternatives": 0.9259671073218527
+      }
+    },
+    {
+      "threshold": 30,
+      "waitSeconds": 30,
+      "supermarket": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.9252117350733827,
+        "alternatives": 0.8588131037206892
+      },
+      "convenience": {
+        "totalWeight": 3898740,
+        "unknownWeight": 531,
+        "assessedWeight": 3898209,
+        "coverage": 0.9522427758711789,
+        "alternatives": 0.9222900219045127
+      }
+    }
+  ],
+  "validation": {
+    "naiveConnectorConflicts": 4813,
+    "inferred-building-edge": 1106,
+    "resolvedStore": 2383,
+    "unresolvedStore": 12,
+    "geometry-cleared-approach": 4076,
+    "mapped-entrance": 26,
+    "relocated-network-proxy": 2655,
+    "resolvedOrigin": 5480,
+    "unresolvedOrigin": 3,
+    "passed": true,
+    "endpointGeometryFailures": 0,
+    "nearestSparseAgreementChecks": 10300,
+    "nearestPathsChecked": 10785,
+    "pathEdgesChecked": 387172,
+    "maximumDistanceAccountingErrorM": 0.001,
+    "sparseOdPairs": 143084,
+    "buildingPolygons": 2028842,
+    "wallWays": 13848,
+    "mappedEntranceNodes": 3114,
+    "blockedTaggedNodes": 6241,
+    "blockedPointApproachBuffers": 2337,
+    "blockedPointBufferDegrees": 0.00001,
+    "networkNodes": 1823897,
+    "networkDirectedEdges": 4208136,
+    "fieldValidation": false,
+    "elapsedSeconds": 139
+  },
+  "benchmark": {
+    "generatedAt": "2026-11-05T22:09:07.903530+00:00",
+    "source": "https://valhalla1.openstreetmap.de/route",
+    "documentation": "https://valhalla.github.io/valhalla/start/introduction/",
+    "type": "independent-routing-engine-comparison",
+    "isFieldValidation": false,
+    "limitations": [
+      "Both engines use OpenStreetMap and can share mapping errors.",
+      "Valhalla may select a different route and uses its own access/costing rules.",
+      "Agreement is a plausibility check, not evidence of measured trip accuracy.",
+      "Walking speed is set to 4.8 km/h for this comparison; the atlas crossing-wait scenario is zero."
+    ],
+    "attempted": 12,
+    "succeeded": 12,
+    "cases": [
+      {
+        "originId": "06037293203-2",
+        "tractId": "06037293203",
+        "storeId": "994589",
+        "group": "convenience",
+        "originCoordinates": [
+          -118.3064669,
+          33.8334987
+        ],
+        "destinationCoordinates": [
+          -118.3068,
+          33.831516
+        ],
+        "modelMinutes": 3.204,
+        "modelDistanceM": 256.36,
+        "status": "ok",
+        "referenceMinutes": 3.350416666666667,
+        "referenceDistanceM": 255,
+        "differenceMinutes": -0.14641666666666664
+      },
+      {
+        "originId": "06037237102-5",
+        "tractId": "06037237102",
+        "storeId": "805309",
+        "group": "convenience",
+        "originCoordinates": [
+          -118.2848768,
+          33.9818885
+        ],
+        "destinationCoordinates": [
+          -118.28662,
+          33.982098
+        ],
+        "modelMinutes": 3.108,
+        "modelDistanceM": 248.62,
+        "status": "ok",
+        "referenceMinutes": 3.0846500000000003,
+        "referenceDistanceM": 246,
+        "differenceMinutes": 0.02334999999999976
+      },
+      {
+        "originId": "06037231301-4",
+        "tractId": "06037231301",
+        "storeId": "1380276",
+        "group": "supermarket",
+        "originCoordinates": [
+          -118.3003251,
+          34.0137519
+        ],
+        "destinationCoordinates": [
+          -118.29322,
+          34.010899
+        ],
+        "modelMinutes": 12.261,
+        "modelDistanceM": 980.87,
+        "status": "ok",
+        "referenceMinutes": 12.459433333333333,
+        "referenceDistanceM": 981,
+        "differenceMinutes": -0.1984333333333339
+      },
+      {
+        "originId": "06037218400-4",
+        "tractId": "06037218400",
+        "storeId": "976947",
+        "group": "convenience",
+        "originCoordinates": [
+          -118.3626655,
+          34.0358968
+        ],
+        "destinationCoordinates": [
+          -118.36025,
+          34.039124
+        ],
+        "modelMinutes": 5.765,
+        "modelDistanceM": 461.16,
+        "status": "ok",
+        "referenceMinutes": 5.816066666666667,
+        "referenceDistanceM": 461,
+        "differenceMinutes": -0.05106666666666726
+      },
+      {
+        "originId": "06037265524-3",
+        "tractId": "06037265524",
+        "storeId": "994188",
+        "group": "supermarket",
+        "originCoordinates": [
+          -118.4439819,
+          34.051034
+        ],
+        "destinationCoordinates": [
+          -118.44064,
+          34.05394
+        ],
+        "modelMinutes": 7.886,
+        "modelDistanceM": 630.9,
+        "status": "ok",
+        "referenceMinutes": 6.5341,
+        "referenceDistanceM": 499,
+        "differenceMinutes": 1.3519000000000005
+      },
+      {
+        "originId": "06037265303-4",
+        "tractId": "06037265303",
+        "storeId": "1705084",
+        "group": "convenience",
+        "originCoordinates": [
+          -118.452767,
+          34.065275
+        ],
+        "destinationCoordinates": [
+          -118.4485097,
+          34.0634898
+        ],
+        "modelMinutes": 9.634,
+        "modelDistanceM": 770.73,
+        "status": "ok",
+        "referenceMinutes": 9.510449999999999,
+        "referenceDistanceM": 771,
+        "differenceMinutes": 0.1235500000000016
+      },
+      {
+        "originId": "06037197200-2",
+        "tractId": "06037197200",
+        "storeId": "1368478",
+        "group": "convenience",
+        "originCoordinates": [
+          -118.2304399,
+          34.0857362
+        ],
+        "destinationCoordinates": [
+          -118.2226,
+          34.083694
+        ],
+        "modelMinutes": 14.185,
+        "modelDistanceM": 1134.81,
+        "status": "ok",
+        "referenceMinutes": 14.690283333333333,
+        "referenceDistanceM": 1144,
+        "differenceMinutes": -0.5052833333333329
+      },
+      {
+        "originId": "06037188201-1",
+        "tractId": "06037188201",
+        "storeId": "713973",
+        "group": "supermarket",
+        "originCoordinates": [
+          -118.2729582,
+          34.1136882
+        ],
+        "destinationCoordinates": [
+          -118.27196,
+          34.107883
+        ],
+        "modelMinutes": 9.032,
+        "modelDistanceM": 722.57,
+        "status": "ok",
+        "referenceMinutes": 12.146483333333332,
+        "referenceDistanceM": 1016,
+        "differenceMinutes": -3.1144833333333324
+      },
+      {
+        "originId": "06037139506-1",
+        "tractId": "06037139506",
+        "storeId": "1360620",
+        "group": "convenience",
+        "originCoordinates": [
+          -118.5258703,
+          34.168743
+        ],
+        "destinationCoordinates": [
+          -118.5277,
+          34.165585
+        ],
+        "modelMinutes": 6.518,
+        "modelDistanceM": 521.41,
+        "status": "ok",
+        "referenceMinutes": 6.657933333333333,
+        "referenceDistanceM": 518,
+        "differenceMinutes": -0.13993333333333347
+      },
+      {
+        "originId": "06037127803-5",
+        "tractId": "06037127803",
+        "storeId": "1577317",
+        "group": "convenience",
+        "originCoordinates": [
+          -118.4557424,
+          34.1968397
+        ],
+        "destinationCoordinates": [
+          -118.45715836923334,
+          34.19475168181185
+        ],
+        "modelMinutes": 8.064,
+        "modelDistanceM": 645.15,
+        "status": "ok",
+        "referenceMinutes": 9.418800000000001,
+        "referenceDistanceM": 744,
+        "differenceMinutes": -1.354800000000001
+      },
+      {
+        "originId": "06037113423-3",
+        "tractId": "06037113423",
+        "storeId": "316191",
+        "group": "supermarket",
+        "originCoordinates": [
+          -118.568311,
+          34.2259572
+        ],
+        "destinationCoordinates": [
+          -118.57172250750266,
+          34.22089565406819
+        ],
+        "modelMinutes": 11.026,
+        "modelDistanceM": 882.08,
+        "status": "ok",
+        "referenceMinutes": 16.473283333333335,
+        "referenceDistanceM": 1312,
+        "differenceMinutes": -5.447283333333335
+      },
+      {
+        "originId": "06037111402-2",
+        "tractId": "06037111402",
+        "storeId": "1352688",
+        "group": "supermarket",
+        "originCoordinates": [
+          -118.5000687,
+          34.2638058
+        ],
+        "destinationCoordinates": [
+          -118.50255639873834,
+          34.258937515400625
+        ],
+        "modelMinutes": 9.833,
+        "modelDistanceM": 786.62,
+        "status": "ok",
+        "referenceMinutes": 9.440233333333333,
+        "referenceDistanceM": 759,
+        "differenceMinutes": 0.3927666666666667
+      }
+    ],
+    "meanAbsoluteDifferenceMinutes": 1.0707722222222225,
+    "meanSignedDifferenceMinutes": -0.7555111111111111
+  },
+  "selectedTractId": "06037209201",
+  "selectedTractName": "Census tract 2092.01",
+  "selectedOriginId": "06037209201-3",
+  "selectedStoreId": "1309888",
+  "aggregationRows": [
+    {
+      "id": "06037209201-1",
+      "weight": 293,
+      "minutes": 6.748,
+      "status": "ok"
+    },
+    {
+      "id": "06037209201-2",
+      "weight": 429,
+      "minutes": 6.864,
+      "status": "ok"
+    },
+    {
+      "id": "06037209201-3",
+      "weight": 1215,
+      "minutes": 5.717,
+      "status": "ok"
+    },
+    {
+      "id": "06037209201-4",
+      "weight": 342,
+      "minutes": 6.623,
+      "status": "ok"
+    },
+    {
+      "id": "06037209201-5",
+      "weight": 573,
+      "minutes": 6.28,
+      "status": "ok"
+    }
+  ],
+  "coverageBars": [
+    {
+      "name": "Supermarkets",
+      "value": 66.6
+    },
+    {
+      "name": "Convenience",
+      "value": 85
+    }
+  ],
+  "validationRows": [
+    [
+      "Population weights conserved",
+      "Passed source validation"
+    ],
+    [
+      "Nearest paths checked",
+      "10785"
+    ],
+    [
+      "Distance accounting error",
+      "0.001 m maximum"
+    ],
+    [
+      "Independent engine comparison",
+      "12/12 reference routes"
+    ],
+    [
+      "Field time observations",
+      "Not yet supplied by students"
+    ]
+  ]
+}

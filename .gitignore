@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 dist/
 .venv*/
 __pycache__/
@@ -13,4 +13,6 @@ paper-drafts/**/*.aux
 paper-drafts/**/*.log
 paper-drafts/**/*.out
 paper-drafts/**/*.blg
+paper-drafts/**/*.bbl
+paper-drafts/**/*.pdf
 paper-drafts/**/compile-output.txt

@@ -67,7 +67,7 @@ python3 -m venv .venv-data
 .venv-data/bin/python scripts/la_routing.py
 ```
 
-The routing builder may document additional dependencies or options in its own help output. Cached source files live under `data/raw/la/`; large raw extracts are excluded from Git. Source data acquisition can take longer than a normal website build. Do not refresh a source snapshot and retain old statistics or screenshots.
+For a deliberate new OSM snapshot, use `scripts/la_routing.py --refresh-network`; normal builds reuse the pinned extract and geometry cache. Run `python3 scripts/validate_la_exports.py` for the independent exported-chunk check and `.venv-data/bin/python -m unittest discover -s tests -p 'test_la_routing.py'` for routing semantics. Cached source files live under `data/raw/la/`; large raw extracts are excluded from Git. Source data acquisition can take longer than a normal website build. Do not refresh a source snapshot and retain old statistics or screenshots.
 
 The legacy Santa Monica builder, `scripts/build_data.py`, is retained for provenance and does not produce the new atlas. It should not be used to overwrite the citywide outputs.
 
@@ -98,3 +98,15 @@ paper-drafts/foodprint-overleaf/   AI-assisted discussion draft, not final submi
 Sources include the [Los Angeles Bureau of Engineering boundary](https://services1.arcgis.com/tzwalEyxl2rpamKs/ArcGIS/rest/services/Los_Angeles_City_Boundary/FeatureServer/0), [Census TIGERweb 2020](https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer), [USDA SNAP data](https://www.fns.usda.gov/snap/retailer-locator), and [OpenStreetMap](https://www.openstreetmap.org/copyright). Preserve source notices. OSM-derived data are subject to ODbL; other sources' metadata do not all specify a named license. Software licenses apply independently.
 
 The original assignment, rubric, submission template, and root `paper.pdf` are retained. The course requires students to write the submitted paper, slides, narration, and individual contribution statements in their own words. AI-assisted working material is marked accordingly. No field observation, authorship, or student contribution should be inferred from an automatically generated asset.
+
+## Discussion material
+
+- [Deployed citywide atlas](https://dsci-554.github.io/project-20263-team-17/)
+- [Overleaf discussion draft](https://www.overleaf.com/project/6aea5e6c1fca29e95161fdcc/share#54808c635b1c10017d58e896a2ef5f35366b19555c4ebdfc) (5 pages, author information pending)
+- [Google Slides discussion draft](https://docs.google.com/presentation/d/1DaF37p7xh_Dg8EBcJBOSIwwQqdfpodra5PrAKh3_pys/edit) (8 slides, read-only link sharing enabled)
+- [Project overview PDF](output/pdf/foodprint-project-overview.pdf) (7 pages)
+- [LNCS discussion PDF](output/pdf/foodprint-lncs-working-draft.pdf)
+- [Updated workflow PNG](docs/foodprint-flowchart.png)
+- [Overleaf source ZIP](output/overleaf/Foodprint-LNCS-Working-Draft.zip)
+
+These are AI-assisted discussion materials, not the student-authored submission. Author details and student-written content were intentionally deferred. The root paper PDF and video link remain pending; the submission template contains only known project metadata and verified artifact links. See [the handoff](docs/student-handoff.md) and [validation record](docs/validation/release-checks.json).

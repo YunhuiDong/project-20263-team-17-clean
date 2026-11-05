@@ -4,7 +4,7 @@
 
 ## PROJECT INFORMATION
 
-- Project title:
+- Project title: Foodprint - Los Angeles Tract Walking Access
 - Team members:
   1. member-name member-username@usc.edu
   2. member-name member-username@usc.edu
@@ -14,10 +14,10 @@
 ## ARTIFACTS
 
 Make sure the links are accessible.
-- [Paper PDF](paper.pdf) (replace the placeholder `paper.pdf` in this repository with the PDF of your paper, keeping the file name) and [Paper Overleaf URL](<overleaf-article-url>)
-- [Demonstration URL](<demo-url>)
+- [Paper PDF](paper.pdf) (replace the placeholder `paper.pdf` in this repository with the PDF of your paper, keeping the file name) and [Paper Overleaf URL](https://www.overleaf.com/project/6aea5e6c1fca29e95161fdcc/share#54808c635b1c10017d58e896a2ef5f35366b19555c4ebdfc)
+- [Demonstration URL](https://dsci-554.github.io/project-20263-team-17/)
 - [YouTube video Link](<youtube-video-url>)
-- [Presentation URL](<presentation-pdf-url>)
+- [Presentation URL](https://docs.google.com/presentation/d/1DaF37p7xh_Dg8EBcJBOSIwwQqdfpodra5PrAKh3_pys/edit)
 
 ## TEAM CONTRIBUTIONS
 
