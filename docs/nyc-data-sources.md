@@ -54,7 +54,7 @@ The source was queried without a state-only filter so neighboring destinations a
 ## Files and contract
 
 - `scripts/build_nyc_data.py`: source acquisition, deterministic clustering, exact filters, and assertions. Existing cached sources are reused unless `--refresh` is supplied.
-- `data/raw/nyc/`: local source caches and provenance sidecars; these large raw files are not intended for publication.
+- `data/raw/nyc/`: small source-query responses, publisher metadata, and provenance records are tracked in Git. The large frozen OSM extracts and official building pages are included in the [NYC raw-data release](https://github.com/DSCI-554/project-20263-team-17/releases/tag/nyc-data-2026-11-05); see [download and restore instructions](../data/raw/nyc/README.md). Rebuildable pickle caches remain local.
 - `public/data/nyc/base.json`: `{meta,boundary,tracts,stores,origins}`. `tracts` is a GeoJSON FeatureCollection. Tract IDs are 11-digit Census GEOIDs. Origin rows are `{id,tractId,coordinates,weight,blockCount,representativeBlock,populationWeightedRadiusM}`. Store order is stable and defines subsequent routing store indices. Store rows retain USDA ID/type/group, coordinate, city/state, inside-city flag, and a borough only where a spatial match to a NYC tract establishes it.
 - `public/data/nyc/source-validation.json`: full counts, borough totals, all no-population tract IDs, category exclusions, bounds, and conservation checks.
 - `public/data/nyc/source-manifest.json`: primary source URLs, queries, timestamps, and raw cache hashes.

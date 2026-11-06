@@ -81,7 +81,7 @@ python3 scripts/validate_nyc_exports.py
 node docs/nyc/review/export-results.mjs
 ```
 
-Run sequentially: routing consumes the frozen base and verified building snapshot. Large downloads and routing take longer than the website build. Normal runs reuse pinned caches. Deliberate source refreshes require rebuilding calculations, figures, and claims together. Raw files under `data/raw/nyc/` are ignored by Git. The building downloader verifies pagination, geometry, unique IDs, source stability, and per-page hashes.
+Run sequentially: routing consumes the frozen base and verified building snapshot. Large downloads and routing take longer than the website build. Normal runs reuse pinned caches. Deliberate source refreshes require rebuilding calculations, figures, and claims together. Small raw source responses and provenance records are tracked under [`data/raw/nyc/`](data/raw/nyc/README.md). The complete frozen raw snapshot, including the large OSM extracts and building pages, is available in the [NYC data release](https://github.com/DSCI-554/project-20263-team-17/releases/tag/nyc-data-2026-11-05). See the raw-data README for checksum-verified restoration; generated caches remain local. The building downloader verifies pagination, geometry, unique IDs, source stability, and per-page hashes.
 
 ```sh
 .venv-data/bin/python -m unittest discover -s tests -p 'test_nyc_*.py'

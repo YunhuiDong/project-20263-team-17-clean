@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 1,
+  "name": "Foodprint NYC frozen raw source snapshot",
+  "snapshotDate": "2026-11-05",
+  "createdAt": "2026-11-06T07:08:52.789698+00:00",
+  "studyCommit": "fb0a0790b6a43d2f43c6800c07ab393e8376cc2c",
+  "release": {
+    "tag": "nyc-data-2026-11-05",
+    "htmlUrl": "https://github.com/DSCI-554/project-20263-team-17/releases/tag/nyc-data-2026-11-05",
+    "assetName": "foodprint-nyc-raw-snapshot.zip"
+  },
+  "archive": {
+    "fileName": "foodprint-nyc-raw-snapshot.zip",
+    "bytes": 787929277,
+    "sha256": "44b45ec666f600465e533f69848997f337ca658cb814257c1c13804c01d99f0e"
+  },
+  "fileCount": 94,
+  "uncompressedBytes": 1155629193,
+  "kindCounts": {
+    "documentation": 1,
+    "reference-routing-response": 12,
+    "source-input": 80,
+    "routing-provenance": 1
+  },
+  "notes": [
+    "Source-query responses retain their original bytes and file paths.",
+    "Root-level pickle caches and their cache bindings are excluded and can be rebuilt.",
+    "The public Valhalla responses are modeled reference estimates, not observed travel times.",
+    "Source-specific attribution and terms are in data/raw/nyc/README.md."
+  ],
+  "files": [
+    {
+      "path": "data/raw/nyc/README.md",
+      "bytes": 5796,
+      "sha256": "bfef0a966a2bab52bfeaef198ee0282b3d98734cd94bc33e78a011ceaa35d954",
+      "kind": "documentation"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36005020501-3-1700658.json",
+      "bytes": 3412,
+      "sha256": "a3cc3036f8b492d498fabc4140ba5c03b18dcd916bba3462209ec0773bd27444",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36005021502-3-1709382.json",
+      "bytes": 2311,
+      "sha256": "75f14a38debf162de0dd9eb828858927f999c1918391c213db6c2eb1d58e1460",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36047051002-4-1673200.json",
+      "bytes": 4117,
+      "sha256": "e77ddb90a28933575c3feda32873e86eaf7b954c8825a072c52205a031157dbe",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36047082600-2-1689041.json",
+      "bytes": 2849,
+      "sha256": "fd2b919eb8aa1739b4870b25cea1439dd4c74405797dc99ca5242053555bf197",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36047083800-2-1635103.json",
+      "bytes": 2349,
+      "sha256": "2124ff061882daf8fafbce3dc9cbf9e6014b0221fca476c1c94f6809a2076dec",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36061012400-3-1561250.json",
+      "bytes": 3480,
+      "sha256": "38f957d6f042aae3f31f5584466675d857bf67246b1a1a10c054a01bbce1b5be",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36061013203-4-477173.json",
+      "bytes": 1847,
+      "sha256": "8b8d3cd4655c473f42dd9ccf0737522553bb4d23cbe839b72e7c80a5e2bc3a43",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36081006502-2-1260428.json",
+      "bytes": 2371,
+      "sha256": "4ee72a21f6af7ba32776523148afaecdd0da39d4ba68cccadb4e9b4519e77a18",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36081051700-4-1700831.json",
+      "bytes": 4128,
+      "sha256": "744ee97a09e5b0b49254c29dd4e22e0a36bd3fe01f7cb393f5552d69b9cb43bb",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36081125700-3-1350172.json",
+      "bytes": 3493,
+      "sha256": "d19bc29d8e968adc6874478be9cc55ea1f84a4bfd1d6707204812e207f349269",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36085017701-4-1388248.json",
+      "bytes": 2508,
+      "sha256": "91c8fe60ce788d47cf4353474819e63a4b20253a127cf481a51de9170fce863f",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/benchmark/36085027301-4-1037062.json",
+      "bytes": 9241,
+      "sha256": "f3036dd80a4830c34a63e51030dcc1c645a5e04a050c3ea25ec1329068344e40",
+      "kind": "reference-routing-response"
+    },
+    {
+      "path": "data/raw/nyc/census_block_metadata.json",
+      "bytes": 6518,
+      "sha256": "94cf1abfbab7e5e2cd69a2e12f471cd9cdeb40b8b2c7ad619289eac2dc5bf8c4",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/census_block_metadata.json.source.json",
+      "bytes": 336,
+      "sha256": "b9251dfdb72632f08dd006dcfa24e3e70d72d94e7e4a9806bb597370472d8952",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/census_tract_metadata.json",
+      "bytes": 6113,
+      "sha256": "1f6e04e33a3c8b2c5b98fe16d15609834c116c6af9e718c07001edef6d100ebf",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/census_tract_metadata.json.source.json",
+      "bytes": 335,
+      "sha256": "da137f49a8ba8a2749a95310c9e42bea16d173a60a5a9566489cde9116852ca6",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/census_tracts.geojson",
+      "bytes": 3513098,
+      "sha256": "a3d8204e6c2baeb517050d44aab36375c7f76c055b30b019193bd21796d03bab",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/census_tracts.geojson.source.json",
+      "bytes": 503,
+      "sha256": "e010a3d9e1c12b56162391bf986fc7d12088571771a3f2aa65b66331da387d4c",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/city.geojson",
+      "bytes": 64944,
+      "sha256": "cd8e3b306b93ac4f261cead11bdbfe2e23bc669b9094f14d0e7d2de098a7a924",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/city.geojson.source.json",
+      "bytes": 450,
+      "sha256": "8d131141581c6545ce84a58c7ef2734c408f990a5e04be2138444dcae3bf51ab",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/city_metadata.json",
+      "bytes": 6397,
+      "sha256": "f6adf146b7a6151131e8034dd88c35ae0dd8b527724cac6df2a36c0826da37a4",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/city_metadata.json.source.json",
+      "bytes": 336,
+      "sha256": "fa94016569a672c793392b5c3a3a563d1efdc544d4a2c960cc6205c7fbdc7f91",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/network_source.json",
+      "bytes": 17099,
+      "sha256": "94d67fff24ab4265f2f655d3d407a5a15242561bf5552c1242b8c563f2860ce5",
+      "kind": "routing-provenance"
+    },
+    {
+      "path": "data/raw/nyc/new-jersey-latest.osm.pbf",
+      "bytes": 164877683,
+      "sha256": "fa446c19b0cfb5e9ead83e548978c82b8621032056d0dbb48d560be879abf31f",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/new-jersey.poly",
+      "bytes": 13775,
+      "sha256": "dc0e7efc499774642cbcdd3bc5455dbbbd885988259aaa3f8d793d823333c5fd",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/new-york-latest.osm.pbf",
+      "bytes": 498557038,
+      "sha256": "56cf79eda1583f78c5c5da8e1b1a385e4308e97129370aee353490fa63d8c677",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/new-york.poly",
+      "bytes": 7535,
+      "sha256": "7e32ddbb9f558b05c85aebeee15f80c62f175f19aac6865f82e2b36569b6fac9",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/nyc_planning_2020_tract_ids.json",
+      "bytes": 186212,
+      "sha256": "3e589542d75ed3125fc9148708e3913f282781d920ab9ea7dd8180e4c8723d8d",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/nyc_planning_2020_tract_ids.json.source.json",
+      "bytes": 315,
+      "sha256": "41d29eecc8f147467516c5f1313feb862ddf1a018771e47c1e8c4ce566bdeddc",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/inputs.json",
+      "bytes": 221,
+      "sha256": "9574db58882c7bce54876e67c719aff1336feb943cdac2157c691598d0c4e9ac",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/manifest.json",
+      "bytes": 16218,
+      "sha256": "1df2d3d6d252db59f0b461f748e46d70a3d745d23090bf60fd7308428391ab09",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/metadata.json",
+      "bytes": 17979,
+      "sha256": "7331f7e4c53976e663f8fec0fd5206fb129039a05ae463019c6327f90c86cf9c",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0000000.geojson",
+      "bytes": 9341647,
+      "sha256": "8a3c829d4ac46c9338ac1d0699e8a3b10ce0c7f6eb77ce1d8c0df5785e98f3ca",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0020000.geojson",
+      "bytes": 9359722,
+      "sha256": "45a45783663c41ef9ed793bcf70f41c3542a748ef7982939fba70432eb056515",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0040000.geojson",
+      "bytes": 9332336,
+      "sha256": "9ccba0ec51907ad7ec200921f628e28774af1a7d4b0bb42e410afa9c95960578",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0060000.geojson",
+      "bytes": 9359259,
+      "sha256": "c7f72207985121f38ec5d6ecd37b885bbb58b6ece3ecc6a16279af4cded3cc18",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0080000.geojson",
+      "bytes": 9336715,
+      "sha256": "27057041de4801aec4e1ae8fbbc39270eb1a1f13a2e61c943dd78dd64d839d1e",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0100000.geojson",
+      "bytes": 9323449,
+      "sha256": "a5e601805ae0f0f7a344af828296446c02f9af5c1f4f9105265395967bd5c712",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0120000.geojson",
+      "bytes": 9296702,
+      "sha256": "999297c60575ce576235ae48f010f80df7fcd9014229452f4ee111016b449c3f",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0140000.geojson",
+      "bytes": 9318659,
+      "sha256": "1c98e6ce5d33f5d5c575bf7c8933030bcb5a664d775997142c390e009c20cb53",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0160000.geojson",
+      "bytes": 9324326,
+      "sha256": "b225563a06ffc3231b44db54279107749f766c11779b7b175c09be34c6e449ae",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0180000.geojson",
+      "bytes": 9338775,
+      "sha256": "3124eda4f820e854b3f512b6eda81dda0f3bf48a84a8e7229429b64839834fb5",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0200000.geojson",
+      "bytes": 9345928,
+      "sha256": "4d126354d9d494913c73a02962c3082321aec72f7414e8833be21d756b2f3815",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0220000.geojson",
+      "bytes": 9371525,
+      "sha256": "310092dde0c415c5cdce3b3b9eeb689527b3007166eecd9f8212a3061645871e",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0240000.geojson",
+      "bytes": 9364878,
+      "sha256": "6a1c18a73d076a462ca044b5bc303457e6f043aefaf2486bcafc379de785e228",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0260000.geojson",
+      "bytes": 9392802,
+      "sha256": "8ab36d103555ff5c03731103175745c929fce2df23031c61efd17a0205e5e63c",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0280000.geojson",
+      "bytes": 9360706,
+      "sha256": "cde60448db3287243431b07128056b0075648349f4875042d35b7951ef9d415a",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0300000.geojson",
+      "bytes": 9313593,
+      "sha256": "7052f5c68a86a37635825bfc42b622755ff95c9fc37dc933264227d28356c8ba",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0320000.geojson",
+      "bytes": 9355312,
+      "sha256": "b5c3c78b96e0b3aae2c423e6167d7d53e5d00903410e1c8b930569ab62f8795c",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0340000.geojson",
+      "bytes": 9316480,
+      "sha256": "21dd68836519c8f1cdabd00a252b6c4fb617ffd1571415616ac5a3ea683c83c9",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0360000.geojson",
+      "bytes": 9289420,
+      "sha256": "38b0d10d5b8645627ebe2e18e9633ffee10b3065a1917200d507b5e81778e40d",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0380000.geojson",
+      "bytes": 9285556,
+      "sha256": "a46f9f70e96a7caed4534f64b9b5d6109b6cba3df89f65d4b97baf027a874895",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0400000.geojson",
+      "bytes": 9383210,
+      "sha256": "ae26ee94b584892da1b7659c4fc58eed2e35b365eafcf4e5f650131ef59f70bf",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0420000.geojson",
+      "bytes": 9293857,
+      "sha256": "66d9c9995ad3aed43a5f725326da0e417d64627381bfd705a47d3df87a906629",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0440000.geojson",
+      "bytes": 9355352,
+      "sha256": "ed63b2e55ee45798d670eda8cf13f1bd9118ea43e1bfd81a956648725ff361a5",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0460000.geojson",
+      "bytes": 9402015,
+      "sha256": "fb2ac856fb7beebef0ff37aeb1e6e53ddf488d4b9dad0a4efc02251c04707728",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0480000.geojson",
+      "bytes": 9352516,
+      "sha256": "60a2e20c9631eadd436a7e15633fd8685309d51de38aa9ce05c118ee9cc9539a",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0500000.geojson",
+      "bytes": 9339556,
+      "sha256": "9f0b53fed5cdbcfefb019cadfe987abfa2dbc39adb2875ecbcfabec28911fb04",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0520000.geojson",
+      "bytes": 9311815,
+      "sha256": "74e42d818afe4eb2e9705f9f371d2c1e085d3476cb2f846f11e3bb6c7e9747c4",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0540000.geojson",
+      "bytes": 9354752,
+      "sha256": "b3b6492fac72e5b69e73c107ee2302853751d0a2650f1f02adfd090b41055921",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0560000.geojson",
+      "bytes": 9304688,
+      "sha256": "9d79ddb802ec2c13b4f71d848752c9f9e49992bc8c4eafb7b9727b7909917820",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0580000.geojson",
+      "bytes": 9323059,
+      "sha256": "3f8cbb5c9bfc6774dea43063e7e74684248ad129609145a88ade7a59fccd8852",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0600000.geojson",
+      "bytes": 9461801,
+      "sha256": "0fd48d0e14ce5c216065ec120a9122ec30c7d65bf639ec2b235cdb614d1b3ff5",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0620000.geojson",
+      "bytes": 9309828,
+      "sha256": "671b05e0243e8236ed525ba23d3976051232a4ba5735e8e6f30366f8d1444e6f",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0640000.geojson",
+      "bytes": 9367861,
+      "sha256": "9d8f756b5f1a1e0489568e674592551e34fe69dad5aabd7183c473a2af6e2acb",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0660000.geojson",
+      "bytes": 9276464,
+      "sha256": "5fd9f411b7319d8505ad2696e92f213ba9d61785dae744c598798b2e4d6aada4",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0680000.geojson",
+      "bytes": 9369549,
+      "sha256": "9e1b225c8d1ee543213b6496dbd7ac973b2690e543c21017a4b26a113c3baa32",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0700000.geojson",
+      "bytes": 9353617,
+      "sha256": "bf1a361f0595b39a8da32925ce350a658920c3dc51315f997687ca8c2e5add8f",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0720000.geojson",
+      "bytes": 9343575,
+      "sha256": "e4c44872fdc8c482598bcec0214f93480bf9fca2eaaca8d1367b10dc91ee2d93",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0740000.geojson",
+      "bytes": 9346067,
+      "sha256": "8a446fee7c20237cf6d47fee41f51c5bdfe99a59a5103134e55aa080b559ce0a",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0760000.geojson",
+      "bytes": 9366867,
+      "sha256": "d75f5b3cf66c61f92918a3804e922d14a2d41763e5ddc5ef14e7e2642141ebfc",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0780000.geojson",
+      "bytes": 9113424,
+      "sha256": "7f982735bc2bec0ae78ca42d023aaefc3ff1cc3470715c12b371155fd1c299ca",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0800000.geojson",
+      "bytes": 7263237,
+      "sha256": "1ec07185cbee72d51da543c4caaa2c0da4fa559a8c4c0e0367caac7d1bd84621",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0820000.geojson",
+      "bytes": 7048355,
+      "sha256": "bb7fa38198967ff17e46ac5b0ef8113d164233c905ca0f41d65b93bf2cafef5a",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0840000.geojson",
+      "bytes": 7246738,
+      "sha256": "2c4796cd8f08635c017e0a416ae6be633913a755293811d5391e70556779e28f",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0860000.geojson",
+      "bytes": 7838661,
+      "sha256": "7562926c1a882653fa82b12309b1eebb76c7333790a4be83e39f027989dfbd31",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0880000.geojson",
+      "bytes": 7609225,
+      "sha256": "4557826c8b5255580e781235b6484223323acc9e2545f6c027a0bf4137d8da1a",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0900000.geojson",
+      "bytes": 8176745,
+      "sha256": "8c96d2753fb681b257582946a2107a02ba6a8aea3b0d376e81bcd1556ae4aba5",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0920000.geojson",
+      "bytes": 8893165,
+      "sha256": "9e76b74fb2f7a53c82be12dd533206d8df9846f275ecbeedb600f8fa540e1cd5",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0940000.geojson",
+      "bytes": 8088165,
+      "sha256": "95a1ab90b876edf382500c4d37d942949ada071623fc89cb0b592aa0718dbc19",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0960000.geojson",
+      "bytes": 6822438,
+      "sha256": "700a7fb21ff403eb71cbdcfc389ed26e46201cc2c3608690eb8ca7c595ce9a96",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-0980000.geojson",
+      "bytes": 6738384,
+      "sha256": "95648f9ae87cc68daed88d11b3f28fbebbe211e07054c93b7691f474f1aaf0f5",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-1000000.geojson",
+      "bytes": 6854289,
+      "sha256": "8b00a1f39101d6f997ed896deb20a20c87c7bf812d04de2956670b36142a2d1a",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-1020000.geojson",
+      "bytes": 6847425,
+      "sha256": "cf3f75590e292047c0a0fdd8bfa532839716a8c5b9ff4e0a80c712b76f92c068",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-1040000.geojson",
+      "bytes": 7812363,
+      "sha256": "83ab136396320133946cb29c0de5334f108a9e7203d799b3055e4e8d2187f08c",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-1060000.geojson",
+      "bytes": 7577301,
+      "sha256": "402fc452b575f24de3d039e84ef2f330255e237aa50776cc21c6c5201eeaa2ec",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/official-buildings/page-1080000.geojson",
+      "bytes": 725963,
+      "sha256": "63ec7db0b494c40e4737464ef25c706234de04a27ecceeb71a8bc5e6c9afda9c",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/populated_blocks.json",
+      "bytes": 4604838,
+      "sha256": "21af687afbfe35a59999b02d57402519f37521e86d7dc4ab59651e7e94a038c9",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/populated_blocks.json.source.json",
+      "bytes": 536,
+      "sha256": "19e78c69743f735e95b1d904cc89806bbb996c50f639552d1020a4914421e927",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/snap_metadata.json",
+      "bytes": 12693,
+      "sha256": "a8df439d45275d760863430670a35658ff370a445764150a2f5b7187d04a4f5b",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/snap_metadata.json.source.json",
+      "bytes": 350,
+      "sha256": "d62542d98eba7dfbd9892de1e8b212f43fc613369e00390238137eb78eced121",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/snap_retailers_all_categories.geojson",
+      "bytes": 4669024,
+      "sha256": "1fc6354af6375428001c7029aec92453f5d8dd1acd451bd9b3351c544fb2969b",
+      "kind": "source-input"
+    },
+    {
+      "path": "data/raw/nyc/snap_retailers_all_categories.geojson.source.json",
+      "bytes": 628,
+      "sha256": "a95cd9fd9a24e26a278750059b2c519cb2ba0b70d3fc9537ca945bc4cf601b3f",
+      "kind": "source-input"
+    }
+  ]
+}

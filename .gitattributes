@@ -1,4 +1,6 @@
 *.pdf binary
 *.csv text eol=lf
+# Source snapshots are hash-bound and must retain the publisher's exact bytes.
+data/raw/nyc/** -text
 # Preserve the original Springer distribution notice exactly.
 paper-drafts/foodprint-nyc-framework/springer-history.txt -whitespace
