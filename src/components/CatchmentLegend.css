@@ -1,0 +1,7 @@
+.fp-catchment-legend .fp-catchment-scenario{margin-top:4px;color:#536d54;font-weight:600}
+.fp-catchment-legend .fp-map-swatches{margin-top:9px}
+.fp-catchment-legend .fp-map-swatches span{min-width:0;flex:1;text-align:center;padding:7px 2px;font-size:8px;text-shadow:none}
+.fp-catchment-legend .fp-catchment-key{display:flex;align-items:center;gap:5px;margin-top:7px}
+.fp-catchment-key i{display:inline-block;width:10px;height:9px;flex-shrink:0;border:1px solid #afb6a8}
+.fp-catchment-legend .fp-catchment-status{color:#74634b;margin-top:8px;line-height:1.7}
+@media(max-width:760px){.fp-catchment-legend .fp-map-swatches span{font-size:7px;padding:6px 1px}.fp-catchment-legend small{font-size:8px;line-height:1.6}}

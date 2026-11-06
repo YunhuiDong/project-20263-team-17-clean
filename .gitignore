@@ -7,8 +7,8 @@ __pycache__/
 data-cache/
 tmp/
 # Reproducible raw queries, regional extracts and intermediate caches.
-# Published inputs, provenance and validation records are in public/data/la/.
-data/raw/la/
+# Analysis inputs, provenance and validation records are under public/data/.
+data/raw/
 paper-drafts/**/*.aux
 paper-drafts/**/*.log
 paper-drafts/**/*.out
@@ -16,3 +16,14 @@ paper-drafts/**/*.blg
 paper-drafts/**/*.bbl
 paper-drafts/**/*.pdf
 paper-drafts/**/compile-output.txt
+# NYC research support stays local until explicitly selected for sharing.
+paper-drafts/foodprint-nyc-framework/
+output/nyc/
+output/pdf/foodprint-nyc-*.pdf
+output/presentations/foodprint-nyc-*.pptx
+output/overleaf/Foodprint-NYC-*.zip
+# Machine-specific presentation tooling and local verification receipts.
+docs/nyc/review/build-slides.mjs
+docs/nyc/review/edit-slides.mjs
+docs/nyc/review/release-checks.json
+docs/nyc/review/local-cleanup-checks.json

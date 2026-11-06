@@ -1,4 +1,4 @@
-import { isNumber } from './laAnalysis.js';
+import { isNumber } from './cityAnalysis.js';
 export const TIME_COLORS = [[33,109,91],[100,158,132],[169,197,158],[223,212,164],[208,156,112],[176,104,79]];
 export const DETOUR_COLORS = [[214,224,191],[206,200,169],[198,175,146],[189,151,124],[181,126,101],[173,102,79]];
 const TIME_LABELS = ['0–5','5–10','10–15','15–20','20–25','25+'];
@@ -25,4 +25,35 @@ export function tractColor(metric, group, mode, threshold) {
   const bin = encodingBin(value, mode);
   if (bin === null) return mode === 'time' && entry.status === 'over-budget' ? [143,84,66,185] : [166,171,164,100];
   return [...mapLegend(mode)[bin].color, mode === 'time' && entry.minutes > threshold ? 155 : 195];
+}
+
+// Opaque bins keep the destination coverage scale independent of the basemap or
+// an underlying travel-time choropleth. The same bins supply map and legend.
+export const CATCHMENT_NO_ORIGINS = [190, 195, 187, 255];
+export const CATCHMENT_NOT_ASSESSED = [226, 229, 222, 255];
+const CATCHMENT_LABELS = ['0%', '>0–25%', '>25–50%', '>50–75%', '>75–100%'];
+const CATCHMENT_COLORS = {
+  supermarket: [[245, 247, 241], [211, 232, 218], [160, 205, 179], [88, 163, 129], [21, 105, 82]],
+  convenience: [[248, 245, 239], [244, 220, 202], [232, 182, 150], [215, 132, 94], [181, 76, 39]],
+};
+export function catchmentLegend(group = 'supermarket') {
+  const colors = CATCHMENT_COLORS[group] || CATCHMENT_COLORS.supermarket;
+  return colors.map((color, index) => ({ label: CATCHMENT_LABELS[index], color, darkText: index < 4 }));
+}
+export function catchmentBin(share) {
+  if (!isNumber(share) || share < 0 || share > 1) return null;
+  return share === 0 ? 0 : share <= .25 ? 1 : share <= .5 ? 2 : share <= .75 ? 3 : 4;
+}
+export function catchmentState(store, enabled, excludedStoreId = null) {
+  if (!enabled || !store) return 'hidden';
+  if (store.id === excludedStoreId) return 'unavailable';
+  if (!store.routingStatus && !store.connectorStatus) return 'unassessed';
+  if (/unresolved|unverified|invalid|missing/i.test(`${store.routingStatus || ''} ${store.connectorStatus || ''}`)) return 'unassessed';
+  return 'active';
+}
+export function catchmentColor(metric, group, state = 'active') {
+  if (!metric || !metric.originCount || !(metric.totalWeight > 0)) return CATCHMENT_NO_ORIGINS;
+  if (state !== 'active') return CATCHMENT_NOT_ASSESSED;
+  const bin = catchmentBin(metric.catchmentShare);
+  return bin === null ? CATCHMENT_NOT_ASSESSED : [...catchmentLegend(group)[bin].color, 255];
 }

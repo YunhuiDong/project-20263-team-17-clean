@@ -1,23 +1,54 @@
-import { isNumber } from '../lib/laAnalysis';
+import {useMemo, useState} from 'react';
+import {comparisonKeyboardIndex, comparisonView} from '../lib/comparisonView';
+import './TractComparison.css';
+
 export default function TractComparison({metrics,group,selectedId,onSelect}) {
-  const points=metrics.filter(m=>isNumber(m[group].minutes)&&isNumber(m[group].directMinutes));
-  const max=Math.max(10,Math.ceil(points.reduce((v,m)=>Math.max(v,m[group].minutes,m[group].directMinutes),0)/10)*10);
-  const plot={left:52,top:20,width:490,height:222};
-  const sx=x=>plot.left+x/max*plot.width,sy=y=>plot.top+plot.height-y/max*plot.height;
-  const ticks=Array.from({length:6},(_,i)=>i*max/5);
-  const selected=points.find(p=>p.id===selectedId);
-  return <section className="la-comparison" aria-labelledby="comparison-title">
-    <div className="la-section-title"><div><span className="la-eyebrow">PRIMARY VISUALIZATION CHALLENGE</span><h2 id="comparison-title">A nearby store can still be a longer walk.</h2></div><span className="la-dot-key"><i/> One dot = one tract</span></div>
-    <p>The same destination, compared two ways. Dots above the diagonal need more time on the modeled pedestrian network than a direct line suggests. Select a tract to inspect its route.</p>
-    <svg viewBox="0 0 580 290" role="img" aria-label="Linked scatterplot of tract mean direct walking baseline against modeled network walking time">
-      {ticks.map(t=><g key={t}><line x1={sx(t)} x2={sx(t)} y1={plot.top} y2={sy(0)} stroke="#e1e6db"/><line x1={sx(0)} x2={sx(max)} y1={sy(t)} y2={sy(t)} stroke="#e1e6db"/><text x={sx(t)} y={sy(0)+17} textAnchor="middle" fontSize="10" fill="#687b69">{Math.round(t)}</text><text x={sx(0)-10} y={sy(t)+3} textAnchor="end" fontSize="10" fill="#687b69">{Math.round(t)}</text></g>)}
-      <line x1={sx(0)} x2={sx(max)} y1={sy(0)} y2={sy(max)} stroke="#9da897" strokeDasharray="4 4"/>
-      <text x={sx(max*0.66)} y={sy(max*0.66)+16} fontSize="9" fill="#7c8775">Equal time</text>
-      {points.map(m=><circle key={m.id} cx={sx(m[group].directMinutes)} cy={sy(m[group].minutes)} r={m.id===selectedId?5.2:2.7} fill={m.id===selectedId?'#183e2b':m[group].detourRatio>1.8?'#bb7651':'#47816a'} fillOpacity={m.id===selectedId?1:.4} stroke={m.id===selectedId?'#fff':'none'} strokeWidth="1.5" onClick={()=>onSelect(m.id)} style={{cursor:'pointer'}}><title>{m.name}: direct {m[group].directMinutes.toFixed(1)} min; modeled {m[group].minutes.toFixed(1)} min</title></circle>)}
-      {selected&&<circle cx={sx(selected[group].directMinutes)} cy={sy(selected[group].minutes)} r="8" stroke="#25472e" strokeWidth="1.1" fill="none" pointerEvents="none"/>}
-      <text x={plot.left+plot.width/2} y="282" textAnchor="middle" fontSize="11" fill="#4e6451">Direct-line walking baseline (minutes)</text>
-      <text transform={`translate(14 ${plot.top+plot.height/2}) rotate(-90)`} textAnchor="middle" fontSize="11" fill="#4e6451">Modeled network walk (minutes)</text>
+  const [range,setRange]=useState('focus');
+  const view=useMemo(()=>comparisonView(metrics,group,{range,selectedId}),[metrics,group,range,selectedId]);
+  const {points,maximum,selected}=view;
+  const plot={left:60,top:20,width:490,height:260};
+  const sx=x=>plot.left+x/maximum*plot.width,sy=y=>plot.top+plot.height-y/maximum*plot.height;
+  const tickCount=range==='focus'?6:5;
+  const ticks=Array.from({length:tickCount+1},(_,i)=>i*maximum/tickCount);
+  const formatTick=value=>Number.isInteger(value)?value:value.toFixed(1);
+  const keyboardSelect=(event,index)=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();onSelect(points[index].id);return;}
+    const next=comparisonKeyboardIndex(event.key,index,points.length);
+    if(next===null)return;
+    event.preventDefault();onSelect(points[next].id);
+    event.currentTarget.ownerSVGElement.querySelectorAll('[data-tract-point]')[next]?.focus();
+  };
+  return <section className="fp-comparison" aria-labelledby="comparison-title">
+    <div className="fp-section-title"><div><span className="fp-eyebrow">PRIMARY VISUALIZATION CHALLENGE</span><h2 id="comparison-title">A nearby store can still be a longer walk.</h2></div><span className="fp-dot-key"><i/> One dot = one tract</span></div>
+    <p className="fp-comparison-description">Compare the same destinations by direct distance and the modeled walking network. Dots above the diagonal indicate a longer network walk. Select a tract to inspect its route.</p>
+    <div className="fp-comparison-tools">
+      <div className="fp-comparison-range" role="group" aria-label="Comparison display range">
+        <button type="button" aria-pressed={range==='focus'} onClick={()=>setRange('focus')}>Focus: 0–30 min</button>
+        <button type="button" aria-pressed={range==='all'} onClick={()=>setRange('all')}>Full range</button>
+      </div>
+      <span>Display range only · walking budget stays unchanged</span>
+    </div>
+    <div className="fp-comparison-window" id="comparison-window-summary" aria-live="polite">
+      <strong>{points.length.toLocaleString()} shown</strong>
+      <span>{view.outsideCount.toLocaleString()} outside {range==='focus'?'the 0–30 min window':'the displayed range'}</span>
+      <span>{view.incompleteCount.toLocaleString()} without complete paired estimates</span>
+    </div>
+    {selected&&!view.selectedVisible&&<div className="fp-comparison-outside" role="status">
+      <span><strong>{selected.name}</strong> is outside this window: {selected[group].directMinutes.toFixed(1)} min direct, {selected[group].minutes.toFixed(1)} min network.</span>
+      <button type="button" onClick={()=>setRange('all')}>Show selected tract in full range</button>
+    </div>}
+    <svg viewBox="0 0 590 330" role="group" aria-label={`Linked direct versus network walking-time scatterplot, both axes 0 to ${maximum} minutes. Use arrow keys between visible tract points.`} aria-describedby="comparison-window-summary">
+      {ticks.map(t=><g key={t}><line x1={sx(t)} x2={sx(t)} y1={plot.top} y2={sy(0)} stroke="#dce3d8"/><line x1={sx(0)} x2={sx(maximum)} y1={sy(t)} y2={sy(t)} stroke="#dce3d8"/><text className="fp-comparison-tick" x={sx(t)} y={sy(0)+19} textAnchor="middle">{formatTick(t)}</text><text className="fp-comparison-tick" x={sx(0)-10} y={sy(t)+4} textAnchor="end">{formatTick(t)}</text></g>)}
+      <line x1={sx(0)} x2={sx(maximum)} y1={sy(0)} y2={sy(maximum)} stroke="#6c7e68" strokeWidth="1.2" strokeDasharray="5 4"/>
+      <text className="fp-comparison-equal" x={sx(maximum*.66)} y={sy(maximum*.66)+19}>Equal time</text>
+      {points.map((m,index)=><circle key={m.id} data-tract-point role="button" tabIndex={m.id===view.tabStopId?0:-1} aria-label={`${m.name}: direct ${m[group].directMinutes.toFixed(1)} minutes, modeled ${m[group].minutes.toFixed(1)} minutes. Select tract.`} onKeyDown={event=>keyboardSelect(event,index)} cx={sx(m[group].directMinutes)} cy={sy(m[group].minutes)} r={m.id===selectedId?5.4:2.4} fill={m.id===selectedId?'#183e2b':m[group].detourRatio>1.8?'#a95c34':'#26725b'} fillOpacity={m.id===selectedId?1:.45} stroke={m.id===selectedId?'#fff':'none'} strokeWidth="1.5" onClick={()=>onSelect(m.id)} style={{cursor:'pointer'}}><title>{m.name}: direct {m[group].directMinutes.toFixed(1)} min; modeled {m[group].minutes.toFixed(1)} min</title></circle>)}
+      {view.selectedVisible&&<circle cx={sx(selected[group].directMinutes)} cy={sy(selected[group].minutes)} r="8.5" stroke="#25472e" strokeWidth="1.3" fill="none" pointerEvents="none"/>}
+      {!points.length&&<text className="fp-comparison-empty" x={sx(maximum/2)} y={sy(maximum/2)} textAnchor="middle">{view.paired.length?'No paired estimates in this window':'No complete paired estimates'}.</text>}
+      <text className="fp-comparison-axis" x={plot.left+plot.width/2} y="323" textAnchor="middle">Direct-line walking baseline (minutes)</text>
+      <text className="fp-comparison-axis" transform={`translate(15 ${plot.top+plot.height/2}) rotate(-90)`} textAnchor="middle">Modeled network walk (minutes)</text>
     </svg>
-    <div className="la-chart-caption"><span>{points.length.toLocaleString()} tracts with complete paired estimates{metrics.length-points.length>0?` · ${(metrics.length-points.length).toLocaleString()} omitted for incomplete estimates`:''}</span><span>Direct lines are a comparison baseline, not walkable paths.</span></div>
+    <div className="fp-comparison-colors"><span><i/> Other complete pairs</span><span><i/> Network/direct &gt;1.8×</span></div>
+    <div className="fp-comparison-selection" aria-live="polite">{selected?<><strong>{selected.name}</strong><span>{selected[group].directMinutes.toFixed(1)} min direct → {selected[group].minutes.toFixed(1)} min network</span><span>{(selected[group].minutes-selected[group].directMinutes).toFixed(1)} additional modeled minutes</span></>:view.selectedIncomplete?'Selected tract has incomplete paired estimates. Its access details remain available on the map.':'Select a dot to link the comparison with the map and route evidence.'}</div>
+    <div className="fp-chart-caption fp-comparison-caption"><span>{view.paired.length.toLocaleString()} complete pairs in total. Windowed points remain available in Full range.</span><span>Direct lines are a comparison baseline, not walkable paths.</span></div>
   </section>;
 }

@@ -1,0 +1,32 @@
+flowchart TB
+  Q["Foodprint NYC<br/>Two visualization challenges:<br/>Proximity versus network access<br/>Readable tract summaries and selected routes"]
+  subgraph Inputs["1. Public geographic inputs"]
+    C["Census 2020 city and tract geometry<br/>All five boroughs<br/>Populated block internal points and weights"]
+    S["USDA SNAP retailer snapshot<br/>Supermarket / Super Store / Convenience Store<br/>City plus 3 km destination buffer"]
+    O["Matching OSM New York and New Jersey extracts<br/>Walking ways, restrictions, signals and entrances<br/>Coverage audit across the full study buffer"]
+    F["NYC OTI building and garage footprints<br/>Municipal Polygon / MultiPolygon geometry<br/>Exclude placeholders, canopies and skybridges"]
+  end
+  Q --> C
+  Q --> S
+  Q --> O
+  Q --> F
+  C --> P["Population-weighted origin clusters<br/>Up to five actual block points per populated tract<br/>Conserve every assigned 2020 population weight"]
+  O --> G["Directed pedestrian graph<br/>Respect way and node permissions<br/>Deduplicate shared state-extract ways"]
+  F --> A["Audit newly introduced endpoint approaches<br/>Buildings, walls and blocked-node buffers<br/>Disclose inferred access and relocated proxies"]
+  G --> A
+  P --> A
+  S --> A
+  A --> R["Offline shortest-distance routing<br/>Exact nearest included retailer in each group<br/>Complete sparse alternatives within 30 base minutes"]
+  R --> T["Walking-time assumptions<br/>Route distance at 4.8 km/h<br/>Optional 0 / 15 / 30 seconds per mapped signal<br/>Waiting does not re-optimize the route"]
+  R --> V["Computational and reference checks<br/>Population, identifiers, endpoints and path lengths<br/>Bounded independent routing-engine comparison<br/>No field travel-time accuracy claim"]
+  T --> AG["Aggregate origin measures to census tracts<br/>Population-weighted time, access share and choices<br/>Retain unresolved weight and budget limits"]
+  V --> AG
+  AG --> UI["Interactive NYC atlas<br/>Tract choropleth and paired borough comparison<br/>Matched direct/network plot and linked selection"]
+  UI --> D["On-demand local route evidence<br/>Destination catchments and representative paths<br/>Actual footprints and rejected access shortcuts<br/>Layer switches, search and CSV export"]
+  D --> E["Research evidence and writing framework<br/>Source tables, model sensitivity, maps and checks<br/>Students supply interpretation and formal narrative"]
+  classDef source fill:#f2f5ee,stroke:#a7b5a4,color:#193e34;
+  classDef step fill:#e6f1ec,stroke:#68a999,color:#193e34;
+  classDef check fill:#fff1e7,stroke:#c99170,color:#593b2c;
+  class C,S,O,F source;
+  class Q,P,G,A,R,T,AG,UI,D,E step;
+  class V check;

@@ -1,4 +1,4 @@
 *.pdf binary
 *.csv text eol=lf
 # Preserve the original Springer distribution notice exactly.
-paper-drafts/foodprint-overleaf/springer-history.txt -whitespace
+paper-drafts/foodprint-nyc-framework/springer-history.txt -whitespace
