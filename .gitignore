@@ -6,6 +6,7 @@ __pycache__/
 .DS_Store
 data-cache/
 tmp/
+.playwright-cli/
 # Small raw query responses and source records are shared in Git.
 # Frozen regional extracts and building pages are GitHub Release assets.
 data/raw/*

@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assetUrl,buildTractMetrics,getOriginAccess,selectRouteDetails,summarizeAtlas,summarizeBoroughs} from '../src/lib/cityAnalysis.js';
 const atlas=JSON.parse(fs.readFileSync(new URL('../public/data/nyc/atlas.json',import.meta.url),'utf8'));
-const publicRoot=path.resolve(new URL('../public',import.meta.url).pathname);
+const publicRoot=fileURLToPath(new URL('../public',import.meta.url));
 const groups=['supermarket','convenience'];
 const analysis=buildTractMetrics(atlas,{threshold:15,waitSeconds:0});
 

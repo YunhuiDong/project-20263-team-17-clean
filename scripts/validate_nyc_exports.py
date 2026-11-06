@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def check(root=None):
     root = root or ROOT / 'public/data/nyc'
     atlas_path = root / 'atlas.json'
-    atlas = json.loads(atlas_path.read_text())
+    atlas = json.loads(atlas_path.read_text(encoding='utf-8'))
     assert atlas['meta']['city'] == 'New York City, New York'
     assert atlas['meta']['routingCrs'] == 'EPSG:32618'
     source = atlas['meta']['networkSource']
@@ -83,7 +83,7 @@ def check(root=None):
     assert len(chunks) == len(tract_ids) + len(stores)
     routes_checked = 0; vertices = 0; nearest_routes_seen = set()
     for path in chunks:
-        detail = json.loads(path.read_text())
+        detail = json.loads(path.read_text(encoding='utf-8'))
         assert detail['buildings']['type'] == 'FeatureCollection'
         assert detail['entrances']['type'] == 'FeatureCollection'
         if path.parent.name == 'routes':
@@ -142,5 +142,5 @@ if __name__ == '__main__':
     report = check()
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(json.dumps(report, indent=2) + '\n')
+        args.report.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False))
