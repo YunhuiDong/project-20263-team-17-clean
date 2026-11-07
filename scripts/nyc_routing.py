@@ -127,7 +127,7 @@ def study_boundary(base):
     path = RAW / 'city.geojson'
     if not path.exists():
         raise RuntimeError('Run scripts/build_nyc_data.py first: unsimplified Census city boundary is required.')
-    collection = json.loads(path.read_text())
+    collection = json.loads(path.read_text(encoding='utf-8'))
     return unary_union([shape(feature['geometry']) for feature in collection['features']])
 
 
@@ -141,7 +141,7 @@ def official_buildings(network, base):
     manifest_path = RAW / 'official-buildings/manifest.json'
     if not manifest_path.exists():
         raise RuntimeError('Complete filtered official NYC BUILDING snapshot/manifest is required before routing.')
-    manifest = json.loads(manifest_path.read_text())
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     if set(map(int, manifest['includedFeatureCodes'])) != {2100, 5110}:
         raise RuntimeError('Official footprint snapshot must contain building/garage feature codes 2100 and5110 only.')
     expected = manifest['binding']['expectedRecords']
@@ -154,7 +154,7 @@ def official_buildings(network, base):
                'osmSha256': network['source']['sha256'], 'schema': 1}
     normalized = RAW / 'official_buildings_v1.pkl.gz'
     inputs = RAW / 'official_buildings_v1.inputs.json'
-    previous = json.loads(inputs.read_text()) if inputs.exists() else None
+    previous = json.loads(inputs.read_text(encoding='utf-8')) if inputs.exists() else None
     # Hash every source page even on a cache hit, binding the actual local bytes.
     for page in manifest['pages']:
         path = ROOT / page['path']
@@ -167,7 +167,7 @@ def official_buildings(network, base):
     else:
         merged = []; repaired = 0
         for page in manifest['pages']:
-            payload = json.loads((ROOT / page['path']).read_text())
+            payload = json.loads((ROOT / page['path']).read_text(encoding='utf-8'))
             for feature in payload['features']:
                 props = feature['properties']
                 if int(props['feature_code']) not in {2100, 5110}:
@@ -233,7 +233,7 @@ def prepare_network(base, refresh=False):
         download(URL_ROOT + f'{state}-latest.osm.pbf', RAW / f'{state}-latest.osm.pbf', refresh)
         download(URL_ROOT + f'{state}.poly', RAW / f'{state}.poly', refresh)
         sources.append(file_manifest(state))
-        polygons.append(parse_poly((RAW / f'{state}.poly').read_text()))
+        polygons.append(parse_poly((RAW / f'{state}.poly').read_text(encoding='utf-8')))
     timestamps = {source['osmTimestamp'] for source in sources}
     if None in timestamps or '' in timestamps or len(timestamps) != 1:
         raise RuntimeError('NY and NJ must have matching, recorded OSM snapshot timestamps; refresh both extracts.')
@@ -257,7 +257,7 @@ def prepare_network(base, refresh=False):
     binding_path = RAW / 'routing_extract_v1.inputs.json'
     binding = {'sources': [{'sha256': s['sha256'], 'osmTimestamp': s['osmTimestamp']} for s in sources],
                'bounds': list(bounds), 'extractSchema': 1, 'crs': 'EPSG:32618'}
-    previous = json.loads(binding_path.read_text()) if binding_path.exists() else None
+    previous = json.loads(binding_path.read_text(encoding='utf-8')) if binding_path.exists() else None
     if cache.exists() and (refresh or binding != previous):
         core.log('Invalidating NYC cache after source, bounds or schema change')
         cache.unlink()

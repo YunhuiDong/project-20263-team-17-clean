@@ -167,7 +167,12 @@ class RawSnapshotTests(unittest.TestCase):
         outside = self.work / 'outside'
         outside.mkdir()
         (self.root / 'data/raw').mkdir(parents=True)
-        (self.root / 'data/raw/nyc').symlink_to(outside, target_is_directory=True)
+        try:
+            (self.root / 'data/raw/nyc').symlink_to(outside, target_is_directory=True)
+        except OSError as error:
+            if getattr(error, 'winerror', None) == 1314:
+                self.skipTest('Windows account cannot create symlinks (WinError 1314)')
+            raise
         with self.assertRaisesRegex(SnapshotError, 'symlink'):
             self.restore()
         self.assertEqual(list(outside.iterdir()), [])

@@ -20,6 +20,7 @@ from scipy.sparse.csgraph import dijkstra
 from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon, mapping
 from shapely.ops import nearest_points
+from route_sampling import representative_catchments
 
 # Geographic configuration is supplied by the city adapter, never inferred.
 OUT = None
@@ -39,7 +40,7 @@ def log(*args):
 
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, separators=(',', ':'), ensure_ascii=False))
+    path.write_text(json.dumps(value, separators=(',', ':'), ensure_ascii=False), encoding='utf-8')
 
 
 def permitted(tags):
@@ -326,7 +327,7 @@ def build(base_path=None, refresh=False):
         raise RuntimeError('Configure output, asset prefix and projection through a city adapter')
     start = time.time()
     base_path = base_path or OUT / 'base.json'
-    base = json.loads(base_path.read_text())
+    base = json.loads(base_path.read_text(encoding='utf-8'))
     network = prepare_network(base, refresh=refresh)
     resolver = AccessResolver(network)
     log('Resolving', len(base['stores']), 'store and', len(base['origins']), 'origin approaches')
@@ -385,9 +386,9 @@ def build(base_path=None, refresh=False):
                 direct_m = math.dist(XY(*origin['coordinates']), XY(*store['coordinates']))
                 origin['times'].append([i, round(total / WALK_M_PER_MIN, 3), round(total, 2), count, round(direct_m, 2)])
                 caught.append((origin, total, count)); od_pairs += 1
-        # Deterministic, geographically ordered representative origins, at most20.
-        caught.sort(key=lambda item: (item[0]['tractId'], item[0]['id']))
-        selected = caught if len(caught) <= 20 else [caught[int(j)] for j in np.linspace(0, len(caught) - 1, 20)]
+        # Preserve scenario minima, then add spatial context; every nonempty
+        # supported budget has a qualifying representative after regeneration.
+        selected = representative_catchments(caught)
         routes = [route_from_parents(origin, store, network, parents, i, total, count) for origin, total, count in selected]
         write_json(OUT / 'routes' / f'{store["id"]}.json', details_context(routes, resolver, stores))
         if (i + 1) % 50 == 0:

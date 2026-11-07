@@ -6,10 +6,11 @@ import Map from 'react-map-gl/maplibre';
 import * as maplibregl from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import {Focus} from 'lucide-react';
-import { formatMinutes, selectRouteDetails } from '../lib/cityAnalysis';
+import { selectRouteDetails } from '../lib/cityAnalysis';
 import { cityInfo, geometryBounds, initialMapView, mapFocus, originAccessFocus, viewportPadding } from '../lib/cityConfig';
 import { mapLegend, tractColor, catchmentLegend, catchmentColor, catchmentState, CATCHMENT_NO_ORIGINS, CATCHMENT_NOT_ASSESSED } from '../lib/mapEncoding';
 import './CatchmentLegend.css';
+import {tractTooltipValue} from '../lib/tractTooltip';
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 const GROUP_COLORS = { supermarket: [21,105,82], convenience: [203,104,71] };
 const STYLE = {version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm',paint:{'raster-saturation':-0.8,'raster-opacity':0.68}}]};
@@ -73,7 +74,7 @@ export default function TractMap({atlas,analysis,group,mode,threshold,waitSecond
     const unknownWeight=m?.[catchmentGroup]?.unknownWeight||0;
     const share=m?.catchmentShare;
     const catchmentText=destinationState==='unavailable'?'Destination unavailable; catchment not assessed':destinationState==='unassessed'?'Destination access unresolved; catchment not assessed':!hasPopulation?'No represented population':typeof share==='number'&&Number.isFinite(share)?`${unknownWeight>0?'≥':''}${(share*100).toFixed(1)}% of represented weight reaches this store`:'Catchment not assessed';
-    tooltip=<><strong>{m?.name}</strong><span>{catchmentVisible?catchmentText:formatMinutes(m?.[group]?.minutes,m?.[group]?.status)}</span><small>{catchmentVisible?`${threshold}-minute budget · ${waitSeconds}s per mapped signal`:`${m?.originCount} weighted origin representatives`}</small>{catchmentVisible&&destinationState==='active'&&hasPopulation&&<small>{m.totalWeight.toLocaleString()} represented 2020 population weight{unknownWeight>0?` · ${unknownWeight.toLocaleString()} unresolved weight retained in denominator`:''}</small>}</>;
+    tooltip=<><strong>{m?.name}</strong><span>{catchmentVisible?catchmentText:tractTooltipValue(m?.[group],mode)}</span><small>{catchmentVisible?`${threshold}-minute budget · ${waitSeconds}s per mapped signal`:`${m?.originCount} weighted origin representatives`}</small>{catchmentVisible&&destinationState==='active'&&hasPopulation&&<small>{m.totalWeight.toLocaleString()} represented 2020 population weight{unknownWeight>0?` · ${unknownWeight.toLocaleString()} unresolved weight retained in denominator`:''}</small>}</>;
   }
   if(hover?.kind==='store')tooltip=<><strong>{hover.object.name}</strong><span>{hover.object.group==='supermarket'?'Supermarket / large store':'Convenience store'}</span><small>Click to view modeled catchment</small></>;
   if(hover?.kind==='route')tooltip=<><strong>Mapped walking route</strong><span>{hover.object.minutes?.toFixed(1)} base minutes</span><small>{hover.object.signalCount||0} mapped traffic signals</small></>;

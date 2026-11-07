@@ -141,3 +141,9 @@ The frozen build checks 21,715 nearest paths and reports zero retained-approach 
 Useful additional checks include inspecting origins shifted more than 100 m, inferred building-edge store approaches and source disagreements; repeating conclusions across budget and waiting scenarios; and reporting genuine field measurements separately if collected. These are evaluation suggestions, not claims that a field study has already occurred.
 
 References supporting interpretation are already recorded in `docs/research/foodprint-methods-references.bib`: Graser on obstacle-aware open-space routing (a more extensive method than this endpoint check), Virkler on walking versus intersection delay, and Apparicio et al. on accessibility measures and geographic aggregation. Those papers do not supply fitted NYC speed or delay coefficients for this build.
+
+### Follow-up method audit, 6 November 2026
+
+See [method evidence and reproduction notes](nyc/method-evidence-20261106.md) for the six prioritized references, their limits, and the new 48-row descriptive origin-shift diagnostic. This diagnostic does not reroute alternative origins or estimate the effect of relocation. Timing begins at the relocated proxy and excludes the original-to-proxy displacement. All population weights remain in coverage denominators.
+
+Destination flow lines are display samples. The revised sampler preserves a minimum-cost path for each supported signal-wait setting before adding geographic representatives. `scripts/audit_route_coverage.py` checks path availability against the complete bounded OD for all 18 budget/wait combinations; it does not substitute for geometry validation or field measurements.
