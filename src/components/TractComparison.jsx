@@ -19,8 +19,8 @@ export default function TractComparison({metrics,group,selectedId,onSelect}) {
     event.currentTarget.ownerSVGElement.querySelectorAll('[data-tract-point]')[next]?.focus();
   };
   return <section className="fp-comparison" aria-labelledby="comparison-title">
-    <div className="fp-section-title"><div><span className="fp-eyebrow">PRIMARY VISUALIZATION CHALLENGE</span><h2 id="comparison-title">A nearby store can still be a longer walk.</h2></div><span className="fp-dot-key"><i/> One dot = one tract</span></div>
-    <p className="fp-comparison-description">Compare the same destinations by direct distance and the modeled walking network. Dots above the diagonal indicate a longer network walk. Select a tract to inspect its route.</p>
+    <div className="fp-section-title"><h2 id="comparison-title">Direct-line baseline vs. network walk</h2><span className="fp-dot-key"><i/> One dot = one tract</span></div>
+    <p className="fp-comparison-description">Population-weighted tract estimates for the same destinations. Points above the diagonal indicate a longer network walk. Select a tract to inspect its route.</p>
     <div className="fp-comparison-tools">
       <div className="fp-comparison-range" role="group" aria-label="Comparison display range">
         <button type="button" aria-pressed={range==='focus'} onClick={()=>setRange('focus')}>Focus: 0–30 min</button>
@@ -38,8 +38,8 @@ export default function TractComparison({metrics,group,selectedId,onSelect}) {
       <button type="button" onClick={()=>setRange('all')}>Show selected tract in full range</button>
     </div>}
     <svg viewBox="0 0 590 330" role="group" aria-label={`Linked direct versus network walking-time scatterplot, both axes 0 to ${maximum} minutes. Use arrow keys between visible tract points.`} aria-describedby="comparison-window-summary">
-      {ticks.map(t=><g key={t}><line x1={sx(t)} x2={sx(t)} y1={plot.top} y2={sy(0)} stroke="#dce3d8"/><line x1={sx(0)} x2={sx(maximum)} y1={sy(t)} y2={sy(t)} stroke="#dce3d8"/><text className="fp-comparison-tick" x={sx(t)} y={sy(0)+19} textAnchor="middle">{formatTick(t)}</text><text className="fp-comparison-tick" x={sx(0)-10} y={sy(t)+4} textAnchor="end">{formatTick(t)}</text></g>)}
-      <line x1={sx(0)} x2={sx(maximum)} y1={sy(0)} y2={sy(maximum)} stroke="#6c7e68" strokeWidth="1.2" strokeDasharray="5 4"/>
+      {ticks.map(t=><g key={t}><line x1={sx(t)} x2={sx(t)} y1={plot.top} y2={sy(0)} stroke="#e2e6e9"/><line x1={sx(0)} x2={sx(maximum)} y1={sy(t)} y2={sy(t)} stroke="#e2e6e9"/><text className="fp-comparison-tick" x={sx(t)} y={sy(0)+19} textAnchor="middle">{formatTick(t)}</text><text className="fp-comparison-tick" x={sx(0)-10} y={sy(t)+4} textAnchor="end">{formatTick(t)}</text></g>)}
+      <line x1={sx(0)} x2={sx(maximum)} y1={sy(0)} y2={sy(maximum)} stroke="#737d87" strokeWidth="1.2" strokeDasharray="5 4"/>
       <text className="fp-comparison-equal" x={sx(maximum*.66)} y={sy(maximum*.66)+19}>Equal time</text>
       {points.map((m,index)=><circle key={m.id} data-tract-point role="button" tabIndex={m.id===view.tabStopId?0:-1} aria-label={`${m.name}: direct ${m[group].directMinutes.toFixed(1)} minutes, modeled ${m[group].minutes.toFixed(1)} minutes. Select tract.`} onKeyDown={event=>keyboardSelect(event,index)} cx={sx(m[group].directMinutes)} cy={sy(m[group].minutes)} r={m.id===selectedId?5.4:2.4} fill={m.id===selectedId?'#183e2b':m[group].detourRatio>1.8?'#a95c34':'#26725b'} fillOpacity={m.id===selectedId?1:.45} stroke={m.id===selectedId?'#fff':'none'} strokeWidth="1.5" onClick={()=>onSelect(m.id)} style={{cursor:'pointer'}}><title>{m.name}: direct {m[group].directMinutes.toFixed(1)} min; modeled {m[group].minutes.toFixed(1)} min</title></circle>)}
       {view.selectedVisible&&<circle cx={sx(selected[group].directMinutes)} cy={sy(selected[group].minutes)} r="8.5" stroke="#25472e" strokeWidth="1.3" fill="none" pointerEvents="none"/>}

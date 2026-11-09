@@ -1,7 +1,13 @@
-.fp-catchment-legend .fp-catchment-scenario{margin-top:4px;color:#536d54;font-weight:600}
-.fp-catchment-legend .fp-map-swatches{margin-top:9px}
-.fp-catchment-legend .fp-map-swatches span{min-width:0;flex:1;text-align:center;padding:7px 2px;font-size:8px;text-shadow:none}
-.fp-catchment-legend .fp-catchment-key{display:flex;align-items:center;gap:5px;margin-top:7px}
-.fp-catchment-key i{display:inline-block;width:10px;height:9px;flex-shrink:0;border:1px solid #afb6a8}
-.fp-catchment-legend .fp-catchment-status{color:#74634b;margin-top:8px;line-height:1.7}
-@media(max-width:760px){.fp-catchment-legend .fp-map-swatches span{font-size:7px;padding:6px 1px}.fp-catchment-legend small{font-size:8px;line-height:1.6}}
+.fp-map-legend.fp-catchment-legend { width: 350px; max-width: calc(100% - 24px); font-family: inherit; }
+.fp-map-legend.fp-catchment-legend strong { color: var(--fp-ink, #20282d); font-size: 13px; line-height: 1.4; }
+.fp-map-legend.fp-catchment-legend small { color: var(--fp-muted, #5b6670); font-size: 12px; line-height: 1.45; }
+.fp-map-legend.fp-catchment-legend .fp-catchment-scenario { margin-top: 5px; color: #44515a; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fp-map-legend.fp-catchment-legend .fp-map-swatches { margin-top: 10px; }
+.fp-map-legend.fp-catchment-legend .fp-map-swatches span { min-width: 0; flex: 1; text-align: center; padding: 8px 1px; font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; text-shadow: none; white-space: nowrap; }
+.fp-map-legend.fp-catchment-legend .fp-catchment-key { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
+.fp-catchment-key i { display: inline-block; width: 12px; height: 10px; flex-shrink: 0; border: 1px solid #8b959d; }
+.fp-map-legend.fp-catchment-legend .fp-catchment-status { color: #805c29; margin-top: 8px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .fp-map-legend.fp-catchment-legend { max-width: calc(100% - 60px); }
+  .fp-map-legend.fp-catchment-legend .fp-map-swatches span { padding: 7px 1px; font-size: 10px; }
+}

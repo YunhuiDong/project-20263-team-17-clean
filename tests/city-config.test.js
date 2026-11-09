@@ -80,6 +80,18 @@ test('whole-city fitting reserves measured legend space without changing local f
   assert.equal(whole.bottom,225);assert.equal(whole.top,40);assert.equal(whole.left,40);
   assert(whole.bottom>140+45);
   assert.equal(viewportPadding(700,804,{whole:false,legendHeight:140}),70);
+  for(const {width,height,legendHeight} of [
+    {width:700,height:516,legendHeight:221},
+    {width:358,height:528,legendHeight:240},
+  ]){
+    const padding=viewportPadding(width,height,{whole:true,legendHeight});
+    assert(padding.bottom>=legendHeight+85,'whole-city bounds should clear the expanded legend');
+    assert(height-padding.top-padding.bottom>=64,'the fitted map should retain usable height');
+  }
   const short=viewportPadding(300,200,{whole:true,legendHeight:140});
-  assert(short.bottom<=200*.42);assert(short.top+short.bottom<200);
+  assert(Number.isFinite(short.bottom));
+  assert(200-short.top-short.bottom>=64-1e-9);
+  assert.equal(viewportPadding(300,200,{whole:false,legendHeight:140}),200/6);
+  const tiny=viewportPadding(180,120,{whole:true,legendHeight:240});
+  assert(Number.isFinite(tiny.bottom));assert(120-tiny.top-tiny.bottom>=40);
 });

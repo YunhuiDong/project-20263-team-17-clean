@@ -90,5 +90,9 @@ export function originAccessFocus(origin, acceptedConnector = []) {
 
 export function viewportPadding(width, height, {whole = false, legendHeight = 0} = {}) {
   const side=Math.min(whole?40:70,width/6,height/6);
-  return whole?{left:side,right:side,top:side,bottom:Math.min(Math.max(side,legendHeight+85),height*.42)}:side;
+  if(!whole)return side;
+  // Reserve the measured legend, keeping a usable map area on short canvases.
+  const minimumMapHeight=Math.min(64,height/3);
+  const bottom=Math.min(Math.max(side,legendHeight+85),height-side-minimumMapHeight);
+  return {left:side,right:side,top:side,bottom};
 }

@@ -1,33 +1,32 @@
-.fp-comparison p.fp-comparison-description{font-size:11px;line-height:1.7;color:#61715a;margin:12px 0}
-.fp-comparison .fp-comparison-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0 10px}
-.fp-comparison .fp-comparison-tools>span{font-size:10px;line-height:1.6;color:#65765d}
-.fp-comparison .fp-comparison-range{display:flex;gap:4px;padding:3px;border:1px solid #d6dfce;border-radius:7px;background:#f0f4e9}
-.fp-comparison .fp-comparison-range button{border:0;border-radius:4px;padding:8px 11px;background:transparent;color:#4e6646;font-size:11px;font-weight:600;min-height:35px}
-.fp-comparison .fp-comparison-range button[aria-pressed=true]{color:#fff;background:#28664f;box-shadow:0 1px 3px #1d3e2520}
-.fp-comparison .fp-comparison-range button:hover{box-shadow:inset 0 0 0 1px #688767}
-.fp-comparison .fp-comparison-window{display:flex;flex-wrap:wrap;gap:5px 12px;color:#61715a;font-size:10px;line-height:1.7}
-.fp-comparison .fp-comparison-window strong{color:#285c48}
-.fp-comparison .fp-comparison-outside{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 12px;background:#f8eedb;border-left:3px solid #aa743b;margin-top:10px;font-size:11px;color:#755426;line-height:1.6}
-.fp-comparison .fp-comparison-outside button{border:1px solid #af8b52;background:#fffaf0;border-radius:4px;padding:6px 9px;color:#6c491e;font-size:11px}
-.fp-comparison .fp-comparison-tick{font-size:12px;fill:#4d6145}
-.fp-comparison .fp-comparison-axis{font-size:12px;fill:#3f5d43}
-.fp-comparison .fp-comparison-equal{font-size:11px;fill:#566b4d}
-.fp-comparison .fp-comparison-empty{font-size:13px;fill:#52694a}
-.fp-comparison .fp-comparison-colors{display:flex;gap:7px 18px;flex-wrap:wrap;font-size:10px;color:#53694c;margin:8px 0 12px}
-.fp-comparison .fp-comparison-colors span{display:flex;gap:6px;align-items:center}
+.fp-comparison h2{color:#20282d;font-size:20px;font-weight:650;letter-spacing:-.3px;line-height:1.35}
+.fp-comparison p.fp-comparison-description{font-size:13px;line-height:1.65;color:#53606c;margin:10px 0 14px}
+.fp-comparison .fp-comparison-tools{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:14px 0 10px}
+.fp-comparison .fp-comparison-tools>span{font-size:12px;line-height:1.5;color:#596671}
+.fp-comparison .fp-comparison-range{display:flex;gap:2px;padding:2px;border:1px solid #cbd2d8;border-radius:4px;background:#f4f6f7}
+.fp-comparison .fp-comparison-range button{border:0;border-radius:2px;padding:7px 12px;background:transparent;color:#37444f;font-size:12px;font-weight:600;min-height:36px}
+.fp-comparison .fp-comparison-range button[aria-pressed=true]{color:#fff;background:#273b46}
+.fp-comparison .fp-comparison-range button:hover{box-shadow:inset 0 0 0 1px #788790}
+.fp-comparison .fp-comparison-window{display:flex;flex-wrap:wrap;gap:5px 14px;color:#56626d;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.6}
+.fp-comparison .fp-comparison-window strong{color:#25333d}
+.fp-comparison .fp-comparison-outside{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 12px;background:#fbf5e9;border-left:3px solid #a97932;margin-top:10px;font-size:12px;color:#6c5129;line-height:1.6}
+.fp-comparison .fp-comparison-outside button{border:1px solid #b59461;background:#fff;border-radius:3px;padding:7px 10px;color:#664b25;font-size:12px}
+.fp-comparison .fp-comparison-tick{font-size:12px;fill:#53616c;font-variant-numeric:tabular-nums}
+.fp-comparison .fp-comparison-axis{font-size:12px;fill:#34424d}
+.fp-comparison .fp-comparison-equal{font-size:12px;fill:#5a6671}
+.fp-comparison .fp-comparison-empty{font-size:13px;fill:#53616c}
+.fp-comparison .fp-comparison-colors{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:12px;color:#45535e;margin:9px 0 12px}
+.fp-comparison .fp-comparison-colors span{display:flex;align-items:center;gap:6px}
 .fp-comparison .fp-comparison-colors i{width:7px;height:7px;border-radius:50%;background:#26725b}
 .fp-comparison .fp-comparison-colors span:nth-child(2) i{background:#a95c34}
-.fp-comparison .fp-comparison-selection{display:flex;gap:3px 12px;flex-wrap:wrap;padding:11px 12px;background:#f1f5e9;border:1px solid #e0e7d6;border-radius:5px;color:#586e4c;font-size:11px;line-height:1.7;min-height:44px}
-.fp-comparison .fp-comparison-selection strong{color:#315940}
-.fp-comparison .fp-chart-caption.fp-comparison-caption{font-size:9px;line-height:1.7;color:#63755b;margin-top:10px}
+.fp-comparison .fp-comparison-selection{display:flex;gap:4px 14px;flex-wrap:wrap;padding:11px 12px;background:#f5f7f8;border:1px solid #dbe1e5;border-radius:3px;color:#46545f;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.6;min-height:44px}
+.fp-comparison .fp-comparison-selection strong{color:#25353f}
+.fp-comparison .fp-chart-caption.fp-comparison-caption{font-size:12px;line-height:1.6;color:#596671;margin-top:10px}
 .fp-comparison [data-tract-point]:focus-visible{outline:none;stroke:#c17a1c;stroke-width:3px;fill-opacity:1}
 @media(max-width:760px){
-  .fp-comparison .fp-comparison-tick{font-size:17px}
-  .fp-comparison .fp-comparison-axis{font-size:17px}
-  .fp-comparison .fp-comparison-equal{font-size:16px}
-  .fp-comparison .fp-comparison-tools{align-items:flex-start;gap:7px}
+  .fp-comparison .fp-comparison-tick,.fp-comparison .fp-comparison-axis{font-size:20px}
+  .fp-comparison .fp-comparison-equal{font-size:18px}
+  .fp-comparison .fp-comparison-tools{align-items:flex-start;gap:8px}
   .fp-comparison .fp-comparison-range{width:100%}
   .fp-comparison .fp-comparison-range button{flex:1;min-height:40px}
-  .fp-comparison .fp-comparison-outside button{width:100%;min-height:38px}
-  .fp-comparison .fp-comparison-selection{font-size:11px}
+  .fp-comparison .fp-comparison-outside button{width:100%;min-height:40px}
 }
