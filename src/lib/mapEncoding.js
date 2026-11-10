@@ -1,11 +1,12 @@
 import { isNumber } from './cityAnalysis.js';
-export const TIME_COLORS = [[33,109,91],[100,158,132],[169,197,158],[223,212,164],[208,156,112],[176,104,79]];
+export const TIME_COLORS = [[239,243,255],[198,219,239],[158,202,225],[107,174,214],[49,130,189],[8,81,156]];
+const CHOICE_COLORS = [[176,104,79],[208,156,112],[223,212,164],[169,197,158],[100,158,132],[33,109,91]];
 export const DETOUR_COLORS = [[214,224,191],[206,200,169],[198,175,146],[189,151,124],[181,126,101],[173,102,79]];
-const TIME_LABELS = ['0–5','5–10','10–15','15–20','20–25','25+'];
+const TIME_LABELS = ['0–<5','5–<10','10–<15','15–<20','20–<25','25+'];
 const CHOICE_LABELS = ['0–<1','1–<2','2–<3','3–<4','4–<5','5+'];
 const DETOUR_LABELS = ['1–1.4×','1.4–1.8×','1.8–2.2×','2.2–2.6×','2.6–3×','3×+'];
 export function mapLegend(mode) {
-  const colors = mode === 'detour' ? DETOUR_COLORS : mode === 'choices' ? [...TIME_COLORS].reverse() : TIME_COLORS;
+  const colors = mode === 'detour' ? DETOUR_COLORS : mode === 'choices' ? CHOICE_COLORS : TIME_COLORS;
   const labels = mode === 'detour' ? DETOUR_LABELS : mode === 'choices' ? CHOICE_LABELS : TIME_LABELS;
   return colors.map((color, index) => ({ color, label: labels[index], darkText: color[0] * .299 + color[1] * .587 + color[2] * .114 > 160 }));
 }
@@ -23,8 +24,10 @@ export function tractColor(metric, group, mode, threshold) {
   if (!entry || entry.status === 'no-origins') return [178,183,175,90];
   const value = mode === 'choices' ? entry.choices : mode === 'detour' ? entry.detourRatio : entry.minutes;
   const bin = encodingBin(value, mode);
-  if (bin === null) return mode === 'time' && entry.status === 'over-budget' ? [143,84,66,185] : [166,171,164,100];
-  return [...mapLegend(mode)[bin].color, mode === 'time' && entry.minutes > threshold ? 155 : 195];
+  // Censored or incomplete means are unavailable values, not a known last bin.
+  if (bin === null) return [166,171,164,100];
+  // A constant alpha avoids a second, undisclosed budget-dependent time scale.
+  return [...mapLegend(mode)[bin].color, 195];
 }
 
 // Opaque bins keep the destination coverage scale independent of the basemap or

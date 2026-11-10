@@ -4,7 +4,7 @@
 
 ## PROJECT INFORMATION
 
-- Project title: Foodprint: Inspecting Walking Access to Food Retailers in New York City
+- Project title: Foodprint: Layered Reachability Maps and Matched Food-Access Comparisons
 - Team members:
   1. Yunhui Dong yunhuido@usc.edu
   2. Shipeng Sun sunshipe@usc.edu
