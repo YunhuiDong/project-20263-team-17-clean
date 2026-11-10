@@ -1,53 +1,108 @@
-import {useMemo, useState} from 'react';
-import {comparisonKeyboardIndex, comparisonView} from '../lib/comparisonView';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {ArrowRight, ChevronLeft, ChevronRight} from 'lucide-react';
+import {pairedComparisonKeyboardIndex, pairedComparisonView} from '../lib/pairedComparison';
 import './TractComparison.css';
 
-export default function TractComparison({metrics,group,selectedId,onSelect,loading=false,loadError=null}) {
-  const [range,setRange]=useState('focus');
-  const view=useMemo(()=>comparisonView(metrics,group,{range,selectedId}),[metrics,group,range,selectedId]);
-  const {points,maximum,selected}=view;
-  const plot={left:60,top:20,width:490,height:260};
-  const sx=x=>plot.left+x/maximum*plot.width,sy=y=>plot.top+plot.height-y/maximum*plot.height;
-  const tickCount=range==='focus'?6:5;
-  const ticks=Array.from({length:tickCount+1},(_,i)=>i*maximum/tickCount);
-  const formatTick=value=>Number.isInteger(value)?value:value.toFixed(1);
-  const keyboardSelect=(event,index)=>{
-    if(event.key==='Enter'||event.key===' '){event.preventDefault();onSelect(points[index].id);return;}
-    const next=comparisonKeyboardIndex(event.key,index,points.length);
-    if(next===null)return;
-    event.preventDefault();onSelect(points[next].id);
-    event.currentTarget.ownerSVGElement.querySelectorAll('[data-tract-point]')[next]?.focus();
+const groupLabel = group => group === 'supermarket' ? 'Supermarkets & large stores' : 'Convenience stores';
+const minutes = value => value.toFixed(1);
+const extraLabel = value => `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(1)}`;
+
+export default function TractComparison({metrics, group, selectedId, selectionToken=0, scenarioLabel='', onSelect, onGroupChange, onInspect, loading=false, loadError=null}) {
+  const [sort, setSort] = useState('extra');
+  const [page, setPage] = useState(0);
+  const [fixedScale, setFixedScale] = useState(false);
+  const followedSelection = useRef(null);
+  const view = useMemo(() => pairedComparisonView(metrics, group, {sort, page, selectedId}), [metrics, group, sort, page, selectedId]);
+  const citywideMaximum = useMemo(() => Math.max(10, Math.ceil(view.paired.reduce((max, row) => Math.max(max, row.directMinutes, row.networkMinutes), 0) / 10) * 10), [view.paired]);
+  const maximum = fixedScale ? citywideMaximum : view.maximum;
+  const ticks = Array.from({length:5}, (_, i) => i * maximum / 4);
+  const position = value => `${100 * value / maximum}%`;
+  const selected = view.selected;
+
+  useEffect(() => { setPage(0); }, [group]);
+  // Follow a new map selection once; manual pagination still works afterwards.
+  useEffect(() => {
+    if (!selectionToken) { followedSelection.current = selectedId; return; }
+    if (loading || selectedId === followedSelection.current) return;
+    if (view.selectedPage !== null) {
+      followedSelection.current = selectedId;
+      setPage(view.selectedPage);
+    } else if (view.selectedIncomplete || selectedId == null) {
+      followedSelection.current = selectedId;
+    }
+  }, [selectedId, selectionToken, view.selectedPage, view.selectedIncomplete, loading]);
+
+  const keyboardSelect = (event, index) => {
+    const next = pairedComparisonKeyboardIndex(event.key, index, view.rows.length);
+    if (next === null) return;
+    event.preventDefault();
+    onSelect(view.rows[next].id);
+    event.currentTarget.parentElement.querySelectorAll('[data-paired-row]')[next]?.focus();
   };
-  return <section className="fp-comparison" aria-labelledby="comparison-title">
-    <div className="fp-section-title"><h2 id="comparison-title">Direct-line baseline vs. network walk</h2><span className="fp-dot-key"><i/> One dot = one tract</span></div>
-    <p className="fp-comparison-description">Population-weighted tract estimates for the same destinations. Points above the diagonal indicate a longer network walk. Select a tract to inspect its route.</p>
-    <div className="fp-comparison-tools">
-      <div className="fp-comparison-range" role="group" aria-label="Comparison display range">
-        <button type="button" aria-pressed={range==='focus'} onClick={()=>setRange('focus')}>Focus: 0–30 min</button>
-        <button type="button" aria-pressed={range==='all'} onClick={()=>setRange('all')}>Full range</button>
-      </div>
-      <span>Display range only · walking budget stays unchanged</span>
+
+  return <section className="fp-comparison fp-paired-comparison" aria-labelledby="comparison-title" aria-busy={loading}>
+    <div className="fp-section-title">
+      <div><span className="fp-eyebrow">C2 · Paired tract comparison</span><h2 id="comparison-title">Where does the walk get longer?</h2></div>
+      <span className="fp-paired-unit">One row = one tract</span>
     </div>
-    <div className="fp-comparison-window" id="comparison-window-summary" aria-live="polite">
-      <strong>{loading?(loadError?'Estimates not loaded':'Loading tract estimates…'):`${points.length.toLocaleString()} shown`}</strong>
-      {!loading&&<><span>{view.outsideCount.toLocaleString()} outside {range==='focus'?'the 0–30 min window':'the displayed range'}</span><span>{view.incompleteCount.toLocaleString()} without complete paired estimates</span></>}
+    <p className="fp-comparison-description">Compare direct-line and network walking time to the same destinations. The connecting segment shows the extra modeled time. Select a row to link the map and route evidence.</p>
+    {scenarioLabel&&<p className="fp-paired-scenario">{scenarioLabel}</p>}
+    <div className="fp-paired-controls">
+      <label>Destination group<select aria-label="Comparison destination group" value={group} onChange={event => onGroupChange(event.target.value)}>
+        <option value="supermarket">Supermarkets & large stores</option><option value="convenience">Convenience stores</option>
+      </select></label>
+      <label>Largest detours first<select aria-label="Sort paired tracts by" value={sort} onChange={event => {setSort(event.target.value);setPage(0);}}>
+        <option value="extra">Extra walking minutes</option><option value="ratio">Network / direct ratio</option>
+      </select></label>
     </div>
-    {selected&&!view.selectedVisible&&<div className="fp-comparison-outside" role="status">
-      <span><strong>{selected.name}</strong> is outside this window: {selected[group].directMinutes.toFixed(1)} min direct, {selected[group].minutes.toFixed(1)} min network.</span>
-      <button type="button" onClick={()=>setRange('all')}>Show selected tract in full range</button>
+    <div className="fp-paired-legend" aria-label="Paired comparison legend">
+      <span><i className="fp-paired-direct-key"/> Direct baseline</span><span><i className="fp-paired-network-key"/> Network walk</span><span><i className="fp-paired-gap-key"/> Time difference</span>
+    </div>
+    <p className="fp-paired-scroll-hint">Scroll horizontally to see the full time axis.</p>
+    <div className="fp-paired-status" id="paired-comparison-summary" aria-live="polite">
+      <strong>{loading ? (loadError ? 'Estimates not loaded' : 'Loading tract estimates…') : `${view.rows.length ? view.rows[0].rank.toLocaleString() : 0}–${view.rows.at(-1)?.rank.toLocaleString() || 0} of ${view.totalCount.toLocaleString()} paired tracts`}</strong>
+      {!loading && <span>{view.incompleteCount.toLocaleString()} without complete paired estimates</span>}
+    </div>
+    {!loading && selected && !view.selectedVisible && <div className="fp-paired-offpage" role="status">
+      <span>Selected: <strong>{selected.metric.name}</strong> · rank {selected.rank.toLocaleString()}</span>
+      <button type="button" onClick={() => setPage(view.selectedPage)}>Show selected row</button>
     </div>}
-    <svg viewBox="0 0 590 330" role="group" aria-label={`Linked direct versus network walking-time scatterplot, both axes 0 to ${maximum} minutes. Use arrow keys between visible tract points.`} aria-describedby="comparison-window-summary">
-      {ticks.map(t=><g key={t}><line x1={sx(t)} x2={sx(t)} y1={plot.top} y2={sy(0)} stroke="#e2e6e9"/><line x1={sx(0)} x2={sx(maximum)} y1={sy(t)} y2={sy(t)} stroke="#e2e6e9"/><text className="fp-comparison-tick" x={sx(t)} y={sy(0)+19} textAnchor="middle">{formatTick(t)}</text><text className="fp-comparison-tick" x={sx(0)-10} y={sy(t)+4} textAnchor="end">{formatTick(t)}</text></g>)}
-      <line x1={sx(0)} x2={sx(maximum)} y1={sy(0)} y2={sy(maximum)} stroke="#737d87" strokeWidth="1.2" strokeDasharray="5 4"/>
-      <text className="fp-comparison-equal" x={sx(maximum*.66)} y={sy(maximum*.66)+19}>Equal time</text>
-      {points.map((m,index)=><circle key={m.id} data-tract-point role="button" tabIndex={m.id===view.tabStopId?0:-1} aria-label={`${m.name}: direct ${m[group].directMinutes.toFixed(1)} minutes, modeled ${m[group].minutes.toFixed(1)} minutes. Select tract.`} onKeyDown={event=>keyboardSelect(event,index)} cx={sx(m[group].directMinutes)} cy={sy(m[group].minutes)} r={m.id===selectedId?5.4:2.4} fill={m.id===selectedId?'#183e2b':m[group].detourRatio>1.8?'#a95c34':'#26725b'} fillOpacity={m.id===selectedId?1:.45} stroke={m.id===selectedId?'#fff':'none'} strokeWidth="1.5" onClick={()=>onSelect(m.id)} style={{cursor:'pointer'}}><title>{m.name}: direct {m[group].directMinutes.toFixed(1)} min; modeled {m[group].minutes.toFixed(1)} min</title></circle>)}
-      {view.selectedVisible&&<circle cx={sx(selected[group].directMinutes)} cy={sy(selected[group].minutes)} r="8.5" stroke="#25472e" strokeWidth="1.3" fill="none" pointerEvents="none"/>}
-      {!points.length&&<text className="fp-comparison-empty" x={sx(maximum/2)} y={sy(maximum/2)} textAnchor="middle">{loading?(loadError?'Current scenario could not be loaded':'Loading current scenario…'):view.paired.length?'No paired estimates in this window':'No complete paired estimates'}.</text>}
-      <text className="fp-comparison-axis" x={plot.left+plot.width/2} y="323" textAnchor="middle">Direct-line walking baseline (minutes)</text>
-      <text className="fp-comparison-axis" transform={`translate(15 ${plot.top+plot.height/2}) rotate(-90)`} textAnchor="middle">Modeled network walk (minutes)</text>
-    </svg>
-    <div className="fp-comparison-colors"><span><i/> Other complete pairs</span><span><i/> Network/direct &gt;1.8×</span></div>
-    <div className="fp-comparison-selection" aria-live="polite">{loading?(loadError?'Current scenario estimates could not be loaded.':'Current scenario estimates are loading.') :selected?<><strong>{selected.name}</strong><span>{selected[group].directMinutes.toFixed(1)} min direct → {selected[group].minutes.toFixed(1)} min network</span><span>{(selected[group].minutes-selected[group].directMinutes).toFixed(1)} additional modeled minutes</span></>:view.selectedIncomplete?'Selected tract has incomplete paired estimates. Its access details remain available on the map.':'Select a dot to link the comparison with the map and route evidence.'}</div>
-    <div className="fp-chart-caption fp-comparison-caption"><span>{view.paired.length.toLocaleString()} complete pairs in total. Windowed points remain available in Full range.</span><span>Direct lines are a comparison baseline, not walkable paths.</span></div>
+    <div className="fp-paired-scroll" role="region" aria-label="Ranked paired walking-time chart" tabIndex={0} aria-describedby="paired-comparison-summary">
+      <div className="fp-paired-plot">
+        <div className="fp-paired-axis fp-paired-grid" aria-hidden="true">
+          <span>Tract / borough</span>
+          <div className="fp-paired-track">{ticks.map(tick => <span key={tick} className="fp-paired-tick" style={{left:position(tick)}}>{Number.isInteger(tick) ? tick : tick.toFixed(1)}</span>)}</div>
+          <span className="fp-paired-value-heading">Extra min / ratio</span>
+        </div>
+        <div className="fp-paired-rows" role="group" aria-label={`${groupLabel(group)} sorted by ${sort === 'extra' ? 'extra walking minutes' : 'network to direct ratio'}, descending`}>
+          {!loading && view.rows.map((row, index) => <button type="button" key={row.id} data-paired-row={row.id} className={`fp-paired-row fp-paired-grid${row.id === String(selectedId) ? ' is-selected' : ''}`} aria-pressed={row.id === String(selectedId)}
+            aria-label={`Rank ${row.rank}. ${row.metric.name}, ${row.metric.feature?.properties?.borough || 'New York City'}. Direct ${minutes(row.directMinutes)} minutes, network ${minutes(row.networkMinutes)} minutes, ${extraLabel(row.extraMinutes)} extra minutes, ${row.ratio === null ? 'ratio undefined for a zero direct baseline' : `${row.ratio.toFixed(2)} times the direct time`}. Select tract.`}
+            onClick={() => onSelect(row.id)} onKeyDown={event => keyboardSelect(event, index)}>
+            <span className="fp-paired-label"><span className="fp-paired-rank">{row.rank}</span><span><strong>{row.metric.name.replace(/^Census tract /i, 'Tract ')}</strong><small>{row.metric.feature?.properties?.borough || 'New York City'}</small></span></span>
+            <span className="fp-paired-track" aria-hidden="true">
+              {ticks.map(tick => <i className="fp-paired-gridline" key={tick} style={{left:position(tick)}}/>)}
+              <i className="fp-paired-segment" style={{left:position(Math.min(row.directMinutes, row.networkMinutes)), width:position(Math.abs(row.extraMinutes))}}/>
+              <i className="fp-paired-endpoint is-direct" style={{left:position(row.directMinutes)}}/>
+              <i className="fp-paired-endpoint is-network" style={{left:position(row.networkMinutes)}}/>
+            </span>
+            <span className="fp-paired-value"><strong>{extraLabel(row.extraMinutes)} <small>min</small></strong><span>{row.ratio === null ? 'Ratio undefined' : `${row.ratio.toFixed(2)}×`}</span></span>
+            <span className="fp-paired-row-tooltip" aria-hidden="true">{minutes(row.directMinutes)} min direct → {minutes(row.networkMinutes)} min network</span>
+          </button>)}
+          {(loading || !view.rows.length) && <div className="fp-paired-empty">{loading ? (loadError ? 'Current scenario could not be loaded. Use Try again above the map.' : 'Loading paired estimates for the current scenario…') : 'No complete paired estimates for this destination group.'}</div>}
+        </div>
+      </div>
+    </div>
+    <div className="fp-paired-axis-note"><span>Walking time (minutes) · {fixedScale ? 'same citywide scale across pages' : 'scale fitted to this page'}</span><label><input type="checkbox" checked={fixedScale} onChange={event => setFixedScale(event.target.checked)}/> Keep citywide scale</label></div>
+    <div className="fp-paired-pagination" aria-label="Paired tract pages">
+      <button type="button" onClick={() => setPage(0)} disabled={loading || view.currentPage === 0}>Largest detours</button>
+      <div><button type="button" aria-label="Previous paired tracts" onClick={() => setPage(view.currentPage - 1)} disabled={loading || view.currentPage === 0}><ChevronLeft size={15}/></button><span>Page {view.pageCount ? view.currentPage + 1 : 0} / {view.pageCount}</span><button type="button" aria-label="Next paired tracts" onClick={() => setPage(view.currentPage + 1)} disabled={loading || view.currentPage + 1 >= view.pageCount}><ChevronRight size={15}/></button></div>
+    </div>
+    <div className="fp-paired-selection" aria-live="polite">
+      {loading ? <span>{loadError ? 'Current estimates could not be loaded.' : 'Updating paired estimates…'}</span> : selected ? <>
+        <div><strong>{selected.metric.name}</strong><span>{minutes(selected.directMinutes)} min direct <span aria-hidden="true">→</span> {minutes(selected.networkMinutes)} min network · {extraLabel(selected.extraMinutes)} extra min</span></div>
+        <button type="button" onClick={() => onInspect(selected.id)}>Inspect on map <ArrowRight size={15}/></button>
+      </> : <span>{view.selectedIncomplete ? 'The selected tract has no complete pair for this scenario. Its available evidence remains on the map.' : 'Select a row to inspect its tract, origin representatives and route details.'}</span>}
+    </div>
+    <p className="fp-paired-footnote">Population-weighted tract means, not individual trips. The direct baseline uses each origin’s network-selected destination. All complete estimates remain available, including times above 30 minutes. Sorting and pagination do not change the walking budget.</p>
   </section>;
 }

@@ -159,10 +159,17 @@ export function routeMinutes(route, waitSeconds = 0) {
   const base = route?.minutes ?? route?.timeMinutes;
   return isNumber(base) ? base + (route.signalCount || 0) * waitSeconds / 60 : null;
 }
-/** Only draw selected-origin geometry when its destination still matches the current model. */
+/** Keep nearest-store geometry and a selected destination's catchment as distinct views. */
+export function routeLayerSelection({mode = 'time', selectedStoreId = null, selectedOriginId = null, catchmentEnabled = false} = {}) {
+  const destination = catchmentEnabled ? selectedStoreId : null;
+  return {selectedStoreId: destination, selectedOriginId: !destination && mode === 'detour' ? selectedOriginId : null};
+}
+/** Only draw nearest geometry when both its destination and time match the current model. */
 export function selectRouteDetails(routes, stores, rows, { group, selectedStoreId = null, selectedOriginId = null, excludedStoreId = null, threshold = 30, waitSeconds = 0 } = {}) {
   const selected = (routes || []).filter(route => {
-    const store = stores[route.storeIndex] || stores.find(s => s.id === route.storeId);
+    const indexed = route.storeIndex == null ? null : stores[route.storeIndex];
+    if (indexed && route.storeId != null && indexed.id !== route.storeId) return false;
+    const store = indexed || stores.find(s => s.id === route.storeId);
     if (!store || store.id === excludedStoreId) return false;
     if (selectedStoreId) {
       const minutes = routeMinutes(route, waitSeconds);
@@ -170,10 +177,22 @@ export function selectRouteDetails(routes, stores, rows, { group, selectedStoreI
     }
     const routeGroup = route.group || store.group;
     if (routeGroup !== group || (selectedOriginId && route.originId !== selectedOriginId)) return false;
-    const best = rows.find(row => row.origin.id === route.originId)?.[routeGroup]?.best;
-    return best && (route.storeId === best.store.id || route.storeIndex === best.storeIndex);
+    const access = rows.find(row => row.origin.id === route.originId)?.[routeGroup];
+    const best = access?.best;
+    const minutes = routeMinutes(route, waitSeconds);
+    const matchesStore = best?.store?.id != null ? store.id === best.store.id
+      : best?.storeIndex != null && stores[best.storeIndex]?.id === store.id;
+    return best && isNumber(access.minutes) && isNumber(minutes)
+      && matchesStore
+      && Math.abs(minutes - access.minutes) <= .0011;
   });
-  return selected.slice(0, selectedStoreId ? 20 : 5);
+  // One retained route per represented origin: duplicate cache entries must not
+  // crowd another contributing origin out of the five-origin tract display.
+  const seen = new Set();
+  return selected.filter(route => {
+    if (seen.has(route.originId)) return false;
+    seen.add(route.originId); return true;
+  }).slice(0, selectedStoreId ? 20 : 5);
 }
 
 
