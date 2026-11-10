@@ -229,7 +229,7 @@ table([['Part of your own writing', 'Question to answer'],
        ['Method', 'Which inputs, access rules, weights, and uncertainty states produce the displayed measures?'],
        ['Results', 'Which measured pattern is supported by an actual tract selection, borough table, or sensitivity scenario?'],
        ['Discussion', 'Which result changes under plausible assumptions, and which claims still require local observations?']], [160, 339], padding=6)
-p('Local reproducibility inputs: public/data/nyc source and validation records, docs/nyc/review/results.json, and the selected case identifiers shown in this packet. The existing public website may still show the earlier study; this NYC rebuild is local.', 'SmallNYC')
+p('Local reproducibility inputs: docs/nyc/validation source and validation reports, docs/nyc/review/results.json, and the selected case identifiers shown in this packet. This supporting packet is distinct from the current manuscript and submission links.', 'SmallNYC')
 
 doc = SimpleDocTemplate(str(OUT), pagesize=A4, rightMargin=48, leftMargin=48,
                         topMargin=46, bottomMargin=56, title='Foodprint - NYC research evidence and writing framework',

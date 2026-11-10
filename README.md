@@ -21,7 +21,7 @@ npm run build
 npm run preview
 ```
 
-Production assets are written to `dist/` and include the NYC dataset. Basemap tiles require an Internet connection. Analysis and lazy routes are static assets, with no paid routing API calls from the website.
+Production assets are written to `dist/` and include only the optimized NYC web assets. No raw-data download is needed to run the app. Basemap tiles require an Internet connection. Analysis and lazy routes are static assets, with no paid routing API calls from the website.
 
 ## Explore
 
@@ -66,30 +66,43 @@ At a 15-minute budget and zero added signal wait, modeled coverage is **94.7%** 
 
 The build contains **1,043,505** sparse OD pairs. All **7,031** lazy chunks, **108,074** exported paths, and **6,784,017** vertices pass export checks. Nearest-path checks cover **21,715** paths and **469,280** graph edges; the maximum distance-accounting difference is **0.001 m**. Retained endpoint approaches have zero tested obstacle conflicts. All 10,995 origins have a modeled access approach; 10 of 4,704 destinations remain unresolved. Disconnected nearest states remain distinct from unresolved access.
 
-A bounded 12-case Valhalla pedestrian comparison covers both groups in all five boroughs and returns **12/12** routes, with a **0.345-minute mean absolute model difference**. Both engines use OSM and matched modeled endpoints: this is a plausibility comparison, not measured travel-time accuracy. See `public/data/nyc/validation.json`, `export-validation.json`, `benchmark.json`, and `results-summary.json`.
+A bounded 12-case Valhalla pedestrian comparison covers both groups in all five boroughs and returns **12/12** routes, with a **0.345-minute mean absolute model difference**. Both engines use OSM and matched modeled endpoints: this is a plausibility comparison, not measured travel-time accuracy. The app exposes the small `public/data/nyc/validation.json` and `benchmark.json` evidence records. Complete derived export, source, results and performance reports are in [`docs/nyc/validation/`](docs/nyc/validation/).
+
+## Data delivery and performance
+
+The first view loads a **3.04 MB** overview and one **0.53 MB** scenario, replacing the former **50.78 MB** atlas request. Initial model JSON is **93.0% smaller**; the two files total **0.65 MB gzip** at level 6. Local origin/OD records, paths, catchments and closure changes load by selected place. All runtime data is **205.79 MB**, down from **527.09 MB**; none of the raw source archive is deployed.
+
+See [runtime data design](docs/nyc/runtime-data.md) for precomputation, field pruning and display geometry encoding, and [performance evidence](docs/nyc/performance.md) for exact sizes and measurement limits. All 18 scenarios, 1,043,505 OD pairs and 108,074 paths are checked against the full model; numerical times, distances and population weights are unchanged.
 
 ## Reproduce and verify
 
 ```sh
 python3 -m venv .venv-data
 .venv-data/bin/pip install -r scripts/requirements-data.txt
+python3 scripts/fetch_nyc_raw.py
 .venv-data/bin/python scripts/build_nyc_data.py
 .venv-data/bin/python scripts/fetch_nyc_buildings.py
 .venv-data/bin/python scripts/nyc_routing.py
-python3 scripts/validate_nyc_exports.py
 .venv-data/bin/python scripts/benchmark_nyc_routes.py --limit 12
+.venv-data/bin/python scripts/audit_method_sensitivity.py
+node scripts/export_nyc_web.mjs
+python3 scripts/validate_nyc_exports.py
+python3 scripts/audit_route_coverage.py
 node docs/nyc/review/export-results.mjs
 ```
 
-Run sequentially: routing consumes the frozen base and verified building snapshot. Large downloads and routing take longer than the website build. Normal runs reuse pinned caches. Deliberate source refreshes require rebuilding calculations, figures, and claims together. Small raw source responses and provenance records are tracked under [`data/raw/nyc/`](data/raw/nyc/README.md). The complete frozen raw snapshot, including the large OSM extracts and building pages, is available in the [NYC data release](https://github.com/DSCI-554/project-20263-team-17/releases/tag/nyc-data-2026-11-05). See the raw-data README for checksum-verified restoration; generated caches remain local. The building downloader verifies pagination, geometry, unique IDs, source stability, and per-page hashes.
+Run sequentially: routing consumes the frozen base and verified building snapshot. All downloaded inputs, metadata, reference responses and analysis caches stay in ignored `data/raw/` or `data-cache/`. The frozen source archive is stored outside Git in the [NYC data release](https://github.com/DSCI-554/project-20263-team-17/releases/tag/nyc-data-2026-11-05); [`data/RAW_DATA.md`](data/RAW_DATA.md) explains verified fetching, local ZIP restoration, cloud URLs and source terms. Website builds never download that archive. Large analysis downloads and routing take longer than the website build. Deliberate source refreshes require rebuilding calculations, figures and claims together. The building downloader verifies pagination, geometry, unique IDs, source stability and per-page hashes.
 
 ```sh
-.venv-data/bin/python -m unittest discover -s tests -p 'test_nyc_*.py'
+python3 scripts/check_repository_data.py
+.venv-data/bin/python -m unittest discover -s tests -p 'test_*.py'
+python3 scripts/validate_nyc_exports.py
+python3 scripts/audit_route_coverage.py
 npm test
 npm run build
 ```
 
-Exports under `public/data/nyc/`: `atlas.json`, `tracts/{geoid}.json`, `routes/{storeId}.json`, source manifests, `validation.json`, `benchmark.json`, and `results-summary.json`.
+Runtime exports under `public/data/nyc/` are the compact `atlas.json` overview, 18 `scenarios/{budget}-{wait}.json` summaries, `tracts/{geoid}.json`, `routes/{storeId}.json`, and the two small validation/benchmark records used by the app. The full analysis export stays in ignored `data-cache/nyc/full-export/`; generated audit reports stay in `docs/nyc/validation/`. Raw-source integration checks are opt-in after restoring the analysis inputs; see [`data/RAW_DATA.md`](data/RAW_DATA.md).
 
 To reproduce the selected building-access evidence figure after exporting the results:
 
@@ -106,6 +119,6 @@ The current local [paper PDF](paper.pdf) is the five-page manuscript exported fr
 
 The [earlier technical handoff](docs/student-handoff.md) records the supporting workflow; its dated completion checklist does not describe the current submission status.
 
-Generated review PDFs, slide renders, screenshots, the LNCS source framework, and machine-specific presentation tooling stay local and are ignored by Git until explicitly selected for sharing. The root `paper.pdf` is the submission artifact. The website build includes the NYC application and static analysis data. The original assignment and rubric are preserved, and previous commits remain in the repository history; superseded city datasets, code, drafts, and preview images have been removed from the current source tree.
+Generated review PDFs, slide renders, screenshots, the LNCS source framework, and machine-specific presentation tooling stay local and are ignored by Git until explicitly selected for sharing. The root `paper.pdf` is the submission artifact. The website build includes the NYC application and static analysis data. The original assignment and rubric are preserved. The prepared repository history removes raw inputs and superseded web-data versions, then restores only the optimized current runtime assets. This local cleanup requires a coordinated history replacement before it changes GitHub; see [`docs/repository-cleanup.md`](docs/repository-cleanup.md).
 
 OSM-derived data require [OpenStreetMap attribution and ODbL compliance](https://www.openstreetmap.org/copyright). Preserve other source notices; do not invent licenses for unspecified public datasets. Software and data licenses are separate.

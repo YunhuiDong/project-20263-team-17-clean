@@ -26,7 +26,7 @@
 
 ## 新增诊断：代理起点位移分组
 
-运行 `python scripts/audit_method_sensitivity.py`，生成 `public/data/nyc/method-sensitivity.json`。四个位移组 × 两种商店组 × 六个预算，共 48 条记录。基准等待为零；分母保留该组全部权重。
+运行 `python scripts/audit_method_sensitivity.py`，生成 `docs/nyc/validation/method-sensitivity.json`。四个位移组 × 两种商店组 × 六个预算，共 48 条记录。基准等待为零；分母保留该组全部权重。
 
 下表是原冻结 atlas 的 5 分钟结果，两个覆盖率均为模型值：
 
@@ -52,13 +52,17 @@
 ## 复现顺序
 
 ```powershell
-# 从仓库安装精确的 Python 依赖；先取得 data/raw/nyc 的小文件和 Release 快照。
+# 安装依赖并获取 Git 外的冻结输入。
 python -m venv .venv-data
 .venv-data/Scripts/python.exe -m pip install -r scripts/requirements-data.txt
+.venv-data/Scripts/python.exe scripts/fetch_nyc_raw.py
+.venv-data/Scripts/python.exe scripts/build_nyc_data.py
+.venv-data/Scripts/python.exe scripts/fetch_nyc_buildings.py
 .venv-data/Scripts/python.exe scripts/nyc_routing.py
 .venv-data/Scripts/python.exe scripts/audit_route_coverage.py
-.venv-data/Scripts/python.exe scripts/validate_nyc_exports.py --report public/data/nyc/export-validation.json
+.venv-data/Scripts/python.exe scripts/validate_nyc_exports.py --report docs/nyc/validation/export-validation.json
 .venv-data/Scripts/python.exe scripts/audit_method_sensitivity.py
+node scripts/export_nyc_web.mjs
 npm ci
 npm test
 npm run build
@@ -69,4 +73,4 @@ npm run dev
 
 ## 交付前仍需团队完成
 
-学生填写作者信息和论文叙述；完成最接近文献的实际阅读；安排真实任务评价；解释代理位移偏差；核查未知起点和商店类别限制；由学生完成视频、Slides 和 SUBMISSION 中的文字。Overleaf 当前是五页写作框架，仍含提示和占位符，不能当成可提交论文。
+以上为方法与研究证据记录。当前论文和提交链接以根目录 `paper.pdf` 与 `SUBMISSION.md` 为准。真实任务评价和现场实测仍未提供，不应把计算验证表述为用户研究或观测准确率。

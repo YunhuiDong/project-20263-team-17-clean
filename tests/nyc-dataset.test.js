@@ -3,9 +3,11 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assetUrl,buildTractMetrics,getOriginAccess,selectRouteDetails,summarizeAtlas,summarizeBoroughs} from '../src/lib/cityAnalysis.js';
-const atlas=JSON.parse(fs.readFileSync(new URL('../public/data/nyc/atlas.json',import.meta.url),'utf8'));
+import {assetUrl,buildTractMetrics,buildWebAnalysis,decodeWebDetail,getOriginAccess,selectRouteDetails,summarizeAtlas,summarizeBoroughs} from '../src/lib/cityAnalysis.js';
+const overview=JSON.parse(fs.readFileSync(new URL('../public/data/nyc/atlas.json',import.meta.url),'utf8'));
 const publicRoot=fileURLToPath(new URL('../public',import.meta.url));
+// Integration checks reconstruct the complete analysis from actual lazy chunks.
+const atlas={...overview,origins:overview.meta.schemaVersion>=3?overview.tracts.features.flatMap(f=>JSON.parse(fs.readFileSync(path.join(publicRoot,`data/nyc/tracts/${f.properties.id}.json`),'utf8')).origins):overview.origins};
 const groups=['supermarket','convenience'];
 const analysis=buildTractMetrics(atlas,{threshold:15,waitSeconds:0});
 
@@ -82,12 +84,20 @@ test('every NYC tract/store lazy asset exists and resolves under the production 
   for(const borough of atlas.meta.boroughs){
     const metric=analysis.metrics.find(m=>m.feature.properties.borough===borough&&m.rows.some(r=>r.supermarket.best));
     const origin=metric.rows.find(r=>r.supermarket.best).origin;
-    const detail=JSON.parse(fs.readFileSync(path.join(publicRoot,origin.routeUrl),'utf8'));
+    const detail=decodeWebDetail(JSON.parse(fs.readFileSync(path.join(publicRoot,origin.routeUrl),'utf8')));
     const selected=selectRouteDetails(detail.routes,atlas.stores,metric.rows,{group:'supermarket',selectedOriginId:origin.id});
     assert.equal(selected.length,1);assert.equal(selected[0].storeIndex,origin.nearest.supermarket.storeIndex);
     assert(selected[0].networkPath.length>=2);
     assert.equal(selectRouteDetails(detail.routes,atlas.stores,metric.rows,{group:'supermarket',selectedOriginId:origin.id,excludedStoreId:atlas.stores[origin.nearest.supermarket.storeIndex].id}).length,0);
   }
+});
+
+test('deployed NYC scenario matches complete OD model without shipping OD on first load',()=>{
+  assert.equal(overview.origins.length,0);
+  const scenario=JSON.parse(fs.readFileSync(path.join(publicRoot,'data/nyc/scenarios/15-0.json'),'utf8'));
+  const loaded=buildWebAnalysis(overview,scenario);
+  for(let i=0;i<analysis.metrics.length;i++)for(const group of groups)assert.deepEqual(loaded.metrics[i][group],analysis.metrics[i][group]);
+  for(const group of groups)assert.deepEqual(summarizeAtlas(loaded,group),summarizeAtlas(analysis,group));
 });
 
 test('actual NYC budgets, waits, and one-store closure preserve monotone access and exact route selection',()=>{

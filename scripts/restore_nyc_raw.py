@@ -3,8 +3,8 @@
 
 The external manifest binds the archive and every original file. Existing matching
 files are left alone; differing files, unsafe paths and incomplete archives abort
-before any destination is created. Download the ZIP from the release documented
-in data/nyc-raw-snapshot.json, then run this script with that local ZIP path.
+before any destination is created. Use scripts/fetch_nyc_raw.py to download the
+external snapshot automatically, or pass an already downloaded ZIP to this script.
 """
 from __future__ import annotations
 

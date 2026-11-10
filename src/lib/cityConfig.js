@@ -49,12 +49,18 @@ export function initialSelection(atlas, search = '') {
   const candidates = origins.filter(o => Array.isArray(o.coordinates) && o.coordinates.every(Number.isFinite));
   const distance = o => center ? ((o.coordinates[0] - center[0]) * Math.cos(center[1] * Math.PI / 180)) ** 2 + (o.coordinates[1] - center[1]) ** 2 : 0;
   const defaultOrigin = candidates.reduce((best, item) => !best || distance(item) < distance(best) ? item : best, null);
-  const origin = origins.find(o => o.id === params.get('origin'));
+  const storedDefault = atlas.meta?.defaultSelection;
+  const originId = params.get('origin');
+  // Progressive overviews omit origin records; NYC origin IDs retain their
+  // tract GEOID. Validate that tract here, then validate the origin in its chunk.
+  const linkedTractId = atlas.meta?.schemaVersion >= 3 && /^\d{11}-\d+$/.test(originId || '') ? originId.split('-')[0] : null;
+  const linkedTract = features.find(f => String(f.properties.id ?? f.properties.geoid ?? f.id) === linkedTractId);
+  const origin = origins.find(o => o.id === originId) || (linkedTract ? {id: originId, tractId: linkedTractId} : null);
   const tract = features.find(f => String(f.properties.id ?? f.properties.geoid ?? f.id) === params.get('tract'));
   const store = stores.find(s => s.id === params.get('store'));
-  const tractId = String(origin?.tractId ?? tract?.properties?.id ?? tract?.properties?.geoid ?? tract?.id ?? defaultOrigin?.tractId ?? features[0]?.properties?.id ?? '');
+  const tractId = String(origin?.tractId ?? tract?.properties?.id ?? tract?.properties?.geoid ?? tract?.id ?? storedDefault?.tractId ?? defaultOrigin?.tractId ?? features[0]?.properties?.id ?? '');
   const selectedOrigin = origin || origins.find(o => String(o.tractId) === tractId) || null;
-  return {tractId: tractId || null, originId: selectedOrigin?.id || null, storeId: store?.id || null,
+  return {tractId: tractId || null, originId: selectedOrigin?.id || (String(storedDefault?.tractId) === tractId ? storedDefault?.originId : null) || null, storeId: store?.id || null,
     group: store?.group || (['supermarket', 'convenience'].includes(params.get('group')) ? params.get('group') : 'supermarket'),
     mode: ['time', 'detour', 'choices'].includes(params.get('mode')) ? params.get('mode') : 'time',
     waitSeconds: [0, 15, 30].includes(Number(params.get('wait'))) ? Number(params.get('wait')) : 0,

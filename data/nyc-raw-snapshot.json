@@ -26,7 +26,7 @@
     "Source-query responses retain their original bytes and file paths.",
     "Root-level pickle caches and their cache bindings are excluded and can be rebuilt.",
     "The public Valhalla responses are modeled reference estimates, not observed travel times.",
-    "Source-specific attribution and terms are in data/raw/nyc/README.md."
+    "Source-specific attribution and terms are in data/RAW_DATA.md (the immutable archive also retains its original README)."
   ],
   "files": [
     {

@@ -1,6 +1,6 @@
 # NYC source inputs and reproducibility
 
-This is technical documentation for the local NYC rebuild. The source builder downloads public data and writes local files; it does not commit, push, deploy, or change shared documents. The active source tree contains the NYC study and its shared routing core (`scripts/routing_core.py`); superseded local city datasets have been removed. Historical commits and external cloud materials are unchanged.
+This is technical documentation for the local NYC rebuild. The source builder downloads public data and writes ignored local files; it does not commit, push, deploy, or change shared documents. The active source tree contains the NYC study and its shared routing core (`scripts/routing_core.py`). The raw-data fetch and analysis commands do not modify remote Git history or external cloud materials.
 
 ## Scope and source vintage
 
@@ -8,7 +8,9 @@ The boundary is **New York city, New York, Census place GEOID 3651000**, from th
 
 All five boroughs are included. [NYC311 identifies their corresponding counties](https://portal.311.nyc.gov/article/?kanumber=KA-02877): Bronx/Bronx County 36005, Brooklyn/Kings County 36047, Manhattan/New York County 36061, Queens/Queens County 36081, and Staten Island/Richmond County 36085. Census [2020 tracts](https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer/6) and [2020 blocks](https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer/10) are queried from those same counties and vintage. No planning-neighborhood approximation or selected central-city district defines the coverage.
 
-Downloaded on November 5, 2026 UTC, the source files, exact query parameters, retrieval times, and SHA-256 hashes are recorded in `public/data/nyc/source-manifest.json` and sidecars in `data/raw/nyc`. The initial city-boundary cache's retrieval timestamp is recorded from its filesystem modification time and labeled as such; the other primary files record completed HTTP retrieval times.
+Downloaded on November 5, 2026 UTC, source files, exact queries, retrieval times and SHA-256 hashes are retained in the external frozen snapshot. After a local rebuild, `data-cache/nyc/full-export/source-manifest.json` and ignored `data/raw/nyc/` sidecars record the audit. The tracked `data/nyc-raw-snapshot.json` contains checksum/source configuration without downloaded records. The initial city-boundary cache's retrieval timestamp is recorded from its filesystem modification time and labeled as such; the other primary files record completed HTTP retrieval times.
+
+Small generated reports are also retained under [`docs/nyc/validation/`](nyc/validation/): [source manifest](nyc/validation/source-manifest.json), [source validation](nyc/validation/source-validation.json), [geography comparison](nyc/validation/geography-comparison.json), and [web-export sizes/encoding](nyc/validation/web-export.json). These audit summaries can be inspected without retrieving the raw records or loading them into the website.
 
 ## Frozen source counts
 
@@ -25,7 +27,7 @@ These describe `base.json`, before routing, access relocation, or unknown-route 
 
 All 30,696 positive-population Census blocks are represented. All 2,327 canonical Census tracts are retained, including 35 zero-population tracts with no invented residential origins. Population from the blocks equals `POP100` separately for every tract and for the official city total. No populated block is dropped by a spatial join.
 
-NYC Planning's [2020 Census Tracts dataset 63ge-mke6](https://data.cityofnewyork.us/City-Government/2020-Census-Tracts/63ge-mke6/about_data) has 2,325 records. An exact ID comparison finds all 2,325 in the Census set. The only additional canonical Census records are Brooklyn tract **36047990100** and Queens tract **36081990100**, both named Census Tract 9901, with zero population, zero housing units, and zero land area. Their Census water areas are 17,793,788 and 130,800,077 square metres. `public/data/nyc/geography-comparison.json` records this comparison and its source URLs. The 2,327 count therefore includes two additional unpopulated water tracts; it should not be described as the Planning dataset's count.
+NYC Planning's [2020 Census Tracts dataset 63ge-mke6](https://data.cityofnewyork.us/City-Government/2020-Census-Tracts/63ge-mke6/about_data) has 2,325 records. An exact ID comparison finds all 2,325 in the Census set. The only additional canonical Census records are Brooklyn tract **36047990100** and Queens tract **36081990100**, both named Census Tract 9901, with zero population, zero housing units, and zero land area. Their Census water areas are 17,793,788 and 130,800,077 square metres. The local `data-cache/nyc/full-export/geography-comparison.json` records this comparison and its source URLs. The 2,327 count therefore includes two additional unpopulated water tracts; it should not be described as the Planning dataset's count.
 
 ## Origin proxies and weights
 
@@ -54,17 +56,20 @@ The source was queried without a state-only filter so neighboring destinations a
 ## Files and contract
 
 - `scripts/build_nyc_data.py`: source acquisition, deterministic clustering, exact filters, and assertions. Existing cached sources are reused unless `--refresh` is supplied.
-- `data/raw/nyc/`: small source-query responses, publisher metadata, and provenance records are tracked in Git. The large frozen OSM extracts and official building pages are included in the [NYC raw-data release](https://github.com/DSCI-554/project-20263-team-17/releases/tag/nyc-data-2026-11-05); see [download and restore instructions](../data/raw/nyc/README.md). Rebuildable pickle caches remain local.
-- `public/data/nyc/base.json`: `{meta,boundary,tracts,stores,origins}`. `tracts` is a GeoJSON FeatureCollection. Tract IDs are 11-digit Census GEOIDs. Origin rows are `{id,tractId,coordinates,weight,blockCount,representativeBlock,populationWeightedRadiusM}`. Store order is stable and defines subsequent routing store indices. Store rows retain USDA ID/type/group, coordinate, city/state, inside-city flag, and a borough only where a spatial match to a NYC tract establishes it.
-- `public/data/nyc/source-validation.json`: full counts, borough totals, all no-population tract IDs, category exclusions, bounds, and conservation checks.
-- `public/data/nyc/source-manifest.json`: primary source URLs, queries, timestamps, and raw cache hashes.
-- `public/data/nyc/geography-comparison.json`: the separate NYC Planning/Census ID audit.
+- `data/raw/nyc/`: entirely ignored source-query responses, publisher metadata, routing references, PBF extracts and building pages. Fetch the external [frozen snapshot](https://github.com/DSCI-554/project-20263-team-17/releases/tag/nyc-data-2026-11-05) at analysis time with `python3 scripts/fetch_nyc_raw.py`; use `--archive` for a local copy or `--url` for an identical shared-cloud copy. The tracked manifest binds every byte by SHA-256. See [raw-data instructions and source terms](../data/RAW_DATA.md). No downloaded source responses are needed to run the app.
+- `data-cache/nyc/full-export/base.json`: ignored full analysis input `{meta,boundary,tracts,stores,origins}`. `tracts` is a GeoJSON FeatureCollection. Tract IDs are 11-digit Census GEOIDs. Origin rows are `{id,tractId,coordinates,weight,blockCount,representativeBlock,populationWeightedRadiusM}`. Stable store order defines subsequent routing indices; rows retain USDA ID/type/group, coordinate, city/state, inside-city flag and spatially established borough.
+- `data-cache/nyc/full-export/source-validation.json`: ignored full counts, borough totals, no-population tract IDs, exclusions, bounds and conservation checks.
+- `data-cache/nyc/full-export/source-manifest.json`: ignored primary source URLs, queries, timestamps and raw cache hashes.
+- `data-cache/nyc/full-export/geography-comparison.json`: ignored NYC Planning/Census ID audit.
+- `public/data/nyc/`: optimized derived atlas, interaction chunks and display routes; the full analysis inputs are not shipped to visitors.
+- `docs/nyc/validation/`: generated source/count/integrity reports and `web-export.json` performance-size evidence, copied from the analysis build; not raw API responses.
 
 Rebuild and verify locally:
 
 ```sh
+python3 scripts/fetch_nyc_raw.py
 .venv-data/bin/python scripts/build_nyc_data.py
-.venv-data/bin/python -m unittest discover -s tests -p 'test_nyc_data_sources.py'
+FOODPRINT_VALIDATE_RAW=1 .venv-data/bin/python -m unittest discover -s tests -p 'test_nyc_data_sources.py'
 ```
 
 `--refresh` deliberately replaces cached public snapshots; a refresh can change retailer data and therefore later routing indices. Coordinate any rebuild with the routing stage. An unchanged cache preserves coordinates, weights, store ordering, and source data; generated timestamps may change.

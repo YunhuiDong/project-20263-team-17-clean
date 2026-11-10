@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "cityGeoid": "3651000",
+  "countyFips": [
+    "36005",
+    "36047",
+    "36061",
+    "36081",
+    "36085"
+  ],
+  "tractCount": 2327,
+  "populatedTracts": 2292,
+  "tractsWithoutSelectedPopulation": [
+    "36005001904",
+    "36005011000",
+    "36005011702",
+    "36005051602",
+    "36047001804",
+    "36047003102",
+    "36047005303",
+    "36047008600",
+    "36047011902",
+    "36047031402",
+    "36047057902",
+    "36047058902",
+    "36047070203",
+    "36047103402",
+    "36047107002",
+    "36047107003",
+    "36047990100",
+    "36061000100",
+    "36061008602",
+    "36081005000",
+    "36081009900",
+    "36081019903",
+    "36081021603",
+    "36081022900",
+    "36081033100",
+    "36081053502",
+    "36081061302",
+    "36081062400",
+    "36081066404",
+    "36081089202",
+    "36081091604",
+    "36081099900",
+    "36081107202",
+    "36081990100",
+    "36085990100"
+  ],
+  "originCount": 10995,
+  "representedPopulation2020": 8804190,
+  "officialCityPopulation2020": 8804190,
+  "representedPopulatedBlocks": 30696,
+  "populationMatchesOfficialCity": true,
+  "populationWeightConservation": true,
+  "tractPopulationDiscrepancies": [],
+  "allFiveBoroughsPresent": true,
+  "boroughs": {
+    "Bronx": {
+      "tractCount": 361,
+      "populatedTracts": 357,
+      "population2020": 1472654,
+      "originCount": 1692
+    },
+    "Brooklyn": {
+      "tractCount": 805,
+      "populatedTracts": 792,
+      "population2020": 2736074,
+      "originCount": 3811
+    },
+    "Manhattan": {
+      "tractCount": 310,
+      "populatedTracts": 308,
+      "population2020": 1694251,
+      "originCount": 1463
+    },
+    "Queens": {
+      "tractCount": 725,
+      "populatedTracts": 710,
+      "population2020": 2405464,
+      "originCount": 3428
+    },
+    "Staten Island": {
+      "tractCount": 126,
+      "populatedTracts": 125,
+      "population2020": 495747,
+      "originCount": 601
+    }
+  },
+  "allOriginPointsInsideCity": true,
+  "allOriginPointsInsideAssignedTract": true,
+  "unjoinedPopulatedBlocks": [],
+  "excludedPopulatedBlocks": [],
+  "storesInsideCity": 4277,
+  "storeCount": 4704,
+  "storesByGroup": {
+    "convenience": 3319,
+    "supermarket": 1385
+  },
+  "storesByState": {
+    "NY": 4444,
+    "NJ": 260
+  },
+  "allSnapCategoriesInBuffer": {
+    "Convenience Store": 3319,
+    "Farmers and Markets": 53,
+    "Grocery Store": 2141,
+    "Other": 936,
+    "Restaurant Meals Program": 334,
+    "Specialty Store": 465,
+    "Super Store": 812,
+    "Supermarket": 573
+  },
+  "excludedSnapCategoriesInBuffer": {
+    "Farmers and Markets": 53,
+    "Grocery Store": 2141,
+    "Other": 936,
+    "Restaurant Meals Program": 334,
+    "Specialty Store": 465
+  },
+  "snapEnvelopeCount": 10296,
+  "cityBounds": [
+    -74.25884300038047,
+    40.4765780002232,
+    -73.70016900037544,
+    40.917705000258394
+  ],
+  "routingBufferBounds": [
+    -74.29420822002818,
+    40.44956548133783,
+    -73.66464456690791,
+    40.9447271501929
+  ],
+  "projectedCrs": "EPSG:32618",
+  "maximumClusterRadiusM": 558.9
+}

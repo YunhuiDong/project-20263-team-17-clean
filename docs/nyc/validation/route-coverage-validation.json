@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "atlasSha256": "1aff454aab5d637d7339a25ec07128d51c1e116848ae60ced205bc6206250f0a",
+  "storesChecked": 4704,
+  "scenariosChecked": 18,
+  "scenarios": {
+    "5min_0s": {
+      "destinationsWithReachableOrigins": 4194,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "10min_0s": {
+      "destinationsWithReachableOrigins": 4276,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "15min_0s": {
+      "destinationsWithReachableOrigins": 4303,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "20min_0s": {
+      "destinationsWithReachableOrigins": 4323,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "25min_0s": {
+      "destinationsWithReachableOrigins": 4343,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "30min_0s": {
+      "destinationsWithReachableOrigins": 4364,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "5min_15s": {
+      "destinationsWithReachableOrigins": 4174,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "10min_15s": {
+      "destinationsWithReachableOrigins": 4271,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "15min_15s": {
+      "destinationsWithReachableOrigins": 4300,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "20min_15s": {
+      "destinationsWithReachableOrigins": 4317,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "25min_15s": {
+      "destinationsWithReachableOrigins": 4334,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "30min_15s": {
+      "destinationsWithReachableOrigins": 4351,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "5min_30s": {
+      "destinationsWithReachableOrigins": 4133,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "10min_30s": {
+      "destinationsWithReachableOrigins": 4269,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "15min_30s": {
+      "destinationsWithReachableOrigins": 4295,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "20min_30s": {
+      "destinationsWithReachableOrigins": 4315,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "25min_30s": {
+      "destinationsWithReachableOrigins": 4328,
+      "destinationsMissingDisplayedPath": 0
+    },
+    "30min_30s": {
+      "destinationsWithReachableOrigins": 4345,
+      "destinationsMissingDisplayedPath": 0
+    }
+  },
+  "missing": [],
+  "scope": "Display sample availability only; geometry and OD consistency are checked separately by validate_nyc_exports.py."
+}

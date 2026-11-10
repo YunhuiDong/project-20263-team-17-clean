@@ -1,22 +1,25 @@
-"""Offline integrity checks for downloaded NYC source inputs and frozen base."""
+"""Opt-in source integration checks after fetching the ignored NYC inputs."""
 import hashlib
 import json
 import math
+import os
 import unittest
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from shapely.geometry import Point, shape
-from shapely.prepared import prep
-
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'data/raw/nyc'
-OUT = ROOT / 'public/data/nyc'
+OUT = ROOT / 'data-cache/nyc/full-export'
 
 
 class NYCSources(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if os.environ.get('FOODPRINT_VALIDATE_RAW') != '1':
+            raise unittest.SkipTest('Fetch raw sources, then set FOODPRINT_VALIDATE_RAW=1 for source integration checks')
+        global Point, shape, prep
+        from shapely.geometry import Point, shape
+        from shapely.prepared import prep
         cls.base = json.loads((OUT/'base.json').read_text())
         cls.city = json.loads((RAW/'city.geojson').read_text())['features'][0]
         cls.blocks = {f['attributes']['GEOID']: f['attributes'] for f in json.loads((RAW/'populated_blocks.json').read_text())['features']}

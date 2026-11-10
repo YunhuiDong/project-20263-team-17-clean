@@ -18,6 +18,7 @@ from shapely.ops import transform
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'output/nyc/figures'
+ANALYSIS = ROOT / 'data-cache/nyc/full-export'
 INK = '#233846'
 MUTED = '#60717A'
 ACCEPTED = '#BE6510'
@@ -41,7 +42,9 @@ def main():
     case = result['selectedCase']; origin = case['origin']
     assert origin['id'] == '36047019100-1' and origin['proxyShiftM'] == 0
     assert origin['naiveConnectorConflict'] and 'building-interior' in origin['naiveConnectorObstacles']
-    detail = json.loads((ROOT / 'public' / origin['routeUrl']).read_text())
+    # Figures use the original analysis geometry and source attributes, before
+    # the browser export encodes paths and strips unused footprint properties.
+    detail = json.loads((ANALYSIS / 'tracts' / f"{origin['tractId']}.json").read_text())
     route = next(r for r in detail['routes'] if r['originId'] == origin['id'] and r['storeId'] == case['store']['id'])
     rejected = LineString(origin['naiveConnectorPath'])
     accepted = LineString(route['originConnector'])

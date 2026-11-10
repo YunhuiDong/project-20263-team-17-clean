@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "atlasSha256": "1aff454aab5d637d7339a25ec07128d51c1e116848ae60ced205bc6206250f0a",
+  "scenarioComparisons": 18,
+  "closureComparisons": 19,
+  "catchmentComparisons": 18,
+  "origins": 10995,
+  "storeContributionPairsChecked": 1043505,
+  "storeScenarioMaskComparisons": 18783090,
+  "validation": "All 18 deployed tract, city, borough summaries are recomputed from every lazy OD record. Store-removal and catchment results are compared with the complete authoritative model. No raw downloads or old validation reports are used."
+}

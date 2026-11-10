@@ -11,6 +11,47 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def decode_line(value):
+    """Decode browser display paths; routing distances/times remain full precision."""
+    if isinstance(value, list):
+        return value
+    assert value.startswith('~6'), 'Unknown display path encoding'
+    index = 2; x = y = 0; points = []
+    def number():
+        nonlocal index
+        value = shift = 0
+        while True:
+            assert index < len(value_string), 'Truncated display path'
+            byte = ord(value_string[index]) - 63; index += 1
+            value |= (byte & 31) << shift; shift += 5
+            if byte < 32:
+                return ~(value >> 1) if value & 1 else value >> 1
+    value_string = value
+    while index < len(value):
+        x += number(); y += number(); points.append([x / 1e6, y / 1e6])
+    return points
+
+
+def load_origins(root, atlas):
+    """The deployed tract chunks are the complete, lazy analysis evidence."""
+    if atlas['meta'].get('schemaVersion', 0) < 3:
+        return atlas['origins']
+    origins = []
+    for feature in atlas['tracts']['features']:
+        tract_id = str(feature['properties']['id'])
+        detail = json.loads((root / 'tracts' / f'{tract_id}.json').read_text())
+        assert all(str(o['tractId']) == tract_id for o in detail['origins'])
+        origins.extend(detail['origins'])
+    assert len(origins) == atlas['meta']['originCount']
+    return origins
+
+
+def decode_detail(detail):
+    if detail.get('routeColumns'):
+        detail['routes'] = [dict(zip(detail['routeColumns'], row)) for row in detail['routes']]
+    return detail
+
+
 def check(root=None):
     root = root or ROOT / 'public/data/nyc'
     atlas_path = root / 'atlas.json'
@@ -24,7 +65,7 @@ def check(root=None):
     building_source = source['buildingFootprints']
     assert set(building_source['includedFeatureCodes']) == {2100, 5110}
     assert building_source['counts']['officialBuildingGarageFeatures'] > 1000000
-    stores = atlas['stores']; origins = atlas['origins']
+    stores = atlas['stores']; origins = load_origins(root, atlas)
     origin_ids = {o['id']: o for o in origins}
     store_ids = {s['id']: s for s in stores}
     assert len(origin_ids) == len(origins), 'Duplicate origin IDs'
@@ -34,7 +75,7 @@ def check(root=None):
     assert atlas['meta']['network']['passed'], 'Routing validation failed'
     assert atlas['meta']['network']['endpointGeometryFailures'] == 0
     rejected_count = 0
-    for record in origins + stores:
+    for record in origins + (stores if atlas['meta'].get('schemaVersion', 0) < 3 else []):
         if record.get('naiveConnectorConflict'):
             assert len(record['naiveConnectorPath']) == 2
             assert record['naiveConnectorPath'][0] == record['originalCoordinates']
@@ -43,7 +84,8 @@ def check(root=None):
             rejected_count += 1
         else:
             assert 'naiveConnectorPath' not in record
-    assert rejected_count == atlas['meta']['network']['naiveConnectorConflicts']
+    if atlas['meta'].get('schemaVersion', 0) < 3:
+        assert rejected_count == atlas['meta']['network']['naiveConnectorConflicts']
     borough_counties = {'005', '047', '061', '081', '085'}
     assert {o['tractId'][2:5] for o in origins} == borough_counties, 'All five NYC boroughs must have origins'
     pair_count = 0; nearest_checks = 0
@@ -53,7 +95,7 @@ def check(root=None):
         assert len(o['coordinates']) == 2
         assert o['routeUrl'].startswith('data/nyc/')
         assert -74.4 < o['coordinates'][0] < -73.5 and 40.3 < o['coordinates'][1] < 41.1
-        assert (ROOT / 'public' / o['routeUrl']).exists(), o['routeUrl']
+        assert (root / 'tracts' / f"{o['tractId']}.json").exists(), o['routeUrl']
         pairs = {}
         for trip in o['times']:
             assert len(trip) == 5, 'OD columns must include consistent direct distance'
@@ -78,14 +120,26 @@ def check(root=None):
                 assert i in pairs and abs(pairs[i][1] - trip['minutes']) <= .002
                 nearest_checks += 1
     assert pair_count == atlas['meta']['network']['sparseOdPairs']
-    assert all((ROOT / 'public' / s['routeUrl']).exists() for s in stores)
+    assert all((root / 'routes' / f"{s['id']}.json").exists() for s in stores)
     chunks = list((root / 'tracts').glob('*.json')) + list((root / 'routes').glob('*.json'))
     assert len(chunks) == len(tract_ids) + len(stores)
     routes_checked = 0; vertices = 0; nearest_routes_seen = set()
     for path in chunks:
-        detail = json.loads(path.read_text(encoding='utf-8'))
+        detail = decode_detail(json.loads(path.read_text(encoding='utf-8')))
         assert detail['buildings']['type'] == 'FeatureCollection'
         assert detail['entrances']['type'] == 'FeatureCollection'
+        if atlas['meta'].get('schemaVersion', 0) >= 3:
+            assert len(detail['buildings']['features']) <= 48
+            def ring_coordinates(value):
+                if isinstance(value, str):
+                    points = decode_line(value)
+                    assert len(points) >= 4 and points[0] == points[-1]
+                    assert all(-75 < p[0] < -73 and 40 < p[1] < 42 for p in points)
+                else:
+                    for child in value:
+                        ring_coordinates(child)
+            for feature in detail['buildings']['features']:
+                ring_coordinates(feature['geometry']['coordinates'])
         if path.parent.name == 'routes':
             assert len(detail['routes']) <= 20, 'Store routes are bounded representative samples'
         for route in detail['routes']:
@@ -109,24 +163,38 @@ def check(root=None):
                 assert trip is not None, 'Displayed catchment path is absent from complete bounded OD'
                 assert abs(trip[1] - route['minutes']) <= .001 and abs(trip[2] - route['distanceM']) <= .01
                 assert trip[3] == route['signalCount'] and abs(trip[4] - route['directDistanceM']) <= .01
-            line = route['networkPath']
+            line = decode_line(route['networkPath'])
+            origin_connector = decode_line(route['originConnector'])
+            store_connector = decode_line(route['storeConnector'])
             assert line and all(len(p) == 2 and all(math.isfinite(v) for v in p) for p in line)
-            assert route['originConnector'][0] == o['coordinates']
-            assert route['originConnector'][-1] == line[0]
-            assert route['storeConnector'][0] == line[-1]
-            assert route['storeConnector'][-1] == s['coordinates']
+            # Half a microdegree per axis is <=0.08 m in NYC. Each separately
+            # rounded endpoint may differ by that display precision only.
+            close = lambda a, b: max(abs(a[i] - b[i]) for i in (0, 1)) <= .000000501
+            assert close(origin_connector[0], o['coordinates'])
+            assert origin_connector[-1] == line[0]
+            assert store_connector[0] == line[-1]
+            assert close(store_connector[-1], s['coordinates'])
             assert abs(route['minutes'] - route['distanceM'] / 80) <= .001
             assert route['distanceM'] + .1 >= route['directDistanceM']
             routes_checked += 1; vertices += len(line)
     expected_nearest = {(o['id'], group) for o in origins for group, nearest in o['nearest'].items()
                         if nearest.get('storeIndex') is not None}
     assert nearest_routes_seen == expected_nearest, 'Every finite exact baseline nearest requires matching lazy geometry'
+    if atlas['meta'].get('schemaVersion', 0) >= 3:
+        # Validate every emitted scenario against the authoritative model using
+        # only shipped, lazy data; no raw downloads or trusted old reports.
+        import subprocess
+        report_dir = ROOT / 'docs/nyc/validation'
+        report_dir.mkdir(parents=True, exist_ok=True)
+        subprocess.run(['node', str(ROOT / 'scripts/validate_web_analysis.mjs'), '--root', str(root),
+                        '--report', str(report_dir / 'model-invariance-validation.json')], check=True)
     return {'passed': True, 'tracts': len(tract_ids), 'origins': len(origins), 'stores': len(stores),
             'boroughCountyFips': sorted(borough_counties), 'routingCrs': atlas['meta']['routingCrs'],
             'rejectedNaiveApproachesChecked': rejected_count,
             'representedPopulation2020': sum(o['weight'] for o in origins), 'sparseOdPairsChecked': pair_count,
             'nearestSparseChecks': nearest_checks, 'lazyChunksChecked': len(chunks), 'exportedRoutesChecked': routes_checked,
             'exportedRouteVertices': vertices, 'atlasBytes': atlas_path.stat().st_size,
+            'displayCoordinateToleranceDegrees': .000000501,
             'atlasGzipBytes': len(gzip.compress(atlas_path.read_bytes(), compresslevel=6)),
             'sourceOsmTimestamp': atlas['meta']['networkSource']['osmTimestamp'],
             'officialBuildingSourceUpdatedAt': building_source['sourceUpdatedAt'],

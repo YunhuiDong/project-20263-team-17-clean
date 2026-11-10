@@ -19,6 +19,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://valhalla1.openstreetmap.de/route"
+ANALYSIS = ROOT / "data-cache/nyc/full-export"
 
 
 def coordinate(obj):
@@ -32,8 +33,10 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.limit <= 24:
         raise SystemExit("Use 1--24 cases for a bounded public-service comparison.")
-    atlas = json.loads((ROOT / "public/data/nyc/atlas.json").read_text())
-    output = ROOT / "public/data/nyc/benchmark.json"
+    atlas = json.loads((ANALYSIS / "atlas.json").read_text())
+    if atlas.get("meta", {}).get("schemaVersion", 0) >= 3 or not atlas.get("origins"):
+        raise SystemExit("Benchmark requires the full local routing analysis, not the web overview. Rebuild data-cache/nyc/full-export first.")
+    output = ANALYSIS / "benchmark.json"
     cache = ROOT / "data/raw/nyc/benchmark"
     cache.mkdir(parents=True, exist_ok=True)
     candidates = []

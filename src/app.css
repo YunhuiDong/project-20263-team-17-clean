@@ -362,3 +362,8 @@ h2 { font-size: 19px; font-weight: 650; line-height: 1.35; letter-spacing: -.25p
   html { scroll-behavior: auto; }
   .fp-loading-line { animation: none; }
 }
+
+.fp-export:disabled { opacity: .5; cursor: wait; }
+.fp-data-status, .fp-detail-status { margin: 0; padding: 9px 14px; background: var(--fp-soft); color: var(--fp-muted); font-size: 12px; line-height: 1.5; }
+.fp-detail-status { margin: 12px 0; padding: 9px; border: 1px solid var(--fp-line); border-radius: 3px; }
+.fp-data-status button, .fp-detail-status button { border: 0; background: transparent; padding: 0 3px; color: #156952; text-decoration: underline; }

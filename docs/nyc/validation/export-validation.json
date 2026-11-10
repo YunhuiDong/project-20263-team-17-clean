@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "tracts": 2327,
+  "origins": 10995,
+  "stores": 4704,
+  "boroughCountyFips": [
+    "005",
+    "047",
+    "061",
+    "081",
+    "085"
+  ],
+  "routingCrs": "EPSG:32618",
+  "rejectedNaiveApproachesChecked": 8764,
+  "representedPopulation2020": 8804190,
+  "sparseOdPairsChecked": 1043505,
+  "nearestSparseChecks": 21602,
+  "lazyChunksChecked": 7031,
+  "exportedRoutesChecked": 108074,
+  "exportedRouteVertices": 6784017,
+  "atlasBytes": 3035200,
+  "displayCoordinateToleranceDegrees": 5.01e-07,
+  "atlasGzipBytes": 458127,
+  "sourceOsmTimestamp": "2026-11-03T21:24:23Z",
+  "officialBuildingSourceUpdatedAt": "2026-11-02T02:08:23+00:00",
+  "buildingSources": {
+    "officialBuildingGarageFeatures": 1081997,
+    "osmOutsideCityBuildingWays": 482591,
+    "osmInCityBuildingWaysReplaced": 1081322,
+    "officialInvalidGeometriesRepaired": 7
+  },
+  "sourceFileSha256": {
+    "new-york-latest.osm.pbf": "56cf79eda1583f78c5c5da8e1b1a385e4308e97129370aee353490fa63d8c677",
+    "new-jersey-latest.osm.pbf": "fa446c19b0cfb5e9ead83e548978c82b8621032056d0dbb48d560be879abf31f"
+  },
+  "validationType": "Serialized data, identifiers, units, route endpoints and asset completeness. Not field validation."
+}

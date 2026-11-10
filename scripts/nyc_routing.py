@@ -15,6 +15,7 @@ import importlib.util
 import json
 import math
 import pickle
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -29,7 +30,7 @@ from shapely.prepared import prep
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'data/raw/nyc'
-OUT = ROOT / 'public/data/nyc'
+OUT = ROOT / 'data-cache/nyc/full-export'
 BUILDING_COUNTS = {}
 STATES = ('new-york', 'new-jersey')
 URL_ROOT = 'https://download.geofabrik.de/north-america/us/'
@@ -417,6 +418,7 @@ reversed_csr = core.reversed_csr
 def build(base_path=None, refresh=False):
     atlas = core.build(base_path or OUT / 'base.json', refresh=refresh)
     core.log('NYC atlas complete:', len(atlas['origins']), 'origins,', len(atlas['stores']), 'stores')
+    subprocess.run(['node', str(ROOT / 'scripts/export_nyc_web.mjs'), '--input', str(OUT)], check=True, cwd=ROOT)
     return atlas
 
 

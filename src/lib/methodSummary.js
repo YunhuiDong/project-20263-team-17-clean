@@ -13,6 +13,16 @@ export function sampleQuantile(values, probability) {
 
 export function summarizeMethods(atlas, benchmark = null) {
   const origins = atlas?.origins || [], stores = atlas?.stores || [], meta = atlas?.meta || {};
+  // The overview stores the summary for every origin. A selected tract chunk is
+  // deliberately only a local subset and must not change citywide uncertainty.
+  if (meta.methodSummary) return {...meta.methodSummary, validation: {
+    ...meta.methodSummary.validation,
+    referenceAttempted: benchmark?.attempted ?? meta.methodSummary.validation?.referenceAttempted ?? null,
+    referenceSucceeded: benchmark?.succeeded ?? meta.methodSummary.validation?.referenceSucceeded ?? null,
+    referenceMeanAbsoluteDifferenceMinutes: finite(benchmark?.meanAbsoluteDifferenceMinutes)
+      ? benchmark.meanAbsoluteDifferenceMinutes : meta.methodSummary.validation?.referenceMeanAbsoluteDifferenceMinutes ?? null,
+    isFieldValidation: false,
+  }};
   const populatedTracts = new Set(origins.map(origin => String(origin.tractId)));
   // Zero shifts are intentionally excluded from the conditional distribution.
   const relocated = origins.filter(origin => finite(origin.proxyShiftM) && origin.proxyShiftM > 0);

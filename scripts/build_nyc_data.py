@@ -27,7 +27,7 @@ from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'data/raw/nyc'
-OUT = ROOT / 'public/data/nyc'
+OUT = ROOT / 'data-cache/nyc/full-export'
 SERVICE = 'https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer'
 CITY_URL, TRACT_URL, BLOCK_URL = (SERVICE + '/' + str(i) for i in (26, 6, 10))
 USDA_URL = 'https://services1.arcgis.com/RLQu0rK7h4kbsBq5/arcgis/rest/services/snap_retailer_location_data/FeatureServer/0'

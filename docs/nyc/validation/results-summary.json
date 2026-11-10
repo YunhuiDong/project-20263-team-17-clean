@@ -1,0 +1,437 @@
+{
+  "city": "New York City",
+  "generatedAt": "2026-11-10T06:22:58.724Z",
+  "tractCount": 2327,
+  "originCount": 10995,
+  "storeCount": 4704,
+  "representedPopulation": 8804190,
+  "summary": {
+    "supermarket": {
+      "totalWeight": 8804190,
+      "unknownWeight": 0,
+      "assessedWeight": 8804190,
+      "coverage": 0.9465445429960053,
+      "alternatives": 0.8846416308598519
+    },
+    "convenience": {
+      "totalWeight": 8804190,
+      "unknownWeight": 0,
+      "assessedWeight": 8804190,
+      "coverage": 0.9508923592062416,
+      "alternatives": 0.9226241142001707
+    }
+  },
+  "boroughRows": [
+    {
+      "borough": "Bronx",
+      "tractCount": 361,
+      "originCount": 1692,
+      "totalWeight": 1472654,
+      "supermarket": {
+        "totalWeight": 1472654,
+        "unknownWeight": 0,
+        "assessedWeight": 1472654,
+        "coverage": 0.9542098822941437,
+        "alternatives": 0.9054937548127394
+      },
+      "convenience": {
+        "totalWeight": 1472654,
+        "unknownWeight": 0,
+        "assessedWeight": 1472654,
+        "coverage": 0.9684596653389052,
+        "alternatives": 0.9545962595422958
+      },
+      "name": "Bronx",
+      "populationWeight": 1472654
+    },
+    {
+      "borough": "Brooklyn",
+      "tractCount": 805,
+      "originCount": 3811,
+      "totalWeight": 2736074,
+      "supermarket": {
+        "totalWeight": 2736074,
+        "unknownWeight": 0,
+        "assessedWeight": 2736074,
+        "coverage": 0.9871542217059919,
+        "alternatives": 0.9748899335324995
+      },
+      "convenience": {
+        "totalWeight": 2736074,
+        "unknownWeight": 0,
+        "assessedWeight": 2736074,
+        "coverage": 0.9915141184046923,
+        "alternatives": 0.9872931068384846
+      },
+      "name": "Brooklyn",
+      "populationWeight": 2736074
+    },
+    {
+      "borough": "Manhattan",
+      "tractCount": 310,
+      "originCount": 1463,
+      "totalWeight": 1694251,
+      "supermarket": {
+        "totalWeight": 1694251,
+        "unknownWeight": 0,
+        "assessedWeight": 1694251,
+        "coverage": 0.989640259914263,
+        "alternatives": 0.9815570420203382
+      },
+      "convenience": {
+        "totalWeight": 1694251,
+        "unknownWeight": 0,
+        "assessedWeight": 1694251,
+        "coverage": 0.9897181704481803,
+        "alternatives": 0.9739105953014046
+      },
+      "name": "Manhattan",
+      "populationWeight": 1694251
+    },
+    {
+      "borough": "Queens",
+      "tractCount": 725,
+      "originCount": 3428,
+      "totalWeight": 2405464,
+      "supermarket": {
+        "totalWeight": 2405464,
+        "unknownWeight": 0,
+        "assessedWeight": 2405464,
+        "coverage": 0.9357271611630854,
+        "alternatives": 0.8243474024138379
+      },
+      "convenience": {
+        "totalWeight": 2405464,
+        "unknownWeight": 0,
+        "assessedWeight": 2405464,
+        "coverage": 0.9330569902521925,
+        "alternatives": 0.8790046327860238
+      },
+      "name": "Queens",
+      "populationWeight": 2405464
+    },
+    {
+      "borough": "Staten Island",
+      "tractCount": 126,
+      "originCount": 601,
+      "totalWeight": 495747,
+      "supermarket": {
+        "totalWeight": 495747,
+        "unknownWeight": 0,
+        "assessedWeight": 495747,
+        "coverage": 0.6048508614273006,
+        "alternatives": 0.2859543275097983
+      },
+      "convenience": {
+        "totalWeight": 495747,
+        "unknownWeight": 0,
+        "assessedWeight": 495747,
+        "coverage": 0.6283628544398655,
+        "alternatives": 0.5071094731788593
+      },
+      "name": "Staten Island",
+      "populationWeight": 495747
+    }
+  ],
+  "sensitivity": [
+    {
+      "threshold": 10,
+      "waitSeconds": 0,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.8713547753967145,
+        "alternatives": 0.7243075172162345
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9059226345637702,
+        "alternatives": 0.8315061351470152
+      }
+    },
+    {
+      "threshold": 10,
+      "waitSeconds": 15,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.841829060935759,
+        "alternatives": 0.6408168156298308
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.8816225001959295,
+        "alternatives": 0.782722885353451
+      }
+    },
+    {
+      "threshold": 10,
+      "waitSeconds": 30,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.7945203363398564,
+        "alternatives": 0.5595206373329062
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.8588247186850806,
+        "alternatives": 0.7412485418874423
+      }
+    },
+    {
+      "threshold": 15,
+      "waitSeconds": 0,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9465445429960053,
+        "alternatives": 0.8846416308598519
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9508923592062416,
+        "alternatives": 0.9226241142001707
+      }
+    },
+    {
+      "threshold": 15,
+      "waitSeconds": 15,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9380500647986925,
+        "alternatives": 0.8550241419142477
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9450532076204625,
+        "alternatives": 0.904337593804768
+      }
+    },
+    {
+      "threshold": 15,
+      "waitSeconds": 30,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9260691784252725,
+        "alternatives": 0.8187191553112779
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9349555154988705,
+        "alternatives": 0.8800258740440631
+      }
+    },
+    {
+      "threshold": 20,
+      "waitSeconds": 0,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9729365222695103,
+        "alternatives": 0.9405634135564998
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9701408079562117,
+        "alternatives": 0.9535353053489305
+      }
+    },
+    {
+      "threshold": 20,
+      "waitSeconds": 15,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.969210001147181,
+        "alternatives": 0.9275253032930911
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9672596797661114,
+        "alternatives": 0.9479075303917793
+      }
+    },
+    {
+      "threshold": 20,
+      "waitSeconds": 30,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9646721617775172,
+        "alternatives": 0.9126816890594137
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9635403143276099,
+        "alternatives": 0.9375928961096932
+      }
+    },
+    {
+      "threshold": 30,
+      "waitSeconds": 0,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9851755811721464,
+        "alternatives": 0.975339128301411
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9845039691328787,
+        "alternatives": 0.9786244958366415
+      }
+    },
+    {
+      "threshold": 30,
+      "waitSeconds": 15,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9838384905368921,
+        "alternatives": 0.9705579956816016
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9837435357483199,
+        "alternatives": 0.9754455549005644
+      }
+    },
+    {
+      "threshold": 30,
+      "waitSeconds": 30,
+      "supermarket": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9826659806296775,
+        "alternatives": 0.9669993491735185
+      },
+      "convenience": {
+        "totalWeight": 8804190,
+        "unknownWeight": 0,
+        "assessedWeight": 8804190,
+        "coverage": 0.9824183712527785,
+        "alternatives": 0.9718255739596715
+      }
+    }
+  ],
+  "validation": {
+    "naiveConnectorConflicts": 12309,
+    "inferred-building-edge": 3466,
+    "resolvedStore": 4694,
+    "geometry-cleared-approach": 4540,
+    "mapped-entrance": 72,
+    "unresolvedStore": 10,
+    "relocated-network-proxy": 7611,
+    "resolvedOrigin": 10995,
+    "passed": true,
+    "endpointGeometryFailures": 0,
+    "nearestSparseAgreementChecks": 21602,
+    "nearestPathsChecked": 21715,
+    "pathEdgesChecked": 469280,
+    "maximumDistanceAccountingErrorM": 0.001,
+    "sparseOdPairs": 1043505,
+    "buildingPolygons": 1564588,
+    "wallWays": 15769,
+    "mappedEntranceNodes": 8489,
+    "blockedTaggedNodes": 3185,
+    "blockedPointApproachBuffers": 858,
+    "blockedPointBufferDegrees": 0.00001,
+    "networkNodes": 1993730,
+    "networkDirectedEdges": 4798464,
+    "fieldValidation": false,
+    "elapsedSeconds": 758.8,
+    "buildingSources": {
+      "officialBuildingGarageFeatures": 1081997,
+      "osmOutsideCityBuildingWays": 482591,
+      "osmInCityBuildingWaysReplaced": 1081322,
+      "officialInvalidGeometriesRepaired": 7
+    }
+  },
+  "methodSummary": {
+    "originCount": 10995,
+    "storeCount": 4704,
+    "tractCount": 2327,
+    "noOriginTractCount": 35,
+    "representedWeight": 8804190,
+    "clusterRadiusPopulationWeightedMeanM": 45.773288070793626,
+    "originClustersPerTract": 5,
+    "relocatedOriginCount": 7611,
+    "relocatedOriginFraction": 0.6922237380627558,
+    "relocatedShiftMedianM": 50.15,
+    "relocatedShiftP95M": 113.405,
+    "relocatedShiftMaxM": 475.15,
+    "shiftedOver100MCount": 813,
+    "unrecordedShiftOriginCount": 0,
+    "unresolvedOriginCount": 0,
+    "storeStatusCounts": {
+      "inferred-building-edge": 3466,
+      "geometry-cleared-approach": 1156,
+      "mapped-entrance": 72,
+      "unresolved-access": 10
+    },
+    "disconnectedOriginsByGroup": {
+      "supermarket": 138,
+      "convenience": 137
+    },
+    "speedKph": 4.8,
+    "defaultThresholdMinutes": 15,
+    "sparseBudgetMinutes": 30,
+    "dates": {
+      "population": 2020,
+      "retailers": "2026-11-05T21:00:57.776000+00:00",
+      "network": "2026-11-03T21:24:23Z",
+      "buildings": "2026-11-02T02:08:23+00:00"
+    },
+    "validation": {
+      "nearestPathsChecked": 21715,
+      "retainedApproachConflicts": 0,
+      "referenceAttempted": 12,
+      "referenceSucceeded": 12,
+      "referenceMeanAbsoluteDifferenceMinutes": 0.3449652777777778,
+      "isFieldValidation": false
+    }
+  },
+  "benchmark": {
+    "attempted": 12,
+    "succeeded": 12,
+    "meanAbsoluteDifferenceMinutes": 0.3449652777777778,
+    "isFieldValidation": false
+  }
+}

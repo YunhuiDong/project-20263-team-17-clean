@@ -8,6 +8,7 @@ from collections import defaultdict
 import hashlib
 import json
 from pathlib import Path
+from validate_nyc_exports import load_origins, decode_detail
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'public/data/nyc'
@@ -17,7 +18,7 @@ def audit():
     raw = (DATA / 'atlas.json').read_bytes()
     atlas = json.loads(raw)
     minimum_od = defaultdict(lambda: float('inf'))
-    for origin in atlas['origins']:
+    for origin in load_origins(DATA, atlas):
         for store_index, minutes, _, signals, _ in origin['times']:
             for wait in (0, 15, 30):
                 key = (store_index, wait)
@@ -26,7 +27,7 @@ def audit():
                                   'destinationsMissingDisplayedPath': 0})
     missing = []
     for index, store in enumerate(atlas['stores']):
-        chunk = json.loads((DATA / 'routes' / f"{store['id']}.json").read_text(encoding='utf-8'))
+        chunk = decode_detail(json.loads((DATA / 'routes' / f"{store['id']}.json").read_text(encoding='utf-8')))
         for wait in (0, 15, 30):
             minimum_cached = min((r['minutes'] + r['signalCount'] * wait / 60
                                   for r in chunk['routes']), default=float('inf'))
@@ -41,7 +42,9 @@ def audit():
               'storesChecked': len(atlas['stores']), 'scenariosChecked': 18,
               'scenarios': dict(counts), 'missing': missing,
               'scope': 'Display sample availability only; geometry and OD consistency are checked separately by validate_nyc_exports.py.'}
-    (DATA / 'route-coverage-validation.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+    report_path = ROOT / 'docs/nyc/validation/route-coverage-validation.json'
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report, indent=2))
     if missing:
         raise SystemExit(1)

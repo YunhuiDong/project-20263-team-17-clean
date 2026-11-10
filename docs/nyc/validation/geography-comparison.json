@@ -1,0 +1,26 @@
+{
+  "planningCount": 2325,
+  "censusCount": 2327,
+  "censusOnly": [
+    {
+      "GEOID": "36047990100",
+      "NAME": "Census Tract 9901",
+      "POP100": 0,
+      "HU100": 0,
+      "AREALAND": 0,
+      "AREAWATER": 17793788
+    },
+    {
+      "GEOID": "36081990100",
+      "NAME": "Census Tract 9901",
+      "POP100": 0,
+      "HU100": 0,
+      "AREALAND": 0,
+      "AREAWATER": 130800077
+    }
+  ],
+  "planningOnly": [],
+  "censusSourceUrl": "https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/tigerWMS_Census2020/MapServer/6",
+  "planningSourceUrl": "https://data.cityofnewyork.us/resource/63ge-mke6.json",
+  "checkedAt": "2026-11-05T23:29:17.520616+00:00"
+}

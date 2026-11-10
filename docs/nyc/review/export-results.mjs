@@ -5,7 +5,8 @@ import {summarizeMethods} from '../../../src/lib/methodSummary.js';
 
 const dir = 'public/data/nyc';
 const atlas = JSON.parse(await fs.readFile(`${dir}/atlas.json`, 'utf8'));
-const sourceValidation = JSON.parse(await fs.readFile(`${dir}/source-validation.json`, 'utf8'));
+if(atlas.meta.schemaVersion>=3)atlas.origins=(await Promise.all(atlas.tracts.features.map(f=>fs.readFile(`${dir}/tracts/${f.properties.id}.json`,'utf8')))).flatMap(text=>JSON.parse(text).origins);
+const sourceValidation = JSON.parse(await fs.readFile('docs/nyc/validation/source-validation.json', 'utf8'));
 const validation = JSON.parse(await fs.readFile(`${dir}/validation.json`, 'utf8'));
 let benchmark = {attempted:0, succeeded:0};
 try { benchmark = JSON.parse(await fs.readFile(`${dir}/benchmark.json`, 'utf8')); } catch {}
@@ -70,7 +71,7 @@ const out = {
   ],
 };
 await fs.writeFile('docs/nyc/review/results.json',JSON.stringify(out,null,2)+'\n');
-await fs.writeFile(`${dir}/results-summary.json`,JSON.stringify({city:out.city,generatedAt:out.generatedAt,
+await fs.writeFile('docs/nyc/validation/results-summary.json',JSON.stringify({city:out.city,generatedAt:out.generatedAt,
   tractCount:out.tractCount,originCount:out.originCount,storeCount:out.storeCount,
   representedPopulation:out.representedPopulation,summary,boroughRows,sensitivity,
   validation,methodSummary:out.methodSummary,benchmark:{attempted:benchmark.attempted,succeeded:benchmark.succeeded,

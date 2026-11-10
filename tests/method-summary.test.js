@@ -37,6 +37,17 @@ test('method summary keeps shifted-only statistics distinct from all-origin coun
   assert.equal(result.validation.isFieldValidation, false);
 });
 
+test('the citywide precomputed method summary remains independent of local origin chunks', () => {
+  const frozen={originCount:10995,relocatedOriginCount:7611,representedWeight:8804190,
+    validation:{nearestPathsChecked:21715,referenceSucceeded:12,referenceMeanAbsoluteDifferenceMinutes:.345,isFieldValidation:false}};
+  const atlas={meta:{methodSummary:frozen},origins:[{tractId:'local',weight:1}],stores:[]};
+  const result=summarizeMethods(atlas,{attempted:14,succeeded:13,meanAbsoluteDifferenceMinutes:.4});
+  assert.equal(result.originCount,10995);assert.equal(result.representedWeight,8804190);
+  assert.equal(result.validation.referenceSucceeded,13);assert.equal(result.validation.nearestPathsChecked,21715);
+  assert.equal(summarizeMethods(atlas).validation.referenceMeanAbsoluteDifferenceMinutes,.345);
+  assert.equal(frozen.validation.referenceSucceeded,12);
+});
+
 test('frozen NYC uncertainty counts and relocated-only quantiles agree with the recorded approaches', () => {
   const atlas = JSON.parse(fs.readFileSync(new URL('../public/data/nyc/atlas.json', import.meta.url)));
   const benchmark = JSON.parse(fs.readFileSync(new URL('../public/data/nyc/benchmark.json', import.meta.url)));

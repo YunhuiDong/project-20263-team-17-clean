@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 3,
+  "files": 7052,
+  "totalBytes": 205791778,
+  "initialRequests": [
+    {
+      "path": "atlas.json",
+      "bytes": 3035200,
+      "gzipBytes": 449990
+    },
+    {
+      "path": "scenarios/15-0.json",
+      "bytes": 531813,
+      "gzipBytes": 202261
+    }
+  ],
+  "displayPrecisionDegrees": 1e-06,
+  "maximumCoordinateRoundingMetres": 0.08,
+  "modelValuesChanged": false,
+  "notes": "Only display coordinates are rounded. All frozen route times, distances, populations, OD tuples, thresholds and waits are retained. Scenario summaries and store-removal changes use the shared authoritative analysis functions.",
+  "totalGzipBytes": 72756573
+}

@@ -111,6 +111,7 @@ export function buildTractMetrics(atlas, options = {}) {
   return { metrics, byId: new Map(metrics.map(m => [m.id, m])), allRows };
 }
 export function summarizeAtlas(analysis, group = 'supermarket') {
+  if (analysis.summary) return analysis.summary[group];
   const rows = analysis.allRows;
   const totalWeight = rows.reduce((sum, row) => sum + originWeight(row.origin), 0);
   const accessible = rows.reduce((sum, row) => sum + (row[group].reaches ? originWeight(row.origin) : 0), 0);
@@ -120,6 +121,7 @@ export function summarizeAtlas(analysis, group = 'supermarket') {
 }
 /** Paired category comparisons use each borough's full represented-population denominator. */
 export function summarizeBoroughs(analysis, boroughOrder = []) {
+  if (analysis.boroughs) return analysis.boroughs;
   const byBorough = new Map();
   for (const metric of analysis.metrics) {
     const borough = metric.feature.properties?.borough;
@@ -172,4 +174,89 @@ export function selectRouteDetails(routes, stores, rows, { group, selectedStoreI
     return best && (route.storeId === best.store.id || route.storeIndex === best.storeIndex);
   });
   return selected.slice(0, selectedStoreId ? 20 : 5);
+}
+
+
+/** Columnar runtime summaries. Arrays avoid repeating 11 property names 83,772 times. */
+export const GROUP_METRIC_FIELDS = ['minutes','directMinutes','knownMinutes','status','coverage','reachableWeight','unknownWeight','disconnectedWeight','censoredWeight','choices','detourRatio'];
+export const NEAREST_PATCH_FIELDS = ['minutes','directMinutes','knownMinutes','status','unknownWeight','disconnectedWeight','censoredWeight','detourRatio'];
+export const WEB_THRESHOLDS = [5,10,15,20,25,30];
+export const WEB_WAITS = [0,15,30];
+
+/** Rehydrate only the current scenario and selected tract, never the citywide OD table. */
+export function buildWebAnalysis(atlas, scenario, options = {}) {
+  const { threshold=15, waitSeconds=0, selectedTractId=null, selectedStoreId=null, excludedStoreId=null, tractDetail=null, storeDetail=null, closureDetail=null } = options;
+  const features=atlas?.tracts?.features||[], stores=atlas?.stores||[];
+  const origins=tractDetail?.origins||[];
+  const selectedRows=origins.map(origin=>({origin,supermarket:getOriginAccess(origin,stores,'supermarket',options),convenience:getOriginAccess(origin,stores,'convenience',options)}));
+  const ready=Boolean(scenario&&(!excludedStoreId||closureDetail));
+  const empty=()=>({minutes:null,directMinutes:null,knownMinutes:null,status:'loading',coverage:null,reachableWeight:0,unknownWeight:0,disconnectedWeight:0,censoredWeight:0,choices:null,detourRatio:null});
+  const metrics=features.map((feature,index)=>{
+    const p=feature.properties||{},id=String(p.id??p.geoid??feature.id),raw=ready?scenario.rows[index]:null;
+    return {id,name:p.name||`Tract ${id.slice(-6)}`,population:p.population2020,feature,
+      rows:id===String(selectedTractId)?selectedRows:[],originCount:raw?.[0]??0,totalWeight:raw?.[1]??0,
+      ...Object.fromEntries(GROUPS.map((group,g)=>[group,raw?Object.fromEntries(GROUP_METRIC_FIELDS.map((key,i)=>[key,raw[g+2][i]])):empty()])),
+      ...(selectedStoreId?{catchmentShare:null}:{})};
+  });
+  const summary=ready?structuredClone(scenario.summary):Object.fromEntries(GROUPS.map(group=>[group,{totalWeight:atlas?.meta?.representedPopulation2020||0,unknownWeight:0,assessedWeight:0,coverage:null,alternatives:null}]));
+  const boroughs=ready?structuredClone(scenario.boroughs):[];
+  if(ready&&excludedStoreId&&closureDetail){
+    const store=stores.find(s=>s.id===excludedStoreId),group=store?.group;
+    if(group){
+      for(const patch of closureDetail.nearestPatches?.[String(waitSeconds)]||[]){
+        const metric=metrics[patch[0]];if(metric)NEAREST_PATCH_FIELDS.forEach((key,i)=>{metric[group][key]=patch[i+1];});
+      }
+      const bit=1<<(WEB_WAITS.indexOf(waitSeconds)*WEB_THRESHOLDS.length+WEB_THRESHOLDS.indexOf(threshold));
+      const lostChoices=new Map(),lostCoverage=new Map(),lostAlternatives=new Map();
+      for(const row of closureDetail.contributions||[]){
+        const [index,weight,minutes,signals,coverageMask=0,alternativeMask=0,choiceMask=0]=row;
+        if(choiceMask&bit)lostChoices.set(index,(lostChoices.get(index)||0)+weight);
+        if(coverageMask&bit)lostCoverage.set(index,(lostCoverage.get(index)||0)+weight);
+        if(alternativeMask&bit)lostAlternatives.set(index,(lostAlternatives.get(index)||0)+weight);
+      }
+      let coverageLoss=0,alternativesLoss=0;
+      const boroughLoss=new Map();
+      for(let i=0;i<metrics.length;i++){
+        const m=metrics[i],cover=lostCoverage.get(i)||0,alternatives=lostAlternatives.get(i)||0,choices=lostChoices.get(i)||0;
+        m[group].reachableWeight-=cover;m[group].coverage=m.totalWeight?m[group].reachableWeight/m.totalWeight:null;
+        if(isNumber(m[group].choices)&&m.totalWeight)m[group].choices-=choices/m.totalWeight;
+        coverageLoss+=cover;alternativesLoss+=alternatives;
+        const borough=m.feature.properties?.borough;
+        const loss=boroughLoss.get(borough)||[0,0];loss[0]+=cover;loss[1]+=alternatives;boroughLoss.set(borough,loss);
+      }
+      const all=summary[group];all.coverage=all.totalWeight?(all.coverage*all.totalWeight-coverageLoss)/all.totalWeight:null;
+      all.alternatives=all.totalWeight?(all.alternatives*all.totalWeight-alternativesLoss)/all.totalWeight:null;
+      for(const borough of boroughs){const loss=boroughLoss.get(borough.borough)||[0,0],b=borough[group];
+        b.coverage=b.totalWeight?(b.coverage*b.totalWeight-loss[0])/b.totalWeight:null;
+        b.alternatives=b.totalWeight?(b.alternatives*b.totalWeight-loss[1])/b.totalWeight:null;
+      }
+    }
+  }
+  if(selectedStoreId&&ready&&storeDetail){
+    const reached=new Map();
+    if(selectedStoreId!==excludedStoreId)for(const [index,weight,minutes,signals]of storeDetail.contributions||[]){
+      if(minutes+signals*waitSeconds/60<=threshold)reached.set(index,(reached.get(index)||0)+weight);
+    }
+    metrics.forEach((m,i)=>{m.catchmentShare=m.totalWeight?(reached.get(i)||0)/m.totalWeight:0;});
+  }
+  return {ready,metrics,byId:new Map(metrics.map(m=>[m.id,m])),allRows:selectedRows,summary,boroughs};
+}
+
+/** Signed delta-varint display coordinates, rounded to one microdegree (~0.11 m). */
+export function decodeDisplayLine(encoded) {
+  if(Array.isArray(encoded))return encoded;
+  if(typeof encoded!=='string'||!encoded.startsWith('~6'))return [];
+  const points=[];let cursor=2,x=0,y=0;
+  const value=()=>{let n=0,shift=0,byte;do{if(cursor>=encoded.length)throw new Error('Truncated display geometry');byte=encoded.charCodeAt(cursor++)-63;n|=(byte&31)<<shift;shift+=5;}while(byte>=32);return(n&1)?~(n>>>1):(n>>>1);};
+  while(cursor<encoded.length){x+=value();y+=value();points.push([x/1e6,y/1e6]);}
+  return points;
+}
+export function decodeWebDetail(detail) {
+  if(!detail||detail.meta?.displayEncoding!=='delta-varint-6')return detail;
+  const coordinates=value=>typeof value==='string'?decodeDisplayLine(value):Array.isArray(value)?value.map(coordinates):value;
+  const geometry=value=>value?.type==='FeatureCollection'?{...value,features:value.features.map(geometry)}:value?.type==='Feature'?{...value,geometry:geometry(value.geometry)}:value?{...value,coordinates:coordinates(value.coordinates)}:value;
+  return {...detail,buildings:geometry(detail.buildings),routes:(detail.routes||[]).map(value=>{
+    const route=Array.isArray(value)?Object.fromEntries(detail.routeColumns.map((key,i)=>[key,value[i]])):value;
+    return {...route,networkPath:decodeDisplayLine(route.networkPath),originConnector:decodeDisplayLine(route.originConnector),storeConnector:decodeDisplayLine(route.storeConnector)};
+  })};
 }

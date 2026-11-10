@@ -2,7 +2,7 @@ import {useMemo, useState} from 'react';
 import {comparisonKeyboardIndex, comparisonView} from '../lib/comparisonView';
 import './TractComparison.css';
 
-export default function TractComparison({metrics,group,selectedId,onSelect}) {
+export default function TractComparison({metrics,group,selectedId,onSelect,loading=false,loadError=null}) {
   const [range,setRange]=useState('focus');
   const view=useMemo(()=>comparisonView(metrics,group,{range,selectedId}),[metrics,group,range,selectedId]);
   const {points,maximum,selected}=view;
@@ -29,9 +29,8 @@ export default function TractComparison({metrics,group,selectedId,onSelect}) {
       <span>Display range only · walking budget stays unchanged</span>
     </div>
     <div className="fp-comparison-window" id="comparison-window-summary" aria-live="polite">
-      <strong>{points.length.toLocaleString()} shown</strong>
-      <span>{view.outsideCount.toLocaleString()} outside {range==='focus'?'the 0–30 min window':'the displayed range'}</span>
-      <span>{view.incompleteCount.toLocaleString()} without complete paired estimates</span>
+      <strong>{loading?(loadError?'Estimates not loaded':'Loading tract estimates…'):`${points.length.toLocaleString()} shown`}</strong>
+      {!loading&&<><span>{view.outsideCount.toLocaleString()} outside {range==='focus'?'the 0–30 min window':'the displayed range'}</span><span>{view.incompleteCount.toLocaleString()} without complete paired estimates</span></>}
     </div>
     {selected&&!view.selectedVisible&&<div className="fp-comparison-outside" role="status">
       <span><strong>{selected.name}</strong> is outside this window: {selected[group].directMinutes.toFixed(1)} min direct, {selected[group].minutes.toFixed(1)} min network.</span>
@@ -43,12 +42,12 @@ export default function TractComparison({metrics,group,selectedId,onSelect}) {
       <text className="fp-comparison-equal" x={sx(maximum*.66)} y={sy(maximum*.66)+19}>Equal time</text>
       {points.map((m,index)=><circle key={m.id} data-tract-point role="button" tabIndex={m.id===view.tabStopId?0:-1} aria-label={`${m.name}: direct ${m[group].directMinutes.toFixed(1)} minutes, modeled ${m[group].minutes.toFixed(1)} minutes. Select tract.`} onKeyDown={event=>keyboardSelect(event,index)} cx={sx(m[group].directMinutes)} cy={sy(m[group].minutes)} r={m.id===selectedId?5.4:2.4} fill={m.id===selectedId?'#183e2b':m[group].detourRatio>1.8?'#a95c34':'#26725b'} fillOpacity={m.id===selectedId?1:.45} stroke={m.id===selectedId?'#fff':'none'} strokeWidth="1.5" onClick={()=>onSelect(m.id)} style={{cursor:'pointer'}}><title>{m.name}: direct {m[group].directMinutes.toFixed(1)} min; modeled {m[group].minutes.toFixed(1)} min</title></circle>)}
       {view.selectedVisible&&<circle cx={sx(selected[group].directMinutes)} cy={sy(selected[group].minutes)} r="8.5" stroke="#25472e" strokeWidth="1.3" fill="none" pointerEvents="none"/>}
-      {!points.length&&<text className="fp-comparison-empty" x={sx(maximum/2)} y={sy(maximum/2)} textAnchor="middle">{view.paired.length?'No paired estimates in this window':'No complete paired estimates'}.</text>}
+      {!points.length&&<text className="fp-comparison-empty" x={sx(maximum/2)} y={sy(maximum/2)} textAnchor="middle">{loading?(loadError?'Current scenario could not be loaded':'Loading current scenario…'):view.paired.length?'No paired estimates in this window':'No complete paired estimates'}.</text>}
       <text className="fp-comparison-axis" x={plot.left+plot.width/2} y="323" textAnchor="middle">Direct-line walking baseline (minutes)</text>
       <text className="fp-comparison-axis" transform={`translate(15 ${plot.top+plot.height/2}) rotate(-90)`} textAnchor="middle">Modeled network walk (minutes)</text>
     </svg>
     <div className="fp-comparison-colors"><span><i/> Other complete pairs</span><span><i/> Network/direct &gt;1.8×</span></div>
-    <div className="fp-comparison-selection" aria-live="polite">{selected?<><strong>{selected.name}</strong><span>{selected[group].directMinutes.toFixed(1)} min direct → {selected[group].minutes.toFixed(1)} min network</span><span>{(selected[group].minutes-selected[group].directMinutes).toFixed(1)} additional modeled minutes</span></>:view.selectedIncomplete?'Selected tract has incomplete paired estimates. Its access details remain available on the map.':'Select a dot to link the comparison with the map and route evidence.'}</div>
+    <div className="fp-comparison-selection" aria-live="polite">{loading?(loadError?'Current scenario estimates could not be loaded.':'Current scenario estimates are loading.') :selected?<><strong>{selected.name}</strong><span>{selected[group].directMinutes.toFixed(1)} min direct → {selected[group].minutes.toFixed(1)} min network</span><span>{(selected[group].minutes-selected[group].directMinutes).toFixed(1)} additional modeled minutes</span></>:view.selectedIncomplete?'Selected tract has incomplete paired estimates. Its access details remain available on the map.':'Select a dot to link the comparison with the map and route evidence.'}</div>
     <div className="fp-chart-caption fp-comparison-caption"><span>{view.paired.length.toLocaleString()} complete pairs in total. Windowed points remain available in Full range.</span><span>Direct lines are a comparison baseline, not walkable paths.</span></div>
   </section>;
 }

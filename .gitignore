@@ -7,27 +7,9 @@ __pycache__/
 data-cache/
 tmp/
 .playwright-cli/
-# Small raw query responses and source records are shared in Git.
-# Frozen regional extracts and building pages are GitHub Release assets.
-data/raw/*
-!data/raw/nyc/
-data/raw/nyc/*
-!data/raw/nyc/README.md
-!data/raw/nyc/*.geojson
-!data/raw/nyc/*.source.json
-!data/raw/nyc/*_metadata.json
-!data/raw/nyc/populated_blocks.json
-!data/raw/nyc/nyc_planning_2020_tract_ids.json
-!data/raw/nyc/*.poly
-!data/raw/nyc/network_source.json
-!data/raw/nyc/official-buildings/
-data/raw/nyc/official-buildings/*
-!data/raw/nyc/official-buildings/inputs.json
-!data/raw/nyc/official-buildings/metadata.json
-!data/raw/nyc/official-buildings/manifest.json
-!data/raw/nyc/benchmark/
-data/raw/nyc/benchmark/*
-!data/raw/nyc/benchmark/*.json
+# Downloaded inputs, responses, metadata and analysis caches stay local.
+# Fetch the checksum-bound external snapshot with scripts/fetch_nyc_raw.py.
+data/raw/
 paper-drafts/**/*.aux
 paper-drafts/**/*.log
 paper-drafts/**/*.out

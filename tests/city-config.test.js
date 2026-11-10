@@ -47,6 +47,18 @@ test('default and invalid deep links keep the city overview while valid origin a
   assert.equal(mapFocus(atlas,analysis,{selectedTractId:'missing',focused:true}).whole,true);
 });
 
+test('progressive overview defaults and origin deep links identify a local tract without a citywide origin table',()=>{
+  const overview={...atlas,origins:[],meta:{...atlas.meta,schemaVersion:3,
+    defaultSelection:{tractId:'36061000100',originId:'36061000100-2'}}};
+  const defaults=initialSelection(overview);
+  assert.equal(defaults.tractId,'36061000100');assert.equal(defaults.originId,'36061000100-2');assert.equal(defaults.focus,false);
+  const linked=initialSelection(overview,'?origin=36061000100-1&threshold=20&wait=15');
+  assert.equal(linked.tractId,'36061000100');assert.equal(linked.originId,'36061000100-1');assert.equal(linked.focus,true);
+  assert.equal(linked.threshold,20);assert.equal(linked.waitSeconds,15);
+  const invalid=initialSelection(overview,'?origin=36061999999-1');
+  assert.equal(invalid.originId,'36061000100-2');assert.equal(invalid.focus,false);
+});
+
 test('paired borough summaries retain unknown weights in each group denominator and keep empty tracts',()=>{
   const boroughAtlas={stores:[{id:'super',group:'supermarket',coordinates:[-74,40.7]},{id:'convenience',group:'convenience',coordinates:[-74,40.7]}],
     tracts:{features:[{...tract,properties:{id:'a',borough:'Brooklyn'}},{...tract,properties:{id:'b',borough:'Queens'}},{...tract,properties:{id:'empty',borough:'Queens'}}]},

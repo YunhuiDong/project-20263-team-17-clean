@@ -5,9 +5,11 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-path = ROOT / 'public/data/nyc/atlas.json'
+path = ROOT / 'data-cache/nyc/full-export/atlas.json'
 raw = path.read_bytes()
 atlas = json.loads(raw)
+if atlas.get('meta', {}).get('schemaVersion', 0) >= 3 or not atlas.get('origins'):
+    raise SystemExit('Sensitivity audit requires the full local routing analysis, not the web overview. Rebuild data-cache/nyc/full-export first.')
 bins = defaultdict(list)
 for o in atlas['origins']:
     shift = o.get('proxyShiftM', 0)
@@ -40,6 +42,6 @@ report = {'atlasSha256': hashlib.sha256(raw).hexdigest(), 'baselineWaitSeconds':
                      'No alternative origin placement or endpoint routing has been recomputed.',
                      'Direct and network refer to the same network-selected destination, not independently selected geometric-nearest and network-nearest shops.',
                      'Missing finite estimates remain in denominators; this diagnostic is not field calibration.']}
-output = ROOT / 'public/data/nyc/method-sensitivity.json'
+output = ROOT / 'data-cache/nyc/full-export/method-sensitivity.json'
 output.write_text(json.dumps(report, indent=2), encoding='utf-8')
 print(json.dumps({'output': str(output), 'rows': len(rows), 'totalWeight': report['totalWeight'], 'atlasSha256': report['atlasSha256']}))

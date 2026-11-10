@@ -1,13 +1,16 @@
 # NYC data and reproducibility
 
-The current local app reads `public/data/nyc/atlas.json`. The complete source audit, queries, counts, vintages, exclusions, and category definitions are in [docs/nyc-data-sources.md](../docs/nyc-data-sources.md).
+The app loads optimized derived assets from `public/data/nyc/`, with detailed analysis and geometry requested only when needed. Full local analysis exports live in ignored `data-cache/nyc/full-export/`. The complete source audit, queries, counts, vintages, exclusions, and category definitions are in [docs/nyc-data-sources.md](../docs/nyc-data-sources.md).
 
 - `scripts/build_nyc_data.py`: Census city/tract/block sources, population-preserving clusters, and buffered USDA destinations.
 - `scripts/fetch_nyc_buildings.py`: version-bound municipal building/garage pages, unique IDs, geometry checks, and hashes.
 - `scripts/nyc_routing.py`: matching NY/NJ extracts, directed graph in EPSG:32618, endpoint checks, nearest results, sparse alternatives, and lazy geometry. It configures the shared algorithms in `scripts/routing_core.py` for the NYC projection, inputs, and outputs.
 - `scripts/validate_nyc_exports.py`: complete exported route consistency checks.
 - `scripts/benchmark_nyc_routes.py`: bounded independent-engine comparison, not field observations.
-- `public/data/nyc/`: frozen inputs, analysis, source/validation records, and tract/destination chunks.
+- `scripts/fetch_nyc_raw.py`: verified download or local/cloud copy of the externally stored frozen sources.
+- `public/data/nyc/`: optimized derived files loaded by the deployed app.
+- `data-cache/nyc/full-export/`: ignored full analysis, intermediate validation and route geometry exports.
+- `docs/nyc/validation/`: small generated audit summaries; `web-export.json` records shipped/initial-request sizes and display encoding. These are analysis reports, not downloaded source responses.
 - `data/raw/nyc/`: ignored source queries, official building pages, NY/NJ PBFs, provider polygons, and geometry/graph caches.
 
 Every populated block contributes its entire `POP100` to one of up to five spatial clusters per tract. Representatives are actual block internal points nearest weighted cluster centres. All **8,804,190** population weights are conserved, including unselected points and unresolved routing origins. Zero-population tracts remain visible as no-data. The weighted mean block-to-representative radius is **45.8 m**; clustering remains an approximation.
@@ -18,7 +21,7 @@ Times assume **4.8 km/h** and optional **0/15/30 seconds per mapped signal** on 
 
 Follow the sequential rebuild commands in the [root README](../README.md). Refreshing sources requires rebuilding downstream routes, figures, and results. Computational checks are not field passability or measured travel-time validation. Preserve OSM ODbL and other source notices.
 
-The active source tree contains the NYC dataset. Superseded local city data and documentation have been removed; historical commits and external cloud materials are unchanged and must not be treated as NYC results.
+The active source tree contains the NYC study. Superseded local city data must not be treated as NYC results. The repository cleanup is prepared locally; replacing remote history is a separate coordinated step.
 
 ## Method and uncertainty record
 
@@ -32,4 +35,4 @@ Store status counts are **3,466 inferred building-edge**, **1,156 geometry-clear
 
 ## Shared raw snapshot
 
-For source inputs used in the paper, open [`raw/nyc/README.md`](raw/nyc/README.md). Small Census, SNAP, planning, metadata, and reference files are tracked in Git. Frozen OSM extracts and all 55 municipal building pages are included in the linked GitHub Release archive, with exact hashes in [`nyc-raw-snapshot.json`](nyc-raw-snapshot.json). Restore them with `python3 scripts/restore_nyc_raw.py /path/to/foodprint-nyc-raw-snapshot.zip`. The website continues to use the processed `public/data/nyc/` assets.
+All raw/downloaded records are external to Git, including small Census/SNAP responses and reference-routing responses. See [`RAW_DATA.md`](RAW_DATA.md) for source terms, storage, authentication and rebuild instructions. Run `python3 scripts/fetch_nyc_raw.py` to fetch and checksum-verify the frozen release, or supply `--archive` / `--url` for a local or shared-cloud copy of the same ZIP. Exact hashes are recorded in [`nyc-raw-snapshot.json`](nyc-raw-snapshot.json). Both `data/raw/` and `data-cache/` are ignored; the website needs only the optimized `public/data/nyc/` assets.

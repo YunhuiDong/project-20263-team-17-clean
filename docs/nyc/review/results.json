@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-06T00:20:13.624Z",
+  "generatedAt": "2026-11-10T06:22:58.724Z",
   "city": "New York City",
   "scope": "All five New York City boroughs: Bronx, Brooklyn, Manhattan, Queens, Staten Island; 2020 Census city and tract geography",
   "meta": {
-    "schemaVersion": 2,
+    "schemaVersion": 3,
     "cityId": "nyc",
     "cityName": "New York City",
     "city": "New York City, New York",
@@ -2884,7 +2884,68 @@
       "Nearest baseline times are exact on the retained study graph and included destinations. Sparse alternatives and catchments are computed only up to 30 base minutes.",
       "Geometry and graph checks are computational validation, not observed walking-time or field validation."
     ],
-    "routingCrs": "EPSG:32618"
+    "routingCrs": "EPSG:32618",
+    "defaultSelection": {
+      "tractId": "36047002901",
+      "originId": "36047002901-1",
+      "storeId": null,
+      "group": "supermarket",
+      "mode": "time",
+      "waitSeconds": 0,
+      "threshold": 15,
+      "focus": false
+    },
+    "methodSummary": {
+      "originCount": 10995,
+      "storeCount": 4704,
+      "tractCount": 2327,
+      "noOriginTractCount": 35,
+      "representedWeight": 8804190,
+      "clusterRadiusPopulationWeightedMeanM": 45.773288070793626,
+      "originClustersPerTract": 5,
+      "relocatedOriginCount": 7611,
+      "relocatedOriginFraction": 0.6922237380627558,
+      "relocatedShiftMedianM": 50.15,
+      "relocatedShiftP95M": 113.405,
+      "relocatedShiftMaxM": 475.15,
+      "shiftedOver100MCount": 813,
+      "unrecordedShiftOriginCount": 0,
+      "unresolvedOriginCount": 0,
+      "storeStatusCounts": {
+        "inferred-building-edge": 3466,
+        "geometry-cleared-approach": 1156,
+        "mapped-entrance": 72,
+        "unresolved-access": 10
+      },
+      "disconnectedOriginsByGroup": {
+        "supermarket": 138,
+        "convenience": 137
+      },
+      "speedKph": 4.8,
+      "defaultThresholdMinutes": 15,
+      "sparseBudgetMinutes": 30,
+      "dates": {
+        "population": 2020,
+        "retailers": "2026-11-05T21:00:57.776000+00:00",
+        "network": "2026-11-03T21:24:23Z",
+        "buildings": "2026-11-02T02:08:23+00:00"
+      },
+      "validation": {
+        "nearestPathsChecked": 21715,
+        "retainedApproachConflicts": 0,
+        "referenceAttempted": 12,
+        "referenceSucceeded": 12,
+        "referenceMeanAbsoluteDifferenceMinutes": 0.3449652777777778,
+        "isFieldValidation": false
+      }
+    },
+    "defaultScenarioUrl": "scenarios/15-0.json",
+    "runtimeData": {
+      "scenarioCount": 18,
+      "coordinatePrecisionDegrees": 0.000001,
+      "displayEncoding": "delta-varint-6",
+      "detailPolicy": "Tract origin/OD records and destination catchment/removal contributions load only on selection. Routing distances and times are unchanged."
+    }
   },
   "sources": [
     {
@@ -7517,28 +7578,9 @@
         40.698605
       ],
       "insideCity": true,
-      "city": "Brooklyn",
-      "state": "NY",
       "borough": "Brooklyn",
-      "postalCode": "11205",
-      "routingCoordinates": [
-        -73.958923,
-        40.698605
-      ],
-      "originalCoordinates": [
-        -73.958923,
-        40.698605
-      ],
       "routingStatus": "ok",
       "connectorStatus": "geometry-cleared-approach",
-      "connectorDistanceM": 0.782,
-      "originShiftM": 0,
-      "proxyShiftM": 0,
-      "entranceOsmId": null,
-      "entranceAssociation": null,
-      "fieldVerifiedEntrance": false,
-      "naiveConnectorDistanceM": 0.78,
-      "naiveConnectorConflict": false,
       "routeUrl": "data/nyc/routes/1547044.json"
     },
     "tractMinutes": 4.57255617157864,

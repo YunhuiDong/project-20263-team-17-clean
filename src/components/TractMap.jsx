@@ -14,11 +14,12 @@ import {tractTooltipValue} from '../lib/tractTooltip';
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
 const GROUP_COLORS = { supermarket: [21,105,82], convenience: [203,104,71] };
 const STYLE = {version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm',paint:{'raster-saturation':-0.8,'raster-opacity':0.68}}]};
-export default function TractMap({atlas,analysis,group,mode,threshold,waitSeconds,selectedTractId,selectedStoreId,selectedOriginId,onSelectTract,onSelectStore,onSelectOrigin,layers,routeData,routeLoading,routeError,focusToken,excludedStoreId}) {
+export default function TractMap({atlas,analysis,group,mode,threshold,waitSeconds,selectedTractId,selectedStoreId,selectedOriginId,onSelectTract,onSelectStore,onSelectOrigin,layers,routeData,routeLoading,routeError,scenarioLoading,scenarioError,catchmentLoading,catchmentError,focusToken,excludedStoreId}) {
   const ref=useRef(null),legendRef=useRef(null), [view,setView]=useState(()=>initialMapView(atlas)),[hover,setHover]=useState(null),[tileError,setTileError]=useState(false),[renderError,setRenderError]=useState(false);
   const [size,setSize]=useState({width:0,height:0});
   const focusIntent=useRef({token:null,atlas:null,geometry:null,whole:true});
   const city=cityInfo(atlas);
+  useEffect(()=>setHover(null),[selectedTractId,selectedStoreId,selectedOriginId,group,threshold,waitSeconds]);
   useEffect(()=>{
     const element=ref.current;if(!element)return;
     const resize=()=>{const width=element.clientWidth,height=element.clientHeight;setSize(previous=>previous.width===width&&previous.height===height?previous:{width,height});};
@@ -41,7 +42,8 @@ export default function TractMap({atlas,analysis,group,mode,threshold,waitSecond
   const showWholeCity=()=>{focusIntent.current={token:focusToken,atlas,geometry:atlas.boundary,whole:true};fit(atlas.boundary,true);};
   const features=atlas.tracts?.features||[], stores=atlas.stores||[], selectedMetric=analysis.byId.get(selectedTractId);
   const selectedStoreRecord=stores.find(s=>s.id===selectedStoreId);
-  const destinationState=catchmentState(selectedStoreRecord,layers.catchment,excludedStoreId);
+  const assessedDestinationState=catchmentState(selectedStoreRecord,layers.catchment,excludedStoreId);
+  const destinationState=assessedDestinationState==='active'?(scenarioError||catchmentError?'error':scenarioLoading||catchmentLoading?'loading':'active'):assessedDestinationState;
   const catchmentVisible=destinationState!=='hidden';
   const catchmentGroup=selectedStoreRecord?.group||group;
   const storeAccessUnknown=catchmentState(selectedStoreRecord,true)==='unassessed';
@@ -55,7 +57,7 @@ export default function TractMap({atlas,analysis,group,mode,threshold,waitSecond
   const entrances=routeData?.entrances||{type:'FeatureCollection',features:[]};
   const deckLayers=useMemo(()=>[
     new GeoJsonLayer({id:'tract-travel-time',data:atlas.tracts,visible:layers.tracts&&!catchmentVisible,filled:true,stroked:true,getFillColor:f=>tractColor(analysis.byId.get(String(f.properties.id??f.properties.geoid??f.id)),group,mode,threshold),getLineColor:[255,255,245,140],getLineWidth:0.6,lineWidthUnits:'pixels',lineWidthMinPixels:0.35,pickable:true,onHover:info=>setHover(info.object?{...info,kind:'tract'}:null),onClick:({object})=>object&&onSelectTract(String(object.properties.id??object.properties.geoid??object.id)),updateTriggers:{getFillColor:[analysis,group,mode,threshold]}}),
-    new GeoJsonLayer({id:'store-catchment',data:atlas.tracts,visible:catchmentVisible,filled:true,stroked:true,getFillColor:f=>catchmentColor(analysis.byId.get(String(f.properties.id??f.properties.geoid??f.id)),catchmentGroup,destinationState),getLineColor:[255,255,245,175],getLineWidth:0.6,lineWidthUnits:'pixels',lineWidthMinPixels:0.35,pickable:true,onHover:info=>setHover(info.object?{...info,kind:'tract'}:null),onClick:({object})=>object&&onSelectTract(String(object.properties.id??object.properties.geoid??object.id)),updateTriggers:{getFillColor:[analysis,catchmentGroup,destinationState]}}),
+    new GeoJsonLayer({id:'store-catchment',data:atlas.tracts,visible:catchmentVisible,filled:true,stroked:true,getFillColor:f=>destinationState==='loading'||destinationState==='error'?CATCHMENT_NOT_ASSESSED:catchmentColor(analysis.byId.get(String(f.properties.id??f.properties.geoid??f.id)),catchmentGroup,destinationState),getLineColor:[255,255,245,175],getLineWidth:0.6,lineWidthUnits:'pixels',lineWidthMinPixels:0.35,pickable:true,onHover:info=>setHover(info.object?{...info,kind:'tract'}:null),onClick:({object})=>object&&onSelectTract(String(object.properties.id??object.properties.geoid??object.id)),updateTriggers:{getFillColor:[analysis,catchmentGroup,destinationState]}}),
     new GeoJsonLayer({id:'city-boundary',data:atlas.boundary,filled:false,getLineColor:[52,77,60,210],getLineWidth:1.4,lineWidthUnits:'pixels',pickable:false}),
     new GeoJsonLayer({id:'selected-tract',data:selectedMetric?.feature||{type:'FeatureCollection',features:[]},filled:false,getLineColor:[31,58,42,255],getLineWidth:3,lineWidthUnits:'pixels',pickable:false}),
     new GeoJsonLayer({id:'building-footprints',data:footprints,visible:layers.buildings,filled:true,getFillColor:f=>f.properties?.intersectsRejectedApproach?[145,88,61,185]:[112,105,93,145],getLineColor:f=>f.properties?.intersectsRejectedApproach?[113,61,38,245]:[92,82,69,210],getLineWidth:0.7,lineWidthUnits:'pixels',pickable:false}),
@@ -73,8 +75,8 @@ export default function TractMap({atlas,analysis,group,mode,threshold,waitSecond
     const hasPopulation=m?.originCount>0&&m.totalWeight>0;
     const unknownWeight=m?.[catchmentGroup]?.unknownWeight||0;
     const share=m?.catchmentShare;
-    const catchmentText=destinationState==='unavailable'?'Destination unavailable; catchment not assessed':destinationState==='unassessed'?'Destination access unresolved; catchment not assessed':!hasPopulation?'No represented population':typeof share==='number'&&Number.isFinite(share)?`${unknownWeight>0?'≥':''}${(share*100).toFixed(1)}% of represented weight reaches this store`:'Catchment not assessed';
-    tooltip=<><strong>{m?.name}</strong><span>{catchmentVisible?catchmentText:tractTooltipValue(m?.[group],mode)}</span><small>{catchmentVisible?`${threshold}-minute budget · ${waitSeconds}s per mapped signal`:`${m?.originCount} weighted origin representatives`}</small>{catchmentVisible&&destinationState==='active'&&hasPopulation&&<small>{m.totalWeight.toLocaleString()} represented 2020 population weight{unknownWeight>0?` · ${unknownWeight.toLocaleString()} unresolved weight retained in denominator`:''}</small>}</>;
+    const catchmentText=destinationState==='loading'?'Loading catchment for this scenario…':destinationState==='error'?'Catchment data could not be loaded':destinationState==='unavailable'?'Destination unavailable; catchment not assessed':destinationState==='unassessed'?'Destination access unresolved; catchment not assessed':!hasPopulation?'No represented population':typeof share==='number'&&Number.isFinite(share)?`${unknownWeight>0?'≥':''}${(share*100).toFixed(1)}% of represented weight reaches this store`:'Catchment not assessed';
+    tooltip=<><strong>{m?.name}</strong><span>{catchmentVisible?catchmentText:scenarioError?'Current scenario data could not be loaded':scenarioLoading?'Loading current scenario…':tractTooltipValue(m?.[group],mode)}</span><small>{catchmentVisible?`${threshold}-minute budget · ${waitSeconds}s per mapped signal`:`${m?.originCount} weighted origin representatives`}</small>{catchmentVisible&&destinationState==='active'&&hasPopulation&&<small>{m.totalWeight.toLocaleString()} represented 2020 population weight{unknownWeight>0?` · ${unknownWeight.toLocaleString()} unresolved weight retained in denominator`:''}</small>}</>;
   }
   if(hover?.kind==='store')tooltip=<><strong>{hover.object.name}</strong><span>{hover.object.group==='supermarket'?'Supermarket / large store':'Convenience store'}</span><small>Click to view modeled catchment</small></>;
   if(hover?.kind==='route')tooltip=<><strong>Mapped walking route</strong><span>{hover.object.minutes?.toFixed(1)} base minutes</span><small>{hover.object.signalCount||0} mapped traffic signals</small></>;
@@ -92,10 +94,10 @@ export default function TractMap({atlas,analysis,group,mode,threshold,waitSecond
           <small>Share of each tract’s represented 2020 population weight, within this time budget.</small>
           <small>Unresolved origin weight stays in the denominator; affected shares are lower bounds.</small>
         </>:<>
-          <small className="fp-catchment-status">{destinationState==='unavailable'?'This store is excluded in the current scenario. Catchment is unavailable.':'Destination access is unresolved. Catchment has not been assessed.'}</small>
+          <small className="fp-catchment-status">{destinationState==='loading'?'Loading catchment for the selected budget and signal scenario…':destinationState==='error'?'Catchment data could not be loaded. Use Try again to reload.':destinationState==='unavailable'?'This store is excluded in the current scenario. Catchment is unavailable.':'Destination access is unresolved. Catchment has not been assessed.'}</small>
           <small className="fp-catchment-key"><i style={{background:`rgb(${CATCHMENT_NOT_ASSESSED.slice(0,3).join(',')})`}}/> Not assessed · not 0% coverage</small>
         </>}
-        <small className="fp-catchment-key"><i style={{background:`rgb(${CATCHMENT_NO_ORIGINS.slice(0,3).join(',')})`}}/> No represented population</small>
+        {destinationState!=='loading'&&destinationState!=='error'&&<small className="fp-catchment-key"><i style={{background:`rgb(${CATCHMENT_NO_ORIGINS.slice(0,3).join(',')})`}}/> No represented population</small>}
       </>:<>
         <strong>{mode==='choices'?'Mean nearby choices':mode==='detour'?'Modeled / direct walking time':'Mean modeled walking time'}</strong>
         <div className="fp-map-swatches">{mapLegend(mode).map(({label,color,darkText})=><span key={label} style={{background:`rgb(${color.join(',')})`,color:darkText?'#3c4c36':'#fff',textShadow:darkText?'none':'0 1px 2px #0006'}}>{label}</span>)}</div>
@@ -104,7 +106,7 @@ export default function TractMap({atlas,analysis,group,mode,threshold,waitSecond
         {layers.buildings&&rejectedShortcut.length>0&&<><small className="fp-rejected-key"><i/> Rejected access shortcut · not used by routing</small>{footprints.features?.some(f=>f.properties?.intersectsRejectedApproach)&&<small className="fp-obstacle-key"><i/> Footprint intersecting a rejected approach</small>}</>}
       </>}
     </div>
-    {(routeLoading||routeError||selectedStoreId||selectedTractId)&&<div className="fp-route-note">{routeLoading?'Loading local route and building details…':routeError?'Local detail could not be loaded. Tract results remain available.':selectedStoreId?excludedStoreId===selectedStoreId?'This destination is unavailable in the current scenario.':storeAccessUnknown?'Destination access unresolved. Catchment has not been assessed.':activeRoutes.length?`${activeRoutes.length} representative paths within budget · catchment uses all computed origin samples`:'No stored representative paths within this budget. Catchment still uses all computed origins.':selectedTractId?activeRoutes.length?`${activeRoutes.length} selected-sample paths · click a sample to inspect another`:'No stored path for this selection. Choose a remaining destination for representative routes.':null}</div>}
+    {(routeLoading||routeError||selectedStoreId||selectedTractId)&&<div className="fp-route-note">{scenarioError?'Current scenario data could not be loaded. Tract outlines remain available.':scenarioLoading?'Loading current scenario estimates…':routeLoading?'Loading local route and building details…':routeError?'Local detail could not be loaded. Tract results remain available.':selectedStoreId?excludedStoreId===selectedStoreId?'This destination is unavailable in the current scenario.':storeAccessUnknown?'Destination access unresolved. Catchment has not been assessed.':activeRoutes.length?`${activeRoutes.length} representative paths within budget · catchment uses all computed origin samples`:'No stored representative paths within this budget. Catchment still uses all computed origins.':selectedTractId?activeRoutes.length?`${activeRoutes.length} selected-sample paths · click a sample to inspect another`:'No stored path for this selection. Choose a remaining destination for representative routes.':null}</div>}
     {tileError&&<div className="fp-tile-error">Basemap unavailable. Computed layers remain interactive.</div>}
     {tooltip&&<div className="fp-map-tooltip" style={{left:Math.min((hover.x||0)+14,(ref.current?.clientWidth||800)-235),top:Math.max(50,(hover.y||0)-75)}}>{tooltip}</div>}
   </div>;
