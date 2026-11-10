@@ -1,4 +1,4 @@
-name: Deploy food access atlas
+name: Check and deploy food access atlas
 on:
   push:
     branches: [main, master]
@@ -26,10 +26,13 @@ jobs:
       - run: python3 scripts/validate_nyc_exports.py
       - run: npm run build
       - uses: actions/configure-pages@v5
+        if: github.repository == 'DSCI-554/project-20263-team-17'
       - uses: actions/upload-pages-artifact@v3
+        if: github.repository == 'DSCI-554/project-20263-team-17'
         with:
           path: dist
   deploy:
+    if: github.repository == 'DSCI-554/project-20263-team-17'
     needs: build
     runs-on: ubuntu-latest
     environment:

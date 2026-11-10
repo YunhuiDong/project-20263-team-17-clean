@@ -1,8 +1,10 @@
 # Foodprint — New York City Tract Walking Access
 
+> **Private clean-history review copy:** this is an independent repository, created from the cleaned course project. The original [course repository](https://github.com/DSCI-554/project-20263-team-17) and its existing submission/site links remain the official destinations until the instructor approves a change. This copy retains the cleaned code history and tag, without importing GitHub PR references. Its CI runs tests, data validation and a production build; Pages deployment is scoped to the original course repository. Running the app locally requires no raw-data download. Reproducing the analysis still uses the external raw snapshot in the course repository's Release.
+
 Foodprint compares modeled walking access to SNAP-authorized supermarkets/large stores and convenience stores across **all five NYC boroughs**. A Census-tract choropleth links population-weighted access, direct-versus-network comparisons, destination catchments, and inspectable routes. This repository contains the NYC study.
 
-**[Open the interactive atlas](https://dsci-554.github.io/project-20263-team-17/)**. Pushes to `main` run the project checks and deploy the website through GitHub Actions after those checks pass.
+**[Open the interactive atlas](https://dsci-554.github.io/project-20263-team-17/)**. Pushes to `main` run project checks and a production build. The linked website is the existing course deployment; this private review copy does not deploy a separate site.
 
 ## Run locally
 

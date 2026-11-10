@@ -25,8 +25,10 @@ function activeCityPublicAssets() {
   };
 }
 
+const repositoryName = process.env.GITHUB_REPOSITORY?.split('/').pop() || 'project-20263-team-17';
+
 export default defineConfig({
   plugins: [react(), activeCityPublicAssets()],
-  base: process.env.GITHUB_ACTIONS ? "/project-20263-team-17/" : "/",
+  base: process.env.GITHUB_ACTIONS ? `/${repositoryName}/` : "/",
   build: { chunkSizeWarningLimit: 1800, copyPublicDir: false },
 });
