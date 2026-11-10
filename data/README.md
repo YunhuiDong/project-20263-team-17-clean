@@ -21,7 +21,7 @@ Times assume **4.8 km/h** and optional **0/15/30 seconds per mapped signal** on 
 
 Follow the sequential rebuild commands in the [root README](../README.md). Refreshing sources requires rebuilding downstream routes, figures, and results. Computational checks are not field passability or measured travel-time validation. Preserve OSM ODbL and other source notices.
 
-The active source tree contains the NYC study. Superseded local city data must not be treated as NYC results. The repository cleanup is prepared locally; replacing remote history is a separate coordinated step.
+The active source tree contains the NYC study. Superseded local city data must not be treated as NYC results. The branch/tag cleanup has been published. Teammates must use a fresh clone; see [the cleanup record](../docs/repository-cleanup.md) for validation and the GitHub-managed PR-reference boundary.
 
 ## Method and uncertainty record
 

@@ -68,5 +68,6 @@
     "overleafUpdated": false
   },
   "remoteMutated": false,
-  "originalCheckoutMutated": false
+  "originalCheckoutMutated": false,
+  "recordScope": "Historical prepublication verification of the local prepared snapshot; see docs/repository-cleanup.md for the published state and PR-reference boundary."
 }
