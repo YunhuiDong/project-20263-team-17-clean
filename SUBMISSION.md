@@ -4,20 +4,20 @@
 
 ## PROJECT INFORMATION
 
-- Project title: Foodprint - New York City Tract Walking Access
+- Project title: Foodprint: Inspecting Walking Access to Food Retailers in New York City
 - Team members:
-  1. member-name member-username@usc.edu
-  2. member-name member-username@usc.edu
-  3. member-name member-username@usc.edu
-  4. member-name member-username@usc.edu
+  1. Yunhui Dong yunhuido@usc.edu
+  2. Shipeng Sun sunshipe@usc.edu
+  3. Gangyi Li gangyil@usc.edu
+  4. Wenxin Li wli25360@usc.edu
 
 ## ARTIFACTS
 
 Make sure the links are accessible.
-- [Paper PDF](paper.pdf) (replace the placeholder `paper.pdf` in this repository with the PDF of your paper, keeping the file name) and [Paper Overleaf URL](<overleaf-article-url>)
+- [Paper PDF](paper.pdf) and [Paper Overleaf URL](<https://www.overleaf.com/project/6aeea6103ea7a24e3d8897ef/share#d5652c427ac12dc1bd90481db3b982ca345717cbf5c832f8>)
 - [Demonstration URL](https://dsci-554.github.io/project-20263-team-17/)
-- [YouTube video Link](<youtube-video-url>)
-- [Presentation URL](<presentation-pdf-url>)
+- [YouTube video Link](<https://youtu.be/9EAxY6i0sKY>)
+- [Presentation URL](<https://docs.google.com/presentation/d/1QHEXUT7xEgntKwA5hH3WcANxc_JGwoe0bzqYGd3zl7E>)
 
 ## TEAM CONTRIBUTIONS
 
@@ -25,42 +25,42 @@ Each team member writes their own entry, in their own words, in 250 characters o
 
 Be careful not to break the formatting: keep each bold label as is and leave a space after the closing `**` before your text (e.g., `**Paper:** I wrote the Related Work section...`), keep the blank lines between entries, and check the preview before you commit.
 
-### member-name
+### Yunhui Dong
 
-**Paper:**
+**Paper:** Verified NYC data counts, routing assumptions, and reported findings against the deployed atlas and source records.
 
-**Demonstration:**
+**Demonstration:** Led website integration, UI refinement, regression testing, and deployment. Verified the tract map, linked views, and CSV export.
 
-**YouTube video:**
+**YouTube video:** Supplied representative demo cases and checked that recorded interactions and reported values matched the deployed website.
 
-**Presentation:**
+**Presentation:** Reviewed map interactions and technical explanations for consistency with the implemented system.
 
-### member-name
+### Shipeng Sun
 
-**Paper:**
+**Paper:** Reviewed the Introduction and Related Work, verified research and data citations, and clarified the project motivation.
 
-**Demonstration:**
+**Demonstration:** Tested the website from a user's perspective, checking navigation, readability, search, and linked interactions.
 
-**YouTube video:**
+**YouTube video:** Checked that the video clearly communicated the project's purpose, contributions, functionality, and design choices.
 
-**Presentation:**
+**Presentation:** Led the Google Slides version, enlarged key screenshots, and explained both challenges and design choices.
 
-### member-name
+### Gangyi Li
 
-**Paper:**
+**Paper:** Verified usage scenarios, result tables and figures, and limitation statements against the computed outputs.
 
-**Demonstration:**
+**Demonstration:** Tested short-budget routes, destination catchments, and supermarket closure scenarios, and recorded reproducible issues.
 
-**YouTube video:**
+**YouTube video:** Recorded all narration and led video editing. Checked the opening title and author list, balanced audio, and kept the demo under two minutes.
 
-**Presentation:**
+**Presentation:** Reviewed the demo sequence and coordinated a timed five-minute group rehearsal.
 
-### member-name
+### Wenxin Li
 
-**Paper:**
+**Paper:** Led Overleaf integration and checked LNCS formatting, figures, and citations.
 
-**Demonstration:**
+**Demonstration:** Checked methodology descriptions, map legends, units, and uncertainty labels against the model and documented assumptions.
 
-**YouTube video:**
+**YouTube video:** Reviewed narration for accurate descriptions of data, routing assumptions, catchments, and model limitations.
 
-**Presentation:**
+**Presentation:** Checked that the two challenges, results, and limitations in the slides matched the paper and deployed demo.
