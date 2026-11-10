@@ -1,0 +1,72 @@
+{
+  "status": "prepared-locally-not-pushed",
+  "measuredCommit": "c31d225e224eae1634eb98cf18dcf8ae351227e0",
+  "measurementNote": "Fresh full local clone, no shallow/blob filters or hardlinks, before npm ci and build. Later evidence/documentation commits add only small text files.",
+  "sourceRemoteMain": "5267ecf424cda3b68344b5ea32ea1fa04f275d43",
+  "filterRepoVersion": "2.47.0",
+  "filteredPrefixes": [
+    "data/raw/",
+    "data-cache/",
+    "public/data/"
+  ],
+  "historicalRawBlobsChecked": 41,
+  "historicalRawBlobIdsStillReachable": [],
+  "originalFreshClone": {
+    "duKiB": 805652,
+    "gitDuKiB": 261520
+  },
+  "cleanFreshClone": {
+    "duKiB": 317296,
+    "gitDuKiB": 99976,
+    "trackedFiles": 7147,
+    "trackedBytes": 207545777,
+    "gitLogicalBytes": 89925854,
+    "gitPackMiB": 85.0,
+    "largestCurrentFile": "public/data/nyc/atlas.json",
+    "largestCurrentFileBytes": 3035200
+  },
+  "trackedRawPaths": [],
+  "reachableHistoricalRawPaths": [],
+  "historyGuardPassed": true,
+  "fsckPassed": true,
+  "jsTests": {
+    "passed": 48,
+    "failed": 0
+  },
+  "pythonTests": {
+    "run": 37,
+    "passed": 36,
+    "skipped": 1,
+    "skipReason": "Raw-source integration is opt-in and no raw inputs are required in a normal clone."
+  },
+  "serializedValidation": {
+    "sparseOdPairs": 1043505,
+    "paths": 108074,
+    "vertices": 6784017,
+    "lazyDetails": 7031,
+    "scenarioComparisons": 18,
+    "closureComparisons": 19,
+    "catchmentComparisons": 18,
+    "contributionScenarioChecks": 18783090,
+    "passed": true
+  },
+  "githubPagesBuildPassed": true,
+  "buildLimitation": "Vite reports the existing approximately2.18MB main JavaScript chunk-size warning; data files are now progressive.",
+  "rawReleaseVerified": {
+    "tag": "nyc-data-2026-11-05",
+    "assetId": 716265767,
+    "name": "foodprint-nyc-raw-snapshot.zip",
+    "state": "uploaded",
+    "bytes": 787929277,
+    "sha256": "44b45ec666f600465e533f69848997f337ca658cb814257c1c13804c01d99f0e",
+    "matchesManifest": true,
+    "archiveBytesDownloadedForCheck": 0
+  },
+  "paper": {
+    "pages": 5,
+    "sha256": "148fabc10c28b463c737cf0ede4c8744a8afc8808fe254ff55781ed477be7954",
+    "overleafUpdated": false
+  },
+  "remoteMutated": false,
+  "originalCheckoutMutated": false
+}

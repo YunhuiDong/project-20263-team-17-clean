@@ -115,7 +115,7 @@ To reproduce the selected building-access evidence figure after exporting the re
 
 [Verified references](docs/research/foodprint-methods-references.bib) support barrier-aware access, time assumptions, and tract aggregation. The [NYC workflow PNG](docs/nyc/foodprint-workflow.png) explains the computation. Earlier local evidence PDFs, slides, and an LNCS source ZIP contain **facts, figures, and student writing prompts**; these supporting frameworks are separate from the current manuscript.
 
-The current local [paper PDF](paper.pdf) is the five-page manuscript exported from the team's Overleaf project. [SUBMISSION.md](SUBMISSION.md) contains the team names, USC emails, artifact links, and contribution entries, including links to the shared Google Slides presentation and YouTube demonstration. Before submitting, commit the intended versions of these files and verify that the linked materials are accessible and consistent.
+The local [paper PDF](paper.pdf) is the team's five-page manuscript with this data-delivery revision. The shared Overleaf project has not been changed during the cleanup; an updated importable source bundle is saved locally under `output/nyc/repository-cleanup/` for review. [SUBMISSION.md](SUBMISSION.md) contains the team names, USC emails, artifact links, and contribution entries, including links to the shared Google Slides presentation and YouTube demonstration. Before submitting, commit the intended versions of these files and verify that the linked materials are accessible and consistent.
 
 The [earlier technical handoff](docs/student-handoff.md) records the supporting workflow; its dated completion checklist does not describe the current submission status.
 
