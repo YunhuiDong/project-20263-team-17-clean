@@ -25,8 +25,12 @@ function activeCityPublicAssets() {
   };
 }
 
+const buildingRoutesProxy = { '/api/buildings': 'http://127.0.0.1:8768' };
+
 export default defineConfig({
   plugins: [react(), activeCityPublicAssets()],
   base: process.env.GITHUB_ACTIONS ? "/project-20263-team-17/" : "/",
+  server: {proxy: buildingRoutesProxy},
+  preview: {proxy: buildingRoutesProxy},
   build: { chunkSizeWarningLimit: 1800, copyPublicDir: false },
 });

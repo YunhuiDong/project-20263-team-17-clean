@@ -19,7 +19,7 @@ export default function MapConstruction({atlas, analysis, group, selectedTractId
     {title:'Place weighted origins', text:`Assign Census block population to up to ${maximumOrigins} representative locations per tract. Keep several origins to retain local variation rather than use one tract centre.`},
     {title:'Compute mapped walking paths', text:'Check new access segments against available obstacles. Dijkstra searches the permitted pedestrian graph, including accepted origin and store approaches.'},
     {title:'Calculate, then aggregate', text:`Divide path distance by ${decimal(speed,0)} m/min; add ${waitSeconds}s per mapped signal. Find each origin’s nearest included store, then population-weight its tract mean.`},
-    {title:'Compose and inspect layers', text:'Nearest-store fills and the selected tract’s origin-to-nearest-store paths use the same destination rule. Separate keys distinguish tract means, whole-path time and destination catchment share.'},
+    {title:'Compose and inspect layers', text:'Tract fills and representative-origin paths share a blue minute scale. In building mode, each numbered route has its own color and the list shows its minutes. Store catchments use a percentage scale.'},
   ];
   const pending = scenarioPending || !analysis?.ready;
 
@@ -29,6 +29,7 @@ export default function MapConstruction({atlas, analysis, group, selectedTractId
     </div>
     <p className="fp-construction-lead">In the walking-time view, inspect up to five representative origins and each origin’s current nearest-store path. Those origin times feed the tract mean; the gold point identifies the selected origin. A selected store’s catchment is a separate, fixed-destination view.</p>
     <ol className="fp-construction-steps">{steps.map((step,index) => <li key={step.title}><span className="fp-construction-number" aria-hidden="true">{String(index + 1).padStart(2,'0')}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol>
+    <p className="fp-construction-assumptions"><strong>Why Census tracts?</strong> The citywide map compares walking access across areas. Block populations determine the weights of representative origins, and several blocks may share one modeled origin. Tract fills show the population-weighted result at the level it was computed. A mean can hide variation within a tract, so the map links it to individual route evidence.</p>
     <p className="fp-construction-assumptions">Routes and summaries are precomputed offline; the browser loads the current scenario and local details. Speed and waiting are assumptions, and signal waits modify stored paths without a new fastest-path search. Geometry checks do not verify public doors or observed walking times.</p>
 
     <details className="fp-construction-details">
