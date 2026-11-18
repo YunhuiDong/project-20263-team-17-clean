@@ -2,9 +2,9 @@
 
 🌟 Excellent work — outstanding job overall!
 
-**Raw Score:** 77.5
+**Raw Score:** 81.5
 
-**Competitive Adjustment:** +22.5
+**Competitive Adjustment:** +18.5
 
 **Final Adjusted Score:** 100
 
@@ -38,7 +38,7 @@
 
 ## Grade details
 
-- Graded commit: 9ac6cecb (2026-11-10 03:36)
+- Graded commit: 2c76fcb6 (2026-11-16 22:53)
 - Organization — Sections — FULL CREDIT (0 pts deducted): All required sections appear in the right order (Abstract, Introduction, Related Work, Data, Design and Implementation, Usage Scenarios and Results, Conclusion) with no unnecessary sub-subsections.
 - Organization — Abstract length — FULL CREDIT (0 pts deducted): The abstract is about 154 words, within the 150–250 range.
 - Organization — Keywords — FULL CREDIT (0 pts deducted): A Keywords line follows the abstract.
@@ -67,7 +67,7 @@
 - Methodology — Reachability challenge design — FULL CREDIT (0 pts deducted): The map is the required one: Dijkstra over the walking network to the nearest store, tract fills from population-weighted origins, six sequential blue classes with legend, and a justified walking mode and 15-minute budget. Routes follow streets with caps and halos, and Fig. 1 shows them.
 - Methodology — Reachability challenge complexity — FULL CREDIT (0 pts deducted): The paper covers the scale (2,327 tracts, 1,043,505 OD pairs, 108,074 paths), what is precomputed, the signal-wait assumption, closures and the data dates.
 - Methodology — Reachability challenge evidence — FULL CREDIT (0 pts deducted): Fig. 1, Table 1, the tract 191 and Rosemary catchment walkthrough, and the verification against Valhalla routes show the design working.
-- Repository — Raw or downloaded data committed, now or in git history, instead of being fetched from the source or copied from cloud storage when doing the analysis (-5 pts) — 6 raw or oversized data file(s) in the git history (the team's branches and tags but gh-pages) (62.7 MB in all; .git is 316.5 MB): public/data/nyc/atlas.json (48.4 MB); public/data/la/atlas.json (12.1 MB, not on the graded commit but still in history); data/raw/walking_network.osm.json.gz (2.1 MB, not on the graded commit but still in history); data/raw/snap_retailers.geojson (40 KB, not on the graded commit but still in history); data/raw/city_boundary.geojson (40 KB, not on the graded commit but still in history); data/raw/snap_layer_metadata.json (12 KB, not on the graded commit but still in history)
+- Repository — Raw or downloaded data committed, now or in git history, instead of being fetched from the source or copied from cloud storage when doing the analysis (-5 pts) — 6 raw or oversized data file(s) in the git history (the team's branches and tags but gh-pages) (62.7 MB in all; .git is 316.6 MB): public/data/nyc/atlas.json (48.4 MB); public/data/la/atlas.json (12.1 MB, not on the graded commit but still in history); data/raw/walking_network.osm.json.gz (2.1 MB, not on the graded commit but still in history); data/raw/snap_retailers.geojson (40 KB, not on the graded commit but still in history); data/raw/city_boundary.geojson (40 KB, not on the graded commit but still in history); data/raw/snap_layer_metadata.json (12 KB, not on the graded commit but still in history)
 - Repository — Demo integration — FULL CREDIT (0 pts deducted): The deployed page puts the reachability map, the paired comparison and the borough chart in one dashboard with shared tract selection and filters.
 - Video — Title slide — FULL CREDIT (0 pts deducted): The video opens on a title slide showing "Foodprint NYC" and "DSCI554 Team 17".
 - Video — Topic — DEDUCTION (-1 pts): The narration explains the topic (walking access to food stores in NYC) and what the product does, but never says who the tool is for.
