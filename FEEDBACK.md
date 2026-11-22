@@ -2,9 +2,9 @@
 
 **Raw Score:** 80
 
-**Competitive Adjustment:** +11
+**Competitive Adjustment:** +7.5
 
-**Final Adjusted Score:** 91
+**Final Adjusted Score:** 87.5
 
 ---
 
