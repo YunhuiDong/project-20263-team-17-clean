@@ -4,6 +4,8 @@ Foodprint compares modeled walking access to SNAP-authorized supermarkets/large 
 
 **[Open the interactive atlas](https://dsci-554.github.io/project-20263-team-17/)**. Pushes to `main` run the project checks and deploy the website through GitHub Actions after those checks pass.
 
+[Watch the video demo](https://youtu.be/PiSxh5Rl4U0) for a walkthrough of the tract map, direct-versus-network comparison, walking routes, and store catchments.
+
 ## Run locally
 
 Use Node.js 24 or newer and npm, from the repository root:
