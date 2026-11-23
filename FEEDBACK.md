@@ -2,9 +2,9 @@
 
 **Raw Score:** 80
 
-**Competitive Adjustment:** +7.5
+**Competitive Adjustment:** +3.5
 
-**Final Adjusted Score:** 87.5
+**Final Adjusted Score:** 83.5
 
 ---
 
@@ -37,7 +37,7 @@
 
 ## Grade details
 
-- Graded commit: 2c76fcb6 (2026-11-16 22:53)
+- Graded commit: 95b59f97 (2026-11-22 11:47)
 - Organization — Sections — FULL CREDIT (0 pts deducted): All required sections appear in order (Abstract, Introduction, Related Work, Data, Design and Implementation, Usage Scenarios and Results, Conclusion), and the subsections in Section 5 are appropriately sized.
 - Organization — Abstract length — FULL CREDIT (0 pts deducted): The abstract is about 158 words, within the 150–250 range.
 - Organization — Keywords — FULL CREDIT (0 pts deducted): A Keywords line follows the abstract.
@@ -66,7 +66,7 @@
 - Methodology — Reachability challenge design — DEDUCTION (-2 pts): The map is close to the required one: SNAP stores are clinic-like destinations, routes are drawn along the walking network, and the tract averages are computed and explained. The paper does not say why tracts were chosen over other units. Its route layer uses a separate purple scale rather than the tract scale, and the routes are hard to read in the small Fig. 1.
 - Methodology — Reachability challenge complexity — FULL CREDIT (0 pts deducted): The paper covers the counts of origins, destinations and paths, the 30-minute cache, signal-wait adjustments, closures, and data dates.
 - Methodology — Reachability challenge evidence — FULL CREDIT (0 pts deducted): Fig. 1, Table 1 and the tract 191 walkthrough, together with the verification against Valhalla routes, show that the design addresses the challenge.
-- Repository — Raw or downloaded data committed, now or in git history, instead of being fetched from the source or copied from cloud storage when doing the analysis (-5 pts) — 6 raw or oversized data file(s) in the git history (the team's branches and tags but gh-pages) (62.7 MB in all; .git is 316.7 MB): public/data/nyc/atlas.json (48.4 MB); public/data/la/atlas.json (12.1 MB, not on the graded commit but still in history); data/raw/walking_network.osm.json.gz (2.1 MB, not on the graded commit but still in history); data/raw/snap_retailers.geojson (40 KB, not on the graded commit but still in history); data/raw/city_boundary.geojson (40 KB, not on the graded commit but still in history); data/raw/snap_layer_metadata.json (12 KB, not on the graded commit but still in history)
+- Repository — Raw or downloaded data committed, now or in git history, instead of being fetched from the source or copied from cloud storage when doing the analysis (-5 pts) — 5 raw or oversized data file(s) in the git history (the team's branches and tags but gh-pages) (14.3 MB in all; .git is 316.7 MB): public/data/la/atlas.json (12.1 MB, not on the graded commit but still in history); data/raw/walking_network.osm.json.gz (2.1 MB, not on the graded commit but still in history); data/raw/snap_retailers.geojson (40 KB, not on the graded commit but still in history); data/raw/city_boundary.geojson (40 KB, not on the graded commit but still in history); data/raw/snap_layer_metadata.json (12 KB, not on the graded commit but still in history)
 - Repository — Demo integration — FULL CREDIT (0 pts deducted): The site puts the tract map, the paired comparison and the borough chart in one page with shared filters and linked selection.
 - Video — Title slide — FULL CREDIT (0 pts deducted): The video opens with a slide titled "Foodprint NYC" and showing "DSCI554 Team 17".
 - Video — Topic — DEDUCTION (-1 pts): The narration explains the topic and what the product does. It never says who the tool is for or why the question matters.
@@ -91,7 +91,6 @@
 - Methodology — Primary challenge evidence: Add a comparison of your ranked pairing against a stock display for the same task (for example a plain scatterplot), or a planned expert or user check.
 - Methodology — Reachability challenge design (Units): The paper does not justify the choice of tracts over other units. For example, "tracts are the smallest units with reliable population counts for the area".
 - Methodology — Reachability challenge design (Road layer): Your road layer does not follow the clinic accessibility map for the road encoding: in the clinic map, the roads from each area to its closest clinics are colored by travel time on the same scale as the areas, and stay visible where they cross an area of the same color. Also, Fig. 1 is too small to see how your routes read against the tract fills.
-- Video — Visibility: the video is unlisted, which is accepted only for the pre-submission. Make it public on YouTube for the final submission: an unlisted video then loses all the video points.
 - Presentation — Length: the deck has 10 slides, too many for a 5-minute presentation and demo. Narrow it to about 8 slides for the 5 minutes, and keep the rest after the closing slide as backup for questions.
 
 > *Note: The competitive adjustment normalizes scores relative to the top performing projects in the cohort.*
