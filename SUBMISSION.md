@@ -17,7 +17,7 @@ Make sure the links are accessible.
 - [Paper PDF](paper.pdf) and [Paper Overleaf URL](<https://www.overleaf.com/project/6aeea6103ea7a24e3d8897ef/share#d5652c427ac12dc1bd90481db3b982ca345717cbf5c832f8>)
 - [Demonstration URL](https://dsci-554.github.io/project-20263-team-17/)
 - [YouTube video Link](<https://youtu.be/PiSxh5Rl4U0>)
-- [Presentation URL](<https://docs.google.com/presentation/d/1QHEXUT7xEgntKwA5hH3WcANxc_JGwoe0bzqYGd3zl7E>)
+- [Presentation URL](<https://docs.google.com/presentation/d/1c1CDqtrAQ45XGg8jHmjxcDx21vSP_UEyl_NmRjJkbGQ>)
 
 ## TEAM CONTRIBUTIONS
 
